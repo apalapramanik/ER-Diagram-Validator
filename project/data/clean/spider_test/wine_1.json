@@ -1,0 +1,1308 @@
+{
+  "name": "wine_1",
+  "entities": [
+    {
+      "name": "appellations",
+      "attributes": [
+        {
+          "name": "No",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Appelation",
+          "type": "text",
+          "unique": true,
+          "nullable": true
+        },
+        {
+          "name": "County",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "State",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Area",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "isAVA",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "grapes",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Grape",
+          "type": "text",
+          "unique": true,
+          "nullable": true
+        },
+        {
+          "name": "Color",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "wine",
+      "attributes": [
+        {
+          "name": "No",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Grape",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Winery",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Appelation",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "State",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Year",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Price",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Score",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Cases",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Drink",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "wine.Appelation->appellations.Appelation",
+      "from": "wine",
+      "from_attr": "Appelation",
+      "to": "appellations",
+      "to_attr": "Appelation",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "wine.Grape->grapes.Grape",
+      "from": "wine",
+      "from_attr": "Grape",
+      "to": "grapes",
+      "to_attr": "Grape",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "appellations": [
+      {
+        "No": 1,
+        "Appelation": "Alexander Valley",
+        "County": "Sonoma",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 2,
+        "Appelation": "Amador County",
+        "County": "Amador",
+        "State": "California",
+        "Area": "Sierra Foothills",
+        "isAVA": "No"
+      },
+      {
+        "No": 3,
+        "Appelation": "Amador-Mendocino-Sonoma Counties",
+        "County": "N/A",
+        "State": "California",
+        "Area": "N/A",
+        "isAVA": "No"
+      },
+      {
+        "No": 4,
+        "Appelation": "Anderson Valley",
+        "County": "Mendocino",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 5,
+        "Appelation": "Arroyo Grande Valley",
+        "County": "San Luis Obispo",
+        "State": "California",
+        "Area": "Central Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 6,
+        "Appelation": "Atlas Peak",
+        "County": "Napa",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 7,
+        "Appelation": "Bennett Valley",
+        "County": "Sonoma",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 8,
+        "Appelation": "Calaveras County",
+        "County": "Calaveras",
+        "State": "California",
+        "Area": "Sierra Foothills",
+        "isAVA": "No"
+      },
+      {
+        "No": 9,
+        "Appelation": "California",
+        "County": "N/A",
+        "State": "California",
+        "Area": "California",
+        "isAVA": "No"
+      },
+      {
+        "No": 10,
+        "Appelation": "Carneros",
+        "County": "Napa",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 11,
+        "Appelation": "Central Coast",
+        "County": "N/A",
+        "State": "California",
+        "Area": "Central Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 12,
+        "Appelation": "Chalk Hill",
+        "County": "Sonoma",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 13,
+        "Appelation": "Chalone",
+        "County": "Monterey",
+        "State": "California",
+        "Area": "Central Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 14,
+        "Appelation": "Contra Costa County",
+        "County": "Contra Costa",
+        "State": "California",
+        "Area": "Santa Cruz Mountains",
+        "isAVA": "No"
+      },
+      {
+        "No": 15,
+        "Appelation": "Dry Creek Valley",
+        "County": "Sonoma",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 16,
+        "Appelation": "Edna Valley",
+        "County": "San Luis Obispo",
+        "State": "California",
+        "Area": "Central Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 17,
+        "Appelation": "Fiddletown",
+        "County": "Amador",
+        "State": "California",
+        "Area": "Sierra Foothills",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 18,
+        "Appelation": "Green Valley of Russian River Valley",
+        "County": "Sonoma",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 19,
+        "Appelation": "Guenoc Valley",
+        "County": "Lake",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 20,
+        "Appelation": "Happy Canyon of Santa Barbara",
+        "County": "Santa Barbara",
+        "State": "California",
+        "Area": "Central Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 21,
+        "Appelation": "Howell Mountain",
+        "County": "Napa",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 22,
+        "Appelation": "Knights Valley",
+        "County": "Sonoma",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 23,
+        "Appelation": "Lake County",
+        "County": "Lake",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "No"
+      },
+      {
+        "No": 24,
+        "Appelation": "Livermore Valley",
+        "County": "Alameda",
+        "State": "California",
+        "Area": "Santa Cruz Mountains",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 25,
+        "Appelation": "Lodi",
+        "County": "San Joaquin",
+        "State": "California",
+        "Area": "Central Valley",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 26,
+        "Appelation": "Mendocino County",
+        "County": "Mendocino",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "No"
+      },
+      {
+        "No": 27,
+        "Appelation": "Monterey County",
+        "County": "Monterey",
+        "State": "California",
+        "Area": "Central Coast",
+        "isAVA": "No"
+      },
+      {
+        "No": 28,
+        "Appelation": "Mount Harlan",
+        "County": "San Benito",
+        "State": "California",
+        "Area": "Central Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 29,
+        "Appelation": "Mount Vedeer",
+        "County": "Napa",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 30,
+        "Appelation": "Napa Valley",
+        "County": "Napa",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 31,
+        "Appelation": "Napa-Sonoma counties",
+        "County": "N/A",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "No"
+      },
+      {
+        "No": 32,
+        "Appelation": "North Coast",
+        "County": "N/A",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 33,
+        "Appelation": "Oakville",
+        "County": "Napa",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 34,
+        "Appelation": "Paso Robles",
+        "County": "San Luis Obispo",
+        "State": "California",
+        "Area": "Central Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 35,
+        "Appelation": "Red Hills Lake County",
+        "County": "Lake",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 36,
+        "Appelation": "Rockpile",
+        "County": "Sonoma",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 37,
+        "Appelation": "Russian River Valley",
+        "County": "Sonoma",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 38,
+        "Appelation": "Rutherford",
+        "County": "Napa",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 39,
+        "Appelation": "San Luis Obispo County",
+        "County": "San Luis Obispo",
+        "State": "California",
+        "Area": "Central Coast",
+        "isAVA": "No"
+      },
+      {
+        "No": 40,
+        "Appelation": "Santa Barbara County",
+        "County": "Santa Barbara",
+        "State": "California",
+        "Area": "Central Coast",
+        "isAVA": "No"
+      },
+      {
+        "No": 41,
+        "Appelation": "Santa Cruz Mountains",
+        "County": "N/A",
+        "State": "California",
+        "Area": "Santa Cruz Mountains",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 42,
+        "Appelation": "Santa Lucia Highlands",
+        "County": "Monterey",
+        "State": "California",
+        "Area": "Central Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 43,
+        "Appelation": "Santa Maria Valley",
+        "County": "Santa Barbara",
+        "State": "California",
+        "Area": "Central Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 44,
+        "Appelation": "Santa Ynez Valley",
+        "County": "Santa Barbara",
+        "State": "California",
+        "Area": "Central Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 45,
+        "Appelation": "Shenandoah Valley",
+        "County": "Amador",
+        "State": "California",
+        "Area": "Sierra Foothills",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 46,
+        "Appelation": "Sierra Foothills",
+        "County": "N/A",
+        "State": "California",
+        "Area": "Sierra Foothills",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 47,
+        "Appelation": "Solano County",
+        "County": "Solano",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "No"
+      },
+      {
+        "No": 48,
+        "Appelation": "Sonoma Coast",
+        "County": "Sonoma",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      },
+      {
+        "No": 49,
+        "Appelation": "Sonoma County",
+        "County": "Sonoma",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "No"
+      },
+      {
+        "No": 50,
+        "Appelation": "Sonoma Valley",
+        "County": "Sonoma",
+        "State": "California",
+        "Area": "North Coast",
+        "isAVA": "Yes"
+      }
+    ],
+    "grapes": [
+      {
+        "ID": 1,
+        "Grape": "Barbera",
+        "Color": "Red"
+      },
+      {
+        "ID": 2,
+        "Grape": "Cabernet Franc",
+        "Color": "Red"
+      },
+      {
+        "ID": 3,
+        "Grape": "Cabernet Sauvingnon",
+        "Color": "Red"
+      },
+      {
+        "ID": 4,
+        "Grape": "Chardonnay",
+        "Color": "White"
+      },
+      {
+        "ID": 5,
+        "Grape": "Grenache",
+        "Color": "Red"
+      },
+      {
+        "ID": 6,
+        "Grape": "Malbec",
+        "Color": "Red"
+      },
+      {
+        "ID": 7,
+        "Grape": "Marsanne",
+        "Color": "White"
+      },
+      {
+        "ID": 8,
+        "Grape": "Merlot",
+        "Color": "Red"
+      },
+      {
+        "ID": 9,
+        "Grape": "Mourvedre",
+        "Color": "Red"
+      },
+      {
+        "ID": 10,
+        "Grape": "Muscat",
+        "Color": "White"
+      },
+      {
+        "ID": 11,
+        "Grape": "Petite Sirah",
+        "Color": "Red"
+      },
+      {
+        "ID": 12,
+        "Grape": "Pinot Noir",
+        "Color": "Red"
+      },
+      {
+        "ID": 13,
+        "Grape": "Riesling",
+        "Color": "White"
+      },
+      {
+        "ID": 14,
+        "Grape": "Roussanne",
+        "Color": "White"
+      },
+      {
+        "ID": 15,
+        "Grape": "Sangiovese",
+        "Color": "Red"
+      },
+      {
+        "ID": 16,
+        "Grape": "Sauvignon Blanc",
+        "Color": "White"
+      },
+      {
+        "ID": 17,
+        "Grape": "Syrah",
+        "Color": "Red"
+      },
+      {
+        "ID": 18,
+        "Grape": "Tempranillo",
+        "Color": "Red"
+      },
+      {
+        "ID": 19,
+        "Grape": "Viognier",
+        "Color": "White"
+      },
+      {
+        "ID": 20,
+        "Grape": "Zinfandel",
+        "Color": "Red"
+      }
+    ],
+    "wine": [
+      {
+        "No": 1,
+        "Grape": "Zinfandel",
+        "Winery": "Robert Biale",
+        "Appelation": "St. Helena",
+        "State": "California",
+        "Name": "Old Kraft Vineyard",
+        "Year": 2008,
+        "Price": 44,
+        "Score": 93,
+        "Cases": 275,
+        "Drink": "now"
+      },
+      {
+        "No": 2,
+        "Grape": "Zinfandel",
+        "Winery": "Chiarello Family",
+        "Appelation": "Napa Valley",
+        "State": "California",
+        "Name": "Giana",
+        "Year": 2008,
+        "Price": 35,
+        "Score": 93,
+        "Cases": 480,
+        "Drink": "now"
+      },
+      {
+        "No": 3,
+        "Grape": "Zinfandel",
+        "Winery": "Robert Biale",
+        "Appelation": "Napa Valley",
+        "State": "California",
+        "Name": "Black Chicken",
+        "Year": 2008,
+        "Price": 40,
+        "Score": 91,
+        "Cases": 2700,
+        "Drink": "2012"
+      },
+      {
+        "No": 4,
+        "Grape": "Zinfandel",
+        "Winery": "Robert Biale",
+        "Appelation": "Napa Valley",
+        "State": "California",
+        "Name": "Napa Ranches",
+        "Year": 2008,
+        "Price": 38,
+        "Score": 89,
+        "Cases": 525,
+        "Drink": "now"
+      },
+      {
+        "No": 5,
+        "Grape": "Zinfandel",
+        "Winery": "Robert Biale",
+        "Appelation": "St. Helena",
+        "State": "California",
+        "Name": "Varozza Vineyard",
+        "Year": 2008,
+        "Price": 44,
+        "Score": 88,
+        "Cases": 275,
+        "Drink": "2012"
+      },
+      {
+        "No": 6,
+        "Grape": "Zinfandel",
+        "Winery": "Pedroncelli",
+        "Appelation": "Dry Creek Valley",
+        "State": "California",
+        "Name": "Mother Clone",
+        "Year": 2008,
+        "Price": 15,
+        "Score": 88,
+        "Cases": 6000,
+        "Drink": "now"
+      },
+      {
+        "No": 7,
+        "Grape": "Zinfandel",
+        "Winery": "Rutherford Ranch",
+        "Appelation": "Napa Valley",
+        "State": "California",
+        "Name": "Zinfandel",
+        "Year": 2007,
+        "Price": 18,
+        "Score": 87,
+        "Cases": 1552,
+        "Drink": "now"
+      },
+      {
+        "No": 8,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Altamura",
+        "Appelation": "Napa Valley",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2007,
+        "Price": 48,
+        "Score": 92,
+        "Cases": 500,
+        "Drink": "now"
+      },
+      {
+        "No": 9,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Capture",
+        "Appelation": "Sonoma County",
+        "State": "California",
+        "Name": "Les Pionniers",
+        "Year": 2009,
+        "Price": 36,
+        "Score": 92,
+        "Cases": 360,
+        "Drink": "now"
+      },
+      {
+        "No": 10,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Brander",
+        "Appelation": "Santa Ynez Valley",
+        "State": "California",
+        "Name": "Cuvee Nicolas",
+        "Year": 2009,
+        "Price": 25,
+        "Score": 91,
+        "Cases": 377,
+        "Drink": "now"
+      },
+      {
+        "No": 11,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Capture",
+        "Appelation": "California",
+        "State": "California",
+        "Name": "Tradition",
+        "Year": 2009,
+        "Price": 30,
+        "Score": 91,
+        "Cases": 875,
+        "Drink": "now"
+      },
+      {
+        "No": 12,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "John Anthony",
+        "Appelation": "Carneros",
+        "State": "California",
+        "Name": "Church Vineyard",
+        "Year": 2009,
+        "Price": 28,
+        "Score": 91,
+        "Cases": 354,
+        "Drink": "now"
+      },
+      {
+        "No": 13,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Peter Michael",
+        "Appelation": "Knights Valley",
+        "State": "California",
+        "Name": "LApres-Midi",
+        "Year": 2008,
+        "Price": 48,
+        "Score": 91,
+        "Cases": 1260,
+        "Drink": "now"
+      },
+      {
+        "No": 14,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Grey Stack",
+        "Appelation": "Bennett Valley",
+        "State": "California",
+        "Name": "Rosemarys Block Dry Stack Vineyard",
+        "Year": 2009,
+        "Price": 28,
+        "Score": 90,
+        "Cases": 700,
+        "Drink": "now"
+      },
+      {
+        "No": 15,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Round Pond Estate",
+        "Appelation": "Rutherford",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2009,
+        "Price": 26,
+        "Score": 90,
+        "Cases": 714,
+        "Drink": "now"
+      },
+      {
+        "No": 16,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Beckmen",
+        "Appelation": "Santa Ynez Valley",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2009,
+        "Price": 16,
+        "Score": 89,
+        "Cases": 1500,
+        "Drink": "now"
+      },
+      {
+        "No": 17,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Beltane Ranch",
+        "Appelation": "Sonoma Valley",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2009,
+        "Price": 23,
+        "Score": 89,
+        "Cases": 413,
+        "Drink": "now"
+      },
+      {
+        "No": 18,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Brander",
+        "Appelation": "Santa Ynez Valley",
+        "State": "California",
+        "Name": "Mesa Verde Vineyard",
+        "Year": 2009,
+        "Price": 22,
+        "Score": 89,
+        "Cases": 380,
+        "Drink": "now"
+      },
+      {
+        "No": 19,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Cade",
+        "Appelation": "Napa Valley",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2008,
+        "Price": 26,
+        "Score": 89,
+        "Cases": 5200,
+        "Drink": "now"
+      },
+      {
+        "No": 20,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Jericho Canyon",
+        "Appelation": "Napa Valley",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2009,
+        "Price": 25,
+        "Score": 89,
+        "Cases": 370,
+        "Drink": "now"
+      },
+      {
+        "No": 21,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "John Anthony",
+        "Appelation": "Napa Valley",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2009,
+        "Price": 19,
+        "Score": 89,
+        "Cases": 3098,
+        "Drink": "now"
+      },
+      {
+        "No": 22,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Kenzo",
+        "Appelation": "Napa Valley",
+        "State": "California",
+        "Name": "Asatsuyu",
+        "Year": 2008,
+        "Price": 60,
+        "Score": 89,
+        "Cases": 600,
+        "Drink": "now"
+      },
+      {
+        "No": 23,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Madrigal",
+        "Appelation": "Napa Valley",
+        "State": "California",
+        "Name": "Estate",
+        "Year": 2009,
+        "Price": 25,
+        "Score": 89,
+        "Cases": 200,
+        "Drink": "now"
+      },
+      {
+        "No": 24,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Joseph Phelps",
+        "Appelation": "St. Helena",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2008,
+        "Price": 32,
+        "Score": 89,
+        "Cases": 2000,
+        "Drink": "now"
+      },
+      {
+        "No": 25,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Sbragia Family",
+        "Appelation": "Dry Creek Valley",
+        "State": "California",
+        "Name": "Home Ranch",
+        "Year": 2009,
+        "Price": 20,
+        "Score": 89,
+        "Cases": 1698,
+        "Drink": "now"
+      },
+      {
+        "No": 26,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Selene",
+        "Appelation": "Carneros",
+        "State": "California",
+        "Name": "Hyde Vineyards",
+        "Year": 2009,
+        "Price": 27,
+        "Score": 89,
+        "Cases": 750,
+        "Drink": "now"
+      },
+      {
+        "No": 27,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Brander",
+        "Appelation": "Santa Ynez Valley",
+        "State": "California",
+        "Name": "Purisma Mountain",
+        "Year": 2009,
+        "Price": 25,
+        "Score": 88,
+        "Cases": 260,
+        "Drink": "now"
+      },
+      {
+        "No": 28,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Cimarone",
+        "Appelation": "Happy Canyon of Santa Barbara",
+        "State": "California",
+        "Name": "3CV Grassini Family Vineyards",
+        "Year": 2009,
+        "Price": 21,
+        "Score": 88,
+        "Cases": 270,
+        "Drink": "now"
+      },
+      {
+        "No": 29,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Sbragia Family",
+        "Appelation": "Dry Creek Valley",
+        "State": "California",
+        "Name": "Schmidt Ranch",
+        "Year": 2009,
+        "Price": 24,
+        "Score": 88,
+        "Cases": 602,
+        "Drink": "now"
+      },
+      {
+        "No": 30,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Azur",
+        "Appelation": "Rutherford",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2009,
+        "Price": 24,
+        "Score": 87,
+        "Cases": 1000,
+        "Drink": "now"
+      },
+      {
+        "No": 31,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Brander",
+        "Appelation": "Santa Ynez Valley",
+        "State": "California",
+        "Name": "Cuvee Natalie",
+        "Year": 2009,
+        "Price": 18,
+        "Score": 87,
+        "Cases": 857,
+        "Drink": "now"
+      },
+      {
+        "No": 32,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Brander",
+        "Appelation": "Santa Ynez Valley",
+        "State": "California",
+        "Name": "au Naturel",
+        "Year": 2009,
+        "Price": 32,
+        "Score": 87,
+        "Cases": 759,
+        "Drink": "now"
+      },
+      {
+        "No": 33,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Handley",
+        "Appelation": "Dry Creek Valley",
+        "State": "California",
+        "Name": "Handley Vineyard",
+        "Year": 2008,
+        "Price": 15,
+        "Score": 87,
+        "Cases": 1214,
+        "Drink": "now"
+      },
+      {
+        "No": 34,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Imagery",
+        "Appelation": "Sonoma Valley",
+        "State": "California",
+        "Name": "Wow Oui",
+        "Year": 2009,
+        "Price": 27,
+        "Score": 87,
+        "Cases": 874,
+        "Drink": "now"
+      },
+      {
+        "No": 35,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Koehler",
+        "Appelation": "Santa Ynez Valley",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2008,
+        "Price": 12,
+        "Score": 87,
+        "Cases": 505,
+        "Drink": "now"
+      },
+      {
+        "No": 36,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Pomelo",
+        "Appelation": "California",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2009,
+        "Price": 10,
+        "Score": 87,
+        "Cases": 50000,
+        "Drink": "now"
+      },
+      {
+        "No": 37,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Twomey",
+        "Appelation": "Napa Valley",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2009,
+        "Price": 25,
+        "Score": 87,
+        "Cases": 3326,
+        "Drink": "now"
+      },
+      {
+        "No": 38,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "White Oak",
+        "Appelation": "Russian River Valley",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2008,
+        "Price": 16,
+        "Score": 87,
+        "Cases": 2000,
+        "Drink": "now"
+      },
+      {
+        "No": 39,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Benziger",
+        "Appelation": "Sonoma-Lake Counties",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2009,
+        "Price": 15,
+        "Score": 86,
+        "Cases": 20000,
+        "Drink": "now"
+      },
+      {
+        "No": 40,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Kunde Estate",
+        "Appelation": "Sonoma Valley",
+        "State": "California",
+        "Name": "Magnolia Lane",
+        "Year": 2009,
+        "Price": 16,
+        "Score": 86,
+        "Cases": 15000,
+        "Drink": "now"
+      },
+      {
+        "No": 41,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "J. Lohr",
+        "Appelation": "Napa Valley",
+        "State": "California",
+        "Name": "Carols Vineyard",
+        "Year": 2009,
+        "Price": 24,
+        "Score": 86,
+        "Cases": 2900,
+        "Drink": "now"
+      },
+      {
+        "No": 42,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Pedroncelli",
+        "Appelation": "Dry Creek Valley",
+        "State": "California",
+        "Name": "East Side Vineyards",
+        "Year": 2009,
+        "Price": 12,
+        "Score": 86,
+        "Cases": 5100,
+        "Drink": "now"
+      },
+      {
+        "No": 43,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Star Lane",
+        "Appelation": "Santa Ynez Valley",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2008,
+        "Price": 20,
+        "Score": 86,
+        "Cases": 2800,
+        "Drink": "now"
+      },
+      {
+        "No": 44,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Angeline",
+        "Appelation": "Russian River Valley",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2009,
+        "Price": 14,
+        "Score": 85,
+        "Cases": 8500,
+        "Drink": "now"
+      },
+      {
+        "No": 45,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Manifesto!",
+        "Appelation": "North Coast",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2008,
+        "Price": 12,
+        "Score": 85,
+        "Cases": 8100,
+        "Drink": "now"
+      },
+      {
+        "No": 46,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "Mirassou",
+        "Appelation": "California",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2008,
+        "Price": 12,
+        "Score": 85,
+        "Cases": 42000,
+        "Drink": "now"
+      },
+      {
+        "No": 47,
+        "Grape": "Sauvignon Blanc",
+        "Winery": "No",
+        "Appelation": "Lake County",
+        "State": "California",
+        "Name": "Sauvignon Blanc",
+        "Year": 2008,
+        "Price": 12,
+        "Score": 85,
+        "Cases": 4210,
+        "Drink": "now"
+      },
+      {
+        "No": 48,
+        "Grape": "Cabernet Sauvingnon",
+        "Winery": "Chappellet",
+        "Appelation": "Napa Valley",
+        "State": "California",
+        "Name": "Pritchard Hill",
+        "Year": 2007,
+        "Price": 135,
+        "Score": 96,
+        "Cases": 3368,
+        "Drink": "now"
+      },
+      {
+        "No": 49,
+        "Grape": "Cabernet Sauvingnon",
+        "Winery": "Lewis",
+        "Appelation": "Napa Valley",
+        "State": "California",
+        "Name": "Reserve",
+        "Year": 2007,
+        "Price": 130,
+        "Score": 95,
+        "Cases": 1700,
+        "Drink": "now"
+      },
+      {
+        "No": 50,
+        "Grape": "Cabernet Sauvingnon",
+        "Winery": "Neyers",
+        "Appelation": "Napa Valley",
+        "State": "California",
+        "Name": "Neyers Ranch - Conn Valley",
+        "Year": 2007,
+        "Price": 48,
+        "Score": 95,
+        "Cases": 575,
+        "Drink": "now"
+      }
+    ]
+  },
+  "data_truncated": [
+    "appellations",
+    "wine"
+  ],
+  "m1_clean": false,
+  "source": "spider_test"
+}

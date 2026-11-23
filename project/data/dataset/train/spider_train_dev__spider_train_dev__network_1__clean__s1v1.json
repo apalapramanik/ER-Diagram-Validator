@@ -1,0 +1,303 @@
+{
+  "name": "spider_train_dev__spider_train_dev__network_1__clean__s1v1",
+  "entities": [
+    {
+      "name": "Friend",
+      "attributes": [
+        {
+          "name": "student_id",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "friend_id",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Highschooler",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "grade",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Likes",
+      "attributes": [
+        {
+          "name": "student_id",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "liked_id",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Friend.friend_id->Highschooler.ID",
+      "from": "Friend",
+      "from_attr": "friend_id",
+      "to": "Highschooler",
+      "to_attr": "ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Friend.student_id->Highschooler.ID",
+      "from": "Friend",
+      "from_attr": "student_id",
+      "to": "Highschooler",
+      "to_attr": "ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Likes.student_id->Highschooler.ID",
+      "from": "Likes",
+      "from_attr": "student_id",
+      "to": "Highschooler",
+      "to_attr": "ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Likes.liked_id->Highschooler.ID",
+      "from": "Likes",
+      "from_attr": "liked_id",
+      "to": "Highschooler",
+      "to_attr": "name",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Friend": [
+      {
+        "student_id": 1510,
+        "friend_id": 1381
+      },
+      {
+        "student_id": 1510,
+        "friend_id": 1689
+      },
+      {
+        "student_id": 1689,
+        "friend_id": 1709
+      },
+      {
+        "student_id": 1381,
+        "friend_id": 1247
+      },
+      {
+        "student_id": 1709,
+        "friend_id": 1247
+      },
+      {
+        "student_id": 1689,
+        "friend_id": 1782
+      },
+      {
+        "student_id": 1782,
+        "friend_id": 1468
+      },
+      {
+        "student_id": 1782,
+        "friend_id": 1316
+      },
+      {
+        "student_id": 1782,
+        "friend_id": 1304
+      },
+      {
+        "student_id": 1468,
+        "friend_id": 1101
+      },
+      {
+        "student_id": 1468,
+        "friend_id": 1641
+      },
+      {
+        "student_id": 1101,
+        "friend_id": 1641
+      },
+      {
+        "student_id": 1247,
+        "friend_id": 1911
+      },
+      {
+        "student_id": 1247,
+        "friend_id": 1501
+      },
+      {
+        "student_id": 1911,
+        "friend_id": 1501
+      },
+      {
+        "student_id": 1501,
+        "friend_id": 1934
+      },
+      {
+        "student_id": 1316,
+        "friend_id": 1934
+      },
+      {
+        "student_id": 1934,
+        "friend_id": 1304
+      },
+      {
+        "student_id": 1304,
+        "friend_id": 1661
+      },
+      {
+        "student_id": 1661,
+        "friend_id": 1025
+      }
+    ],
+    "Highschooler": [
+      {
+        "ID": 1510,
+        "name": "Jordan",
+        "grade": 9
+      },
+      {
+        "ID": 1689,
+        "name": "Gabriel",
+        "grade": 9
+      },
+      {
+        "ID": 1381,
+        "name": "Tiffany",
+        "grade": 9
+      },
+      {
+        "ID": 1709,
+        "name": "Cassandra",
+        "grade": 9
+      },
+      {
+        "ID": 1101,
+        "name": "Haley",
+        "grade": 10
+      },
+      {
+        "ID": 1782,
+        "name": "Andrew",
+        "grade": 10
+      },
+      {
+        "ID": 1468,
+        "name": "Kris",
+        "grade": 10
+      },
+      {
+        "ID": 1641,
+        "name": "Brittany",
+        "grade": 10
+      },
+      {
+        "ID": 1247,
+        "name": "Alexis",
+        "grade": 11
+      },
+      {
+        "ID": 1316,
+        "name": "Austin",
+        "grade": 11
+      },
+      {
+        "ID": 1911,
+        "name": "Gabriel",
+        "grade": 11
+      },
+      {
+        "ID": 1501,
+        "name": "Jessica",
+        "grade": 11
+      },
+      {
+        "ID": 1304,
+        "name": "Jordan",
+        "grade": 12
+      },
+      {
+        "ID": 1025,
+        "name": "John",
+        "grade": 12
+      },
+      {
+        "ID": 1934,
+        "name": "Kyle",
+        "grade": 12
+      },
+      {
+        "ID": 1661,
+        "name": "Logan",
+        "grade": 12
+      }
+    ],
+    "Likes": [
+      {
+        "student_id": 1689,
+        "liked_id": 1709
+      },
+      {
+        "student_id": 1709,
+        "liked_id": 1689
+      },
+      {
+        "student_id": 1782,
+        "liked_id": 1709
+      },
+      {
+        "student_id": 1911,
+        "liked_id": 1247
+      },
+      {
+        "student_id": 1247,
+        "liked_id": 1468
+      },
+      {
+        "student_id": 1641,
+        "liked_id": 1468
+      },
+      {
+        "student_id": 1316,
+        "liked_id": 1304
+      },
+      {
+        "student_id": 1501,
+        "liked_id": 1934
+      },
+      {
+        "student_id": 1934,
+        "liked_id": 1501
+      },
+      {
+        "student_id": 1025,
+        "liked_id": 1101
+      }
+    ]
+  }
+}

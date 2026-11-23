@@ -1,0 +1,986 @@
+{
+  "name": "address_1",
+  "entities": [
+    {
+      "name": "City",
+      "attributes": [
+        {
+          "name": "city_code",
+          "type": "varchar(3)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "city_name",
+          "type": "varchar(25)",
+          "nullable": true
+        },
+        {
+          "name": "state",
+          "type": "varchar(2)",
+          "nullable": true
+        },
+        {
+          "name": "country",
+          "type": "varchar(25)",
+          "nullable": true
+        },
+        {
+          "name": "latitude",
+          "type": "float",
+          "nullable": true
+        },
+        {
+          "name": "longitude",
+          "type": "float",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Direct_distance",
+      "attributes": [
+        {
+          "name": "city1_code",
+          "type": "varchar(3)",
+          "nullable": true
+        },
+        {
+          "name": "city2_code",
+          "type": "varchar(3)",
+          "nullable": true
+        },
+        {
+          "name": "distance",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Student",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "LName",
+          "type": "varchar(12)",
+          "nullable": true
+        },
+        {
+          "name": "Fname",
+          "type": "varchar(12)",
+          "nullable": true
+        },
+        {
+          "name": "Age",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Sex",
+          "type": "varchar(1)",
+          "nullable": true
+        },
+        {
+          "name": "Major",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Advisor",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "city_code",
+          "type": "varchar(3)",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Direct_distance.city2_code->City.city_code",
+      "from": "Direct_distance",
+      "from_attr": "city2_code",
+      "to": "City",
+      "to_attr": "city_code",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Direct_distance.city1_code->City.city_code",
+      "from": "Direct_distance",
+      "from_attr": "city1_code",
+      "to": "City",
+      "to_attr": "city_code",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Student.city_code->City.city_code",
+      "from": "Student",
+      "from_attr": "city_code",
+      "to": "City",
+      "to_attr": "city_code",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "City": [
+      {
+        "city_code": "BAL",
+        "city_name": "Baltimore",
+        "state": "MD",
+        "country": "USA",
+        "latitude": 39.288,
+        "longitude": -76.617
+      },
+      {
+        "city_code": "PIT",
+        "city_name": "Pittsburgh",
+        "state": "PA",
+        "country": "USA",
+        "latitude": 40.437,
+        "longitude": -80.0
+      },
+      {
+        "city_code": "PHL",
+        "city_name": "Philadelphia",
+        "state": "PA",
+        "country": "USA",
+        "latitude": 39.95,
+        "longitude": -75.15
+      },
+      {
+        "city_code": "WAS",
+        "city_name": "Washington",
+        "state": "DC",
+        "country": "USA",
+        "latitude": 38.892,
+        "longitude": -77.017
+      },
+      {
+        "city_code": "NYC",
+        "city_name": "New York",
+        "state": "NY",
+        "country": "USA",
+        "latitude": 40.849,
+        "longitude": -73.867
+      },
+      {
+        "city_code": "ATL",
+        "city_name": "Atlanta",
+        "state": "GA",
+        "country": "USA",
+        "latitude": 33.763,
+        "longitude": -84.317
+      },
+      {
+        "city_code": "EWR",
+        "city_name": "Newark",
+        "state": "NJ",
+        "country": "USA",
+        "latitude": 40.737,
+        "longitude": -74.167
+      },
+      {
+        "city_code": "FRE",
+        "city_name": "Frederick",
+        "state": "MD",
+        "country": "USA",
+        "latitude": 39.415,
+        "longitude": -77.417
+      },
+      {
+        "city_code": "NAR",
+        "city_name": "Newark",
+        "state": "DE",
+        "country": "USA",
+        "latitude": 39.683,
+        "longitude": -75.75
+      },
+      {
+        "city_code": "SAN",
+        "city_name": "San Diego",
+        "state": "CA",
+        "country": "USA",
+        "latitude": 32.713,
+        "longitude": -117.15
+      },
+      {
+        "city_code": "LOS",
+        "city_name": "Los Angeles",
+        "state": "CA",
+        "country": "USA",
+        "latitude": 34.058,
+        "longitude": -118.25
+      },
+      {
+        "city_code": "HON",
+        "city_name": "Honolulu",
+        "state": "HI",
+        "country": "USA",
+        "latitude": 21.313,
+        "longitude": -157.85
+      },
+      {
+        "city_code": "SFO",
+        "city_name": "San Francisco",
+        "state": "CA",
+        "country": "USA",
+        "latitude": 37.775,
+        "longitude": -122.417
+      },
+      {
+        "city_code": "PVD",
+        "city_name": "Providence",
+        "state": "RI",
+        "country": "USA",
+        "latitude": 41.817,
+        "longitude": -71.4
+      },
+      {
+        "city_code": "BOS",
+        "city_name": "Boston",
+        "state": "MA",
+        "country": "USA",
+        "latitude": 42.362,
+        "longitude": -71.05
+      },
+      {
+        "city_code": "DET",
+        "city_name": "Detroit",
+        "state": "MI",
+        "country": "USA",
+        "latitude": 42.323,
+        "longitude": -83.167
+      },
+      {
+        "city_code": "CHI",
+        "city_name": "Chicago",
+        "state": "IL",
+        "country": "USA",
+        "latitude": 41.883,
+        "longitude": -87.617
+      },
+      {
+        "city_code": "ROC",
+        "city_name": "Rochester",
+        "state": "NY",
+        "country": "USA",
+        "latitude": 43.158,
+        "longitude": -77.6
+      },
+      {
+        "city_code": "DAL",
+        "city_name": "Dallas",
+        "state": "TX",
+        "country": "USA",
+        "latitude": 32.777,
+        "longitude": -96.8
+      },
+      {
+        "city_code": "HOU",
+        "city_name": "Houston",
+        "state": "TX",
+        "country": "USA",
+        "latitude": 29.834,
+        "longitude": -95.0
+      },
+      {
+        "city_code": "MIA",
+        "city_name": "Miami",
+        "state": "FL",
+        "country": "USA",
+        "latitude": 25.465,
+        "longitude": -80.15
+      },
+      {
+        "city_code": "CPK",
+        "city_name": "College Park",
+        "state": "MD",
+        "country": "USA",
+        "latitude": 38.987,
+        "longitude": -76.933
+      },
+      {
+        "city_code": "YYZ",
+        "city_name": "Toronto",
+        "state": "ON",
+        "country": "CANADA",
+        "latitude": 43.65,
+        "longitude": -79.333
+      },
+      {
+        "city_code": "DEL",
+        "city_name": "Delhi",
+        "state": "DE",
+        "country": "INDIA",
+        "latitude": 28.617,
+        "longitude": 77.217
+      },
+      {
+        "city_code": "PEK",
+        "city_name": "Beijing",
+        "state": "BE",
+        "country": "CHINA",
+        "latitude": 39.917,
+        "longitude": 116.417
+      },
+      {
+        "city_code": "HKG",
+        "city_name": "Hong Kong",
+        "state": "HK",
+        "country": "CHINA",
+        "latitude": 22.25,
+        "longitude": 114.167
+      },
+      {
+        "city_code": "TYO",
+        "city_name": "Tokyo",
+        "state": "XX",
+        "country": "JAPAN",
+        "latitude": 35.7,
+        "longitude": 139.767
+      },
+      {
+        "city_code": "LON",
+        "city_name": "London",
+        "state": "EN",
+        "country": "UK",
+        "latitude": 51.5,
+        "longitude": -0.167
+      },
+      {
+        "city_code": "PAR",
+        "city_name": "Paris",
+        "state": "XX",
+        "country": "FRANCE",
+        "latitude": 48.867,
+        "longitude": 2.333
+      },
+      {
+        "city_code": "JNB",
+        "city_name": "Johannesburg",
+        "state": "XX",
+        "country": "SAFRICA",
+        "latitude": -25.55,
+        "longitude": 28.0
+      },
+      {
+        "city_code": "BKK",
+        "city_name": "Bangkok",
+        "state": "XX",
+        "country": "THAILAND",
+        "latitude": 13.733,
+        "longitude": 100.5
+      }
+    ],
+    "Direct_distance": [
+      {
+        "city1_code": "BAL",
+        "city2_code": "ATL",
+        "distance": 576
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "BAL",
+        "distance": 0
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "BKK",
+        "distance": 9631
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "BOS",
+        "distance": 370
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "CHI",
+        "distance": 621
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "CPK",
+        "distance": 21
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "DAL",
+        "distance": 1217
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "DEL",
+        "distance": 7469
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "DET",
+        "distance": 408
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "EWR",
+        "distance": 169
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "FRE",
+        "distance": 35
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "HKG",
+        "distance": 8409
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "HON",
+        "distance": 4832
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "HOU",
+        "distance": 1240
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "JNB",
+        "distance": 7850
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "LON",
+        "distance": 3652
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "LOS",
+        "distance": 2329
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "MIA",
+        "distance": 946
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "NAR",
+        "distance": 71
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "NYC",
+        "distance": 185
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "PAR",
+        "distance": 3800
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "PEK",
+        "distance": 8041
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "PHL",
+        "distance": 105
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "PIT",
+        "distance": 210
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "PVD",
+        "distance": 328
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "ROC",
+        "distance": 277
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "SAN",
+        "distance": 2295
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "SFO",
+        "distance": 2457
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "TYO",
+        "distance": 6740
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "WAS",
+        "distance": 35
+      },
+      {
+        "city1_code": "BAL",
+        "city2_code": "YYZ",
+        "distance": 347
+      },
+      {
+        "city1_code": "ATL",
+        "city2_code": "BAL",
+        "distance": 576
+      },
+      {
+        "city1_code": "ATL",
+        "city2_code": "PHL",
+        "distance": 665
+      },
+      {
+        "city1_code": "BKK",
+        "city2_code": "BAL",
+        "distance": 9631
+      },
+      {
+        "city1_code": "BOS",
+        "city2_code": "BAL",
+        "distance": 370
+      },
+      {
+        "city1_code": "BOS",
+        "city2_code": "EWR",
+        "distance": 200
+      },
+      {
+        "city1_code": "BOS",
+        "city2_code": "PAR",
+        "distance": 3448
+      },
+      {
+        "city1_code": "BOS",
+        "city2_code": "PHL",
+        "distance": 280
+      },
+      {
+        "city1_code": "CHI",
+        "city2_code": "BAL",
+        "distance": 621
+      },
+      {
+        "city1_code": "CHI",
+        "city2_code": "PHL",
+        "distance": 678
+      },
+      {
+        "city1_code": "CPK",
+        "city2_code": "BAL",
+        "distance": 21
+      },
+      {
+        "city1_code": "DAL",
+        "city2_code": "BAL",
+        "distance": 1217
+      },
+      {
+        "city1_code": "DEL",
+        "city2_code": "BAL",
+        "distance": 7469
+      },
+      {
+        "city1_code": "DET",
+        "city2_code": "BAL",
+        "distance": 408
+      },
+      {
+        "city1_code": "DET",
+        "city2_code": "EWR",
+        "distance": 488
+      },
+      {
+        "city1_code": "DET",
+        "city2_code": "PHL",
+        "distance": 453
+      },
+      {
+        "city1_code": "EWR",
+        "city2_code": "BAL",
+        "distance": 169
+      },
+      {
+        "city1_code": "EWR",
+        "city2_code": "BOS",
+        "distance": 200
+      },
+      {
+        "city1_code": "EWR",
+        "city2_code": "DET",
+        "distance": 488
+      },
+      {
+        "city1_code": "EWR",
+        "city2_code": "LON",
+        "distance": 3458
+      }
+    ],
+    "Student": [
+      {
+        "StuID": 1001,
+        "LName": "Smith",
+        "Fname": "Linda",
+        "Age": 18,
+        "Sex": "F",
+        "Major": 600,
+        "Advisor": 1121,
+        "city_code": "BAL"
+      },
+      {
+        "StuID": 1002,
+        "LName": "Kim",
+        "Fname": "Tracy",
+        "Age": 19,
+        "Sex": "F",
+        "Major": 600,
+        "Advisor": 7712,
+        "city_code": "HKG"
+      },
+      {
+        "StuID": 1003,
+        "LName": "Jones",
+        "Fname": "Shiela",
+        "Age": 21,
+        "Sex": "F",
+        "Major": 600,
+        "Advisor": 7792,
+        "city_code": "WAS"
+      },
+      {
+        "StuID": 1004,
+        "LName": "Kumar",
+        "Fname": "Dinesh",
+        "Age": 20,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 8423,
+        "city_code": "CHI"
+      },
+      {
+        "StuID": 1005,
+        "LName": "Gompers",
+        "Fname": "Paul",
+        "Age": 26,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 1121,
+        "city_code": "YYZ"
+      },
+      {
+        "StuID": 1006,
+        "LName": "Schultz",
+        "Fname": "Andy",
+        "Age": 18,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 1148,
+        "city_code": "BAL"
+      },
+      {
+        "StuID": 1007,
+        "LName": "Apap",
+        "Fname": "Lisa",
+        "Age": 18,
+        "Sex": "F",
+        "Major": 600,
+        "Advisor": 8918,
+        "city_code": "PIT"
+      },
+      {
+        "StuID": 1008,
+        "LName": "Nelson",
+        "Fname": "Jandy",
+        "Age": 20,
+        "Sex": "F",
+        "Major": 600,
+        "Advisor": 9172,
+        "city_code": "BAL"
+      },
+      {
+        "StuID": 1009,
+        "LName": "Tai",
+        "Fname": "Eric",
+        "Age": 19,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 2192,
+        "city_code": "YYZ"
+      },
+      {
+        "StuID": 1010,
+        "LName": "Lee",
+        "Fname": "Derek",
+        "Age": 17,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 2192,
+        "city_code": "HOU"
+      },
+      {
+        "StuID": 1011,
+        "LName": "Adams",
+        "Fname": "David",
+        "Age": 22,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 1148,
+        "city_code": "PHL"
+      },
+      {
+        "StuID": 1012,
+        "LName": "Davis",
+        "Fname": "Steven",
+        "Age": 20,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 7723,
+        "city_code": "PIT"
+      },
+      {
+        "StuID": 1014,
+        "LName": "Norris",
+        "Fname": "Charles",
+        "Age": 18,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 8741,
+        "city_code": "DAL"
+      },
+      {
+        "StuID": 1015,
+        "LName": "Lee",
+        "Fname": "Susan",
+        "Age": 16,
+        "Sex": "F",
+        "Major": 600,
+        "Advisor": 8721,
+        "city_code": "HKG"
+      },
+      {
+        "StuID": 1016,
+        "LName": "Schwartz",
+        "Fname": "Mark",
+        "Age": 17,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 2192,
+        "city_code": "DET"
+      },
+      {
+        "StuID": 1017,
+        "LName": "Wilson",
+        "Fname": "Bruce",
+        "Age": 27,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 1148,
+        "city_code": "LON"
+      },
+      {
+        "StuID": 1018,
+        "LName": "Leighton",
+        "Fname": "Michael",
+        "Age": 20,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 1121,
+        "city_code": "PIT"
+      },
+      {
+        "StuID": 1019,
+        "LName": "Pang",
+        "Fname": "Arthur",
+        "Age": 18,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 2192,
+        "city_code": "WAS"
+      },
+      {
+        "StuID": 1020,
+        "LName": "Thornton",
+        "Fname": "Ian",
+        "Age": 22,
+        "Sex": "M",
+        "Major": 520,
+        "Advisor": 7271,
+        "city_code": "NYC"
+      },
+      {
+        "StuID": 1021,
+        "LName": "Andreou",
+        "Fname": "George",
+        "Age": 19,
+        "Sex": "M",
+        "Major": 520,
+        "Advisor": 8722,
+        "city_code": "NYC"
+      },
+      {
+        "StuID": 1022,
+        "LName": "Woods",
+        "Fname": "Michael",
+        "Age": 17,
+        "Sex": "M",
+        "Major": 540,
+        "Advisor": 8722,
+        "city_code": "PHL"
+      },
+      {
+        "StuID": 1023,
+        "LName": "Shieber",
+        "Fname": "David",
+        "Age": 20,
+        "Sex": "M",
+        "Major": 520,
+        "Advisor": 8722,
+        "city_code": "NYC"
+      },
+      {
+        "StuID": 1024,
+        "LName": "Prater",
+        "Fname": "Stacy",
+        "Age": 18,
+        "Sex": "F",
+        "Major": 540,
+        "Advisor": 7271,
+        "city_code": "BAL"
+      },
+      {
+        "StuID": 1025,
+        "LName": "Goldman",
+        "Fname": "Mark",
+        "Age": 18,
+        "Sex": "M",
+        "Major": 520,
+        "Advisor": 7134,
+        "city_code": "PIT"
+      },
+      {
+        "StuID": 1026,
+        "LName": "Pang",
+        "Fname": "Eric",
+        "Age": 19,
+        "Sex": "M",
+        "Major": 520,
+        "Advisor": 7134,
+        "city_code": "HKG"
+      },
+      {
+        "StuID": 1027,
+        "LName": "Brody",
+        "Fname": "Paul",
+        "Age": 18,
+        "Sex": "M",
+        "Major": 520,
+        "Advisor": 8723,
+        "city_code": "LOS"
+      },
+      {
+        "StuID": 1028,
+        "LName": "Rugh",
+        "Fname": "Eric",
+        "Age": 20,
+        "Sex": "M",
+        "Major": 550,
+        "Advisor": 2311,
+        "city_code": "ROC"
+      },
+      {
+        "StuID": 1029,
+        "LName": "Han",
+        "Fname": "Jun",
+        "Age": 17,
+        "Sex": "M",
+        "Major": 100,
+        "Advisor": 2311,
+        "city_code": "PEK"
+      },
+      {
+        "StuID": 1030,
+        "LName": "Cheng",
+        "Fname": "Lisa",
+        "Age": 21,
+        "Sex": "F",
+        "Major": 550,
+        "Advisor": 2311,
+        "city_code": "SFO"
+      },
+      {
+        "StuID": 1031,
+        "LName": "Smith",
+        "Fname": "Sarah",
+        "Age": 20,
+        "Sex": "F",
+        "Major": 550,
+        "Advisor": 8772,
+        "city_code": "PHL"
+      },
+      {
+        "StuID": 1032,
+        "LName": "Brown",
+        "Fname": "Eric",
+        "Age": 20,
+        "Sex": "M",
+        "Major": 550,
+        "Advisor": 8772,
+        "city_code": "ATL"
+      },
+      {
+        "StuID": 1033,
+        "LName": "Simms",
+        "Fname": "William",
+        "Age": 18,
+        "Sex": "M",
+        "Major": 550,
+        "Advisor": 8772,
+        "city_code": "NAR"
+      },
+      {
+        "StuID": 1034,
+        "LName": "Epp",
+        "Fname": "Eric",
+        "Age": 18,
+        "Sex": "M",
+        "Major": 50,
+        "Advisor": 5718,
+        "city_code": "BOS"
+      },
+      {
+        "StuID": 1035,
+        "LName": "Schmidt",
+        "Fname": "Sarah",
+        "Age": 26,
+        "Sex": "F",
+        "Major": 50,
+        "Advisor": 5718,
+        "city_code": "WAS"
+      }
+    ]
+  },
+  "data_truncated": [
+    "Direct_distance"
+  ],
+  "m1_clean": false,
+  "source": "spider_test"
+}

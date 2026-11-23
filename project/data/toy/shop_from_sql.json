@@ -1,0 +1,168 @@
+{
+  "name": "shop",
+  "entities": [
+    {
+      "name": "Customer",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "unique": true,
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Order",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "placed_on",
+          "type": "date",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "OrderLine",
+      "attributes": [
+        {
+          "name": "order_id",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "product_id",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "qty",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Order.customer_id->Customer.id",
+      "from": "Order",
+      "from_attr": "customer_id",
+      "to": "Customer",
+      "to_attr": "id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "OrderLine.product_id->Product.id",
+      "from": "OrderLine",
+      "from_attr": "product_id",
+      "to": "Product",
+      "to_attr": "id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "OrderLine.order_id->Order.id",
+      "from": "OrderLine",
+      "from_attr": "order_id",
+      "to": "Order",
+      "to_attr": "id",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Customer": [
+      {
+        "id": 1,
+        "name": "Ann",
+        "email": "a@x"
+      },
+      {
+        "id": 2,
+        "name": "Bo",
+        "email": "b@x"
+      }
+    ],
+    "Order": [
+      {
+        "id": 10,
+        "customer_id": 1,
+        "placed_on": null
+      },
+      {
+        "id": 11,
+        "customer_id": 1,
+        "placed_on": null
+      },
+      {
+        "id": 12,
+        "customer_id": 2,
+        "placed_on": null
+      }
+    ],
+    "OrderLine": [
+      {
+        "order_id": 10,
+        "product_id": 5,
+        "qty": 1
+      },
+      {
+        "order_id": 11,
+        "product_id": 6,
+        "qty": 2
+      }
+    ],
+    "Product": [
+      {
+        "id": 5,
+        "title": "pen"
+      },
+      {
+        "id": 6,
+        "title": "ink"
+      }
+    ]
+  }
+}

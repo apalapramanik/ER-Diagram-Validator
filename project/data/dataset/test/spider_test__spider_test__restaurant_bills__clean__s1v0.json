@@ -1,0 +1,270 @@
+{
+  "name": "spider_test__spider_test__restaurant_bills__clean__s1v0",
+  "entities": [
+    {
+      "name": "branch",
+      "attributes": [
+        {
+          "name": "Branch_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Manager",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Years_opened",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Location_of_office",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "customer",
+      "attributes": [
+        {
+          "name": "Customer_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Nationality",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Card_Credit",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Level_of_Membership",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "customer_order",
+      "attributes": [
+        {
+          "name": "Customer_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Branch_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Dish_Name",
+          "type": "text",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Quantity",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "customer_order.Branch_ID->branch.Branch_ID",
+      "from": "customer_order",
+      "from_attr": "Branch_ID",
+      "to": "branch",
+      "to_attr": "Branch_ID",
+      "cardinality": "M:N"
+    },
+    {
+      "name": "customer_order.Customer_ID->customer.Customer_ID",
+      "from": "customer_order",
+      "from_attr": "Customer_ID",
+      "to": "customer",
+      "to_attr": "Customer_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "branch": [
+      {
+        "Branch_ID": 1,
+        "Manager": "Ashby Lazale",
+        "Years_opened": 5,
+        "Location_of_office": "Hartford"
+      },
+      {
+        "Branch_ID": 2,
+        "Manager": "Breton Robert",
+        "Years_opened": 4,
+        "Location_of_office": "Waterbury"
+      },
+      {
+        "Branch_ID": 3,
+        "Manager": "Campbell Jessie",
+        "Years_opened": 6,
+        "Location_of_office": "Hartford"
+      },
+      {
+        "Branch_ID": 4,
+        "Manager": "Cobb Sedrick",
+        "Years_opened": 2,
+        "Location_of_office": "Waterbury"
+      },
+      {
+        "Branch_ID": 5,
+        "Manager": "Hayes Steven",
+        "Years_opened": 3,
+        "Location_of_office": "Cheshire"
+      },
+      {
+        "Branch_ID": 6,
+        "Manager": "Komisarjevsky Joshua",
+        "Years_opened": 2,
+        "Location_of_office": "Cheshire"
+      },
+      {
+        "Branch_ID": 7,
+        "Manager": "Peeler Russell",
+        "Years_opened": 6,
+        "Location_of_office": "Bridgeport"
+      },
+      {
+        "Branch_ID": 8,
+        "Manager": "Reynolds Richard",
+        "Years_opened": 8,
+        "Location_of_office": "Waterbury"
+      },
+      {
+        "Branch_ID": 9,
+        "Manager": "Rizzo Todd",
+        "Years_opened": 4,
+        "Location_of_office": "Waterbury"
+      },
+      {
+        "Branch_ID": 10,
+        "Manager": "Webb Daniel",
+        "Years_opened": 2,
+        "Location_of_office": "Hartford"
+      }
+    ],
+    "customer": [
+      {
+        "Customer_ID": 1,
+        "Name": "Arthur Morris",
+        "Nationality": "Australia",
+        "Card_Credit": 87.0,
+        "Level_of_Membership": 3
+      },
+      {
+        "Customer_ID": 2,
+        "Name": "Denis Compton",
+        "Nationality": "England",
+        "Card_Credit": 62.44,
+        "Level_of_Membership": 2
+      },
+      {
+        "Customer_ID": 3,
+        "Name": "Donald Bradman",
+        "Nationality": "Australia",
+        "Card_Credit": 72.57,
+        "Level_of_Membership": 2
+      },
+      {
+        "Customer_ID": 4,
+        "Name": "Cyril Washbrook",
+        "Nationality": "England",
+        "Card_Credit": 50.85,
+        "Level_of_Membership": 1
+      },
+      {
+        "Customer_ID": 5,
+        "Name": "Len Hutton",
+        "Nationality": "England",
+        "Card_Credit": 42.75,
+        "Level_of_Membership": 0
+      },
+      {
+        "Customer_ID": 6,
+        "Name": "Sid Barnes",
+        "Nationality": "Australia",
+        "Card_Credit": 82.25,
+        "Level_of_Membership": 1
+      },
+      {
+        "Customer_ID": 7,
+        "Name": "Bill Edrich",
+        "Nationality": "England",
+        "Card_Credit": 31.9,
+        "Level_of_Membership": 1
+      },
+      {
+        "Customer_ID": 8,
+        "Name": "Lindsay Hassett",
+        "Nationality": "Australia",
+        "Card_Credit": 44.28,
+        "Level_of_Membership": 1
+      }
+    ],
+    "customer_order": [
+      {
+        "Customer_ID": 2,
+        "Branch_ID": 10,
+        "Dish_Name": "Ma Po Tofu",
+        "Quantity": 1
+      },
+      {
+        "Customer_ID": 2,
+        "Branch_ID": 9,
+        "Dish_Name": "Kung Pao Chicken",
+        "Quantity": 2
+      },
+      {
+        "Customer_ID": 3,
+        "Branch_ID": 10,
+        "Dish_Name": "Peking Roasted Duck",
+        "Quantity": 1
+      },
+      {
+        "Customer_ID": 4,
+        "Branch_ID": 6,
+        "Dish_Name": "Chow Mein",
+        "Quantity": 2
+      },
+      {
+        "Customer_ID": 5,
+        "Branch_ID": 6,
+        "Dish_Name": "Chow Mein",
+        "Quantity": 1
+      },
+      {
+        "Customer_ID": 1,
+        "Branch_ID": 10,
+        "Dish_Name": "Spring Rolls",
+        "Quantity": 4
+      }
+    ]
+  }
+}

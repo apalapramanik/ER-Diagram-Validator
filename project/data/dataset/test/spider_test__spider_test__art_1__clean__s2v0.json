@@ -1,0 +1,373 @@
+{
+  "name": "spider_test__spider_test__art_1__clean__s2v0",
+  "entities": [
+    {
+      "name": "Artists",
+      "attributes": [
+        {
+          "name": "artistID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "lname",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "fname",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "birthYear",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "deathYear",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Paintings",
+      "attributes": [
+        {
+          "name": "paintingID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "height_mm",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "width_mm",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "medium",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "mediumOn",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "location",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "painterID",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Sculptures",
+      "attributes": [
+        {
+          "name": "sculptureID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "medium",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "location",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "sculptorID",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Paintings.painterID->Artists.artistID",
+      "from": "Paintings",
+      "from_attr": "painterID",
+      "to": "Artists",
+      "to_attr": "fname",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Sculptures.sculptorID->Artists.artistID",
+      "from": "Sculptures",
+      "from_attr": "sculptorID",
+      "to": "Artists",
+      "to_attr": "artistID",
+      "cardinality": "M:N"
+    }
+  ],
+  "data": {
+    "Artists": [
+      {
+        "artistID": 111,
+        "lname": "Seurat",
+        "fname": "Georges",
+        "birthYear": 1859,
+        "deathYear": 1891
+      },
+      {
+        "artistID": 222,
+        "lname": "Picasso",
+        "fname": "Pablo",
+        "birthYear": 1881,
+        "deathYear": 1973
+      },
+      {
+        "artistID": 333,
+        "lname": "van Gogh",
+        "fname": "Vincent",
+        "birthYear": 1853,
+        "deathYear": 1890
+      },
+      {
+        "artistID": 444,
+        "lname": "Cassatt",
+        "fname": "Mary",
+        "birthYear": 1844,
+        "deathYear": 1926
+      },
+      {
+        "artistID": 555,
+        "lname": "Degas",
+        "fname": "Edgar",
+        "birthYear": 1834,
+        "deathYear": 1917
+      }
+    ],
+    "Paintings": [
+      {
+        "paintingID": 80,
+        "title": "A Sunday on La Grande Jatte",
+        "year": 1884,
+        "height_mm": 2076,
+        "width_mm": 3080,
+        "medium": "oil",
+        "mediumOn": "canvas",
+        "location": "Gallery 240",
+        "painterID": 111
+      },
+      {
+        "paintingID": 81,
+        "title": "Final Study for \"Bathers at Asnieres\"",
+        "year": 1883,
+        "height_mm": 159,
+        "width_mm": 251,
+        "medium": "oil",
+        "mediumOn": "panel",
+        "location": "Gallery 240",
+        "painterID": 111
+      },
+      {
+        "paintingID": 82,
+        "title": "Tree Trunks (study for La Grande Jatte)",
+        "year": 1884,
+        "height_mm": 474,
+        "width_mm": 615,
+        "medium": "conte crayon",
+        "mediumOn": "ivory laid paper",
+        "location": null,
+        "painterID": 111
+      },
+      {
+        "paintingID": 83,
+        "title": "Abstraction: Background with Blue Cloudy Sky",
+        "year": 1930,
+        "height_mm": 660,
+        "width_mm": 492,
+        "medium": "oil",
+        "mediumOn": "panel",
+        "location": "Rice Building Special Exhibition Galleries",
+        "painterID": 222
+      },
+      {
+        "paintingID": 84,
+        "title": "Head of Young Girl",
+        "year": 1945,
+        "height_mm": 271,
+        "width_mm": 210,
+        "medium": "lithograph",
+        "mediumOn": "ivory wove paper",
+        "location": null,
+        "painterID": 222
+      },
+      {
+        "paintingID": 85,
+        "title": "Still Life",
+        "year": 1922,
+        "height_mm": 816,
+        "width_mm": 1006,
+        "medium": "oil",
+        "mediumOn": "canvas",
+        "location": "Rice Building Special Exhibition Galleries",
+        "painterID": 222
+      },
+      {
+        "paintingID": 86,
+        "title": "A Peasant Woman Digging in Front of Her Cottage",
+        "year": 1885,
+        "height_mm": 313,
+        "width_mm": 419,
+        "medium": "oil",
+        "mediumOn": "canvas",
+        "location": "Gallery 241",
+        "painterID": 333
+      },
+      {
+        "paintingID": 87,
+        "title": "The Bedroom",
+        "year": 1889,
+        "height_mm": 313,
+        "width_mm": 419,
+        "medium": "oil",
+        "mediumOn": "canvas",
+        "location": "Gallery 241",
+        "painterID": 333
+      },
+      {
+        "paintingID": 88,
+        "title": "The Drinkers",
+        "year": 1890,
+        "height_mm": 568,
+        "width_mm": 733,
+        "medium": "oil",
+        "mediumOn": "canvas",
+        "location": "Gallery 241",
+        "painterID": 333
+      },
+      {
+        "paintingID": 89,
+        "title": "Terrace and Observation Deck at the Moulin de Blute-Fin, Montmartre",
+        "year": 1887,
+        "height_mm": 435,
+        "width_mm": 330,
+        "medium": "oil",
+        "mediumOn": "canvas",
+        "location": "Gallery 241",
+        "painterID": 333
+      },
+      {
+        "paintingID": 90,
+        "title": "On a Balcony",
+        "year": 1878,
+        "height_mm": 899,
+        "width_mm": 652,
+        "medium": "oil",
+        "mediumOn": "canvas",
+        "location": "Gallery 273",
+        "painterID": 444
+      },
+      {
+        "paintingID": 91,
+        "title": "The Child's Bath",
+        "year": 1893,
+        "height_mm": 1003,
+        "width_mm": 661,
+        "medium": "oil",
+        "mediumOn": "canvas",
+        "location": "Gallery 273",
+        "painterID": 444
+      },
+      {
+        "paintingID": 92,
+        "title": "After the Bullfight",
+        "year": 1873,
+        "height_mm": 825,
+        "width_mm": 640,
+        "medium": "oil",
+        "mediumOn": "canvas",
+        "location": null,
+        "painterID": 444
+      },
+      {
+        "paintingID": 93,
+        "title": "Cafe Singer",
+        "year": 1879,
+        "height_mm": 535,
+        "width_mm": 418,
+        "medium": "oil",
+        "mediumOn": "canvas",
+        "location": "Gallery 226",
+        "painterID": 555
+      }
+    ],
+    "Sculptures": [
+      {
+        "sculptureID": 20,
+        "title": "Female Figure",
+        "year": 1945,
+        "medium": "bronze",
+        "location": null,
+        "sculptorID": 222
+      },
+      {
+        "sculptureID": 21,
+        "title": "Arabesque",
+        "year": 1885,
+        "medium": "bronze",
+        "location": "Gallery 226",
+        "sculptorID": 555
+      },
+      {
+        "sculptureID": 22,
+        "title": "Spanish Dance",
+        "year": 1883,
+        "medium": "bronze",
+        "location": "Gallery 226",
+        "sculptorID": 555
+      },
+      {
+        "sculptureID": 23,
+        "title": "The Tub",
+        "year": 1889,
+        "medium": "bronze",
+        "location": "Gallery 226",
+        "sculptorID": 555
+      }
+    ]
+  }
+}

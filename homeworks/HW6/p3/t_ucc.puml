@@ -1,0 +1,27 @@
+@startuml
+left to right direction
+
+actor "Lab User" as A1
+actor "Lab Personnel" as A2
+actor "Lab Manager" as A3
+actor "Technical Developer" as A4
+
+rectangle "Lab Equipment System" {
+    usecase "Add Equipment Details" as UC1
+    usecase "Update Equipment" as UC2
+    usecase "View Equipment Status" as UC3
+    usecase "View Lab Equipment" as UC4
+}
+
+A1 -- UC1
+A1 -- UC2
+
+A2 -- UC2
+A2 -- UC3
+A2 -- UC4
+
+A3 -- UC3
+
+A4 -- UC4
+
+@enduml

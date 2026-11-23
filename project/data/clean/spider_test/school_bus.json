@@ -1,0 +1,287 @@
+{
+  "name": "school_bus",
+  "entities": [
+    {
+      "name": "driver",
+      "attributes": [
+        {
+          "name": "Driver_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Party",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Home_city",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Age",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "school",
+      "attributes": [
+        {
+          "name": "School_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Grade",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "School",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "school_bus",
+      "attributes": [
+        {
+          "name": "School_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Driver_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Years_Working",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "If_full_time",
+          "type": "bool",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "school_bus.Driver_ID->driver.Driver_ID",
+      "from": "school_bus",
+      "from_attr": "Driver_ID",
+      "to": "driver",
+      "to_attr": "Driver_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "school_bus.School_ID->school.School_ID",
+      "from": "school_bus",
+      "from_attr": "School_ID",
+      "to": "school",
+      "to_attr": "School_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "driver": [
+      {
+        "Driver_ID": 1,
+        "Name": "Matthew Ritter",
+        "Party": "Dem",
+        "Home_city": "Hartford",
+        "Age": 40
+      },
+      {
+        "Driver_ID": 2,
+        "Name": "Dan Carter",
+        "Party": "Rep",
+        "Home_city": "Bethel",
+        "Age": 30
+      },
+      {
+        "Driver_ID": 3,
+        "Name": "Minnie Gonzalez",
+        "Party": "Dem",
+        "Home_city": "Hartford",
+        "Age": 46
+      },
+      {
+        "Driver_ID": 4,
+        "Name": "Angel Acre",
+        "Party": "Dem",
+        "Home_city": "Hartford",
+        "Age": 42
+      },
+      {
+        "Driver_ID": 5,
+        "Name": "Brandon McGee",
+        "Party": "Dem",
+        "Home_city": "Hartford",
+        "Age": 45
+      },
+      {
+        "Driver_ID": 6,
+        "Name": "Edwin Vargas",
+        "Party": "Dem",
+        "Home_city": "Hartford",
+        "Age": 52
+      },
+      {
+        "Driver_ID": 7,
+        "Name": "Douglas McCrory",
+        "Party": "Dem",
+        "Home_city": "Hartford",
+        "Age": 36
+      },
+      {
+        "Driver_ID": 8,
+        "Name": "Timothy Ackert",
+        "Party": "Rep",
+        "Home_city": "Coventry",
+        "Age": 35
+      },
+      {
+        "Driver_ID": 9,
+        "Name": "Jason Rojas",
+        "Party": "Dem",
+        "Home_city": "East Hartford",
+        "Age": 38
+      },
+      {
+        "Driver_ID": 10,
+        "Name": "Henry Genga",
+        "Party": "Dem",
+        "Home_city": "East Hartford",
+        "Age": 37
+      },
+      {
+        "Driver_ID": 11,
+        "Name": "Tim Larson",
+        "Party": "Dem",
+        "Home_city": "East Hartford",
+        "Age": 36
+      },
+      {
+        "Driver_ID": 12,
+        "Name": "Geoff Luxenberg",
+        "Party": "Dem",
+        "Home_city": "Manchester",
+        "Age": 52
+      }
+    ],
+    "school": [
+      {
+        "School_ID": 1,
+        "Grade": "Kindergarten",
+        "School": "Noelani Elementary School",
+        "Location": "Honolulu, Hawaii",
+        "Type": "Public"
+      },
+      {
+        "School_ID": 2,
+        "Grade": "1st-3rd grade",
+        "School": "St. Francis Assisi",
+        "Location": "Jakarta, Indonesia",
+        "Type": "Private Catholic"
+      },
+      {
+        "School_ID": 3,
+        "Grade": "4th grade",
+        "School": "State Elementary School Menteng 01",
+        "Location": "Jakarta, Indonesia",
+        "Type": "Public"
+      },
+      {
+        "School_ID": 4,
+        "Grade": "5th-12th grade",
+        "School": "Punahou School",
+        "Location": "Honolulu, Hawaii",
+        "Type": "Private"
+      },
+      {
+        "School_ID": 5,
+        "Grade": "Freshman\u2013Sophomore year",
+        "School": "Occidental College",
+        "Location": "Los Angeles, California",
+        "Type": "Private"
+      },
+      {
+        "School_ID": 6,
+        "Grade": "Junior\u2013Senior year",
+        "School": "Columbia University",
+        "Location": "New York City",
+        "Type": "Private"
+      },
+      {
+        "School_ID": 7,
+        "Grade": "College",
+        "School": "Harvard Law School",
+        "Location": "Cambridge, Massachusetts",
+        "Type": "Private"
+      }
+    ],
+    "school_bus": [
+      {
+        "School_ID": 1,
+        "Driver_ID": 10,
+        "Years_Working": 10,
+        "If_full_time": "F"
+      },
+      {
+        "School_ID": 5,
+        "Driver_ID": 7,
+        "Years_Working": 8,
+        "If_full_time": "T"
+      },
+      {
+        "School_ID": 3,
+        "Driver_ID": 4,
+        "Years_Working": 6,
+        "If_full_time": "T"
+      },
+      {
+        "School_ID": 7,
+        "Driver_ID": 9,
+        "Years_Working": 2,
+        "If_full_time": "T"
+      },
+      {
+        "School_ID": 4,
+        "Driver_ID": 3,
+        "Years_Working": 3,
+        "If_full_time": "T"
+      }
+    ]
+  },
+  "m1_clean": true,
+  "source": "spider_test"
+}

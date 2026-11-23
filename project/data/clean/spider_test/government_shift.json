@@ -1,0 +1,758 @@
+{
+  "name": "government_shift",
+  "entities": [
+    {
+      "name": "Analytical_Layer",
+      "attributes": [
+        {
+          "name": "Analytical_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Customers_and_Services_ID",
+          "type": "varchar(40)",
+          "nullable": false
+        },
+        {
+          "name": "Pattern_Recognition",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "Analytical_Layer_Type_Code",
+          "type": "char(15)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Channels",
+      "attributes": [
+        {
+          "name": "Channel_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Channel_Details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Customer_Interactions",
+      "attributes": [
+        {
+          "name": "Customer_Interaction_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Channel_ID",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Customer_ID",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Service_ID",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Status_Code",
+          "type": "char(15)",
+          "nullable": true
+        },
+        {
+          "name": "Services_and_Channels_Details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "attributes": [
+        {
+          "name": "Customer_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Customer_Details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Customers_and_Services",
+      "attributes": [
+        {
+          "name": "Customers_and_Services_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Customer_ID",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Service_ID",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Customers_and_Services_Details",
+          "type": "char(15)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Integration_Platform",
+      "attributes": [
+        {
+          "name": "Integration_Platform_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Customer_Interaction_ID",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "Integration_Platform_Details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "attributes": [
+        {
+          "name": "Service_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Service_Details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Analytical_Layer.Customers_and_Services_ID->Customers_and_Services.Customers_and_Services_ID",
+      "from": "Analytical_Layer",
+      "from_attr": "Customers_and_Services_ID",
+      "to": "Customers_and_Services",
+      "to_attr": "Customers_and_Services_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Customer_Interactions.Customer_ID->Customers.Customer_ID",
+      "from": "Customer_Interactions",
+      "from_attr": "Customer_ID",
+      "to": "Customers",
+      "to_attr": "Customer_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Customer_Interactions.Channel_ID->Channels.Channel_ID",
+      "from": "Customer_Interactions",
+      "from_attr": "Channel_ID",
+      "to": "Channels",
+      "to_attr": "Channel_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Customer_Interactions.Service_ID->Services.Service_ID",
+      "from": "Customer_Interactions",
+      "from_attr": "Service_ID",
+      "to": "Services",
+      "to_attr": "Service_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Customers_and_Services.Customer_ID->Customers.Customer_ID",
+      "from": "Customers_and_Services",
+      "from_attr": "Customer_ID",
+      "to": "Customers",
+      "to_attr": "Customer_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Customers_and_Services.Service_ID->Services.Service_ID",
+      "from": "Customers_and_Services",
+      "from_attr": "Service_ID",
+      "to": "Services",
+      "to_attr": "Service_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Integration_Platform.Customer_Interaction_ID->Customer_Interactions.Customer_Interaction_ID",
+      "from": "Integration_Platform",
+      "from_attr": "Customer_Interaction_ID",
+      "to": "Customer_Interactions",
+      "to_attr": "Customer_Interaction_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Analytical_Layer": [
+      {
+        "Analytical_ID": 11,
+        "Customers_and_Services_ID": "123",
+        "Pattern_Recognition": "Normal",
+        "Analytical_Layer_Type_Code": "Bottom"
+      },
+      {
+        "Analytical_ID": 12,
+        "Customers_and_Services_ID": "203",
+        "Pattern_Recognition": "Normal",
+        "Analytical_Layer_Type_Code": "Bottom"
+      },
+      {
+        "Analytical_ID": 17,
+        "Customers_and_Services_ID": "677",
+        "Pattern_Recognition": "Normal",
+        "Analytical_Layer_Type_Code": "Middle"
+      },
+      {
+        "Analytical_ID": 32,
+        "Customers_and_Services_ID": "677",
+        "Pattern_Recognition": "Normal",
+        "Analytical_Layer_Type_Code": "Middle"
+      },
+      {
+        "Analytical_ID": 36,
+        "Customers_and_Services_ID": "123",
+        "Pattern_Recognition": "Normal",
+        "Analytical_Layer_Type_Code": "Middle"
+      },
+      {
+        "Analytical_ID": 39,
+        "Customers_and_Services_ID": "766",
+        "Pattern_Recognition": "Normal",
+        "Analytical_Layer_Type_Code": "Top"
+      },
+      {
+        "Analytical_ID": 41,
+        "Customers_and_Services_ID": "606",
+        "Pattern_Recognition": "Normal",
+        "Analytical_Layer_Type_Code": "Top"
+      },
+      {
+        "Analytical_ID": 48,
+        "Customers_and_Services_ID": "475",
+        "Pattern_Recognition": "Normal",
+        "Analytical_Layer_Type_Code": "Top"
+      },
+      {
+        "Analytical_ID": 58,
+        "Customers_and_Services_ID": "123",
+        "Pattern_Recognition": "Special",
+        "Analytical_Layer_Type_Code": "Top"
+      },
+      {
+        "Analytical_ID": 60,
+        "Customers_and_Services_ID": "228",
+        "Pattern_Recognition": "Normal",
+        "Analytical_Layer_Type_Code": "Top"
+      },
+      {
+        "Analytical_ID": 66,
+        "Customers_and_Services_ID": "823",
+        "Pattern_Recognition": "Normal",
+        "Analytical_Layer_Type_Code": "Bottom"
+      },
+      {
+        "Analytical_ID": 68,
+        "Customers_and_Services_ID": "680",
+        "Pattern_Recognition": "Normal",
+        "Analytical_Layer_Type_Code": "Bottom"
+      },
+      {
+        "Analytical_ID": 72,
+        "Customers_and_Services_ID": "465",
+        "Pattern_Recognition": "Special",
+        "Analytical_Layer_Type_Code": "Bottom"
+      },
+      {
+        "Analytical_ID": 77,
+        "Customers_and_Services_ID": "123",
+        "Pattern_Recognition": "Special",
+        "Analytical_Layer_Type_Code": "Bottom"
+      },
+      {
+        "Analytical_ID": 82,
+        "Customers_and_Services_ID": "420",
+        "Pattern_Recognition": "Special",
+        "Analytical_Layer_Type_Code": "Bottom"
+      }
+    ],
+    "Channels": [
+      {
+        "Channel_ID": 16,
+        "Channel_Details": "15 ij"
+      },
+      {
+        "Channel_ID": 45,
+        "Channel_Details": "75 ww"
+      },
+      {
+        "Channel_ID": 55,
+        "Channel_Details": "92 ve"
+      },
+      {
+        "Channel_ID": 65,
+        "Channel_Details": "40 zy"
+      },
+      {
+        "Channel_ID": 78,
+        "Channel_Details": "13 ik"
+      }
+    ],
+    "Customer_Interactions": [
+      {
+        "Customer_Interaction_ID": 13,
+        "Channel_ID": 16,
+        "Customer_ID": 98,
+        "Service_ID": 828,
+        "Status_Code": "Close",
+        "Services_and_Channels_Details": "bad"
+      },
+      {
+        "Customer_Interaction_ID": 21,
+        "Channel_ID": 78,
+        "Customer_ID": 12,
+        "Service_ID": 606,
+        "Status_Code": "Close",
+        "Services_and_Channels_Details": "good"
+      },
+      {
+        "Customer_Interaction_ID": 71,
+        "Channel_ID": 16,
+        "Customer_ID": 295,
+        "Service_ID": 430,
+        "Status_Code": "Close",
+        "Services_and_Channels_Details": "bad"
+      },
+      {
+        "Customer_Interaction_ID": 117,
+        "Channel_ID": 45,
+        "Customer_ID": 103,
+        "Service_ID": 313,
+        "Status_Code": "Open",
+        "Services_and_Channels_Details": "bad"
+      },
+      {
+        "Customer_Interaction_ID": 169,
+        "Channel_ID": 65,
+        "Customer_ID": 119,
+        "Service_ID": 828,
+        "Status_Code": "Open",
+        "Services_and_Channels_Details": "good"
+      },
+      {
+        "Customer_Interaction_ID": 225,
+        "Channel_ID": 55,
+        "Customer_ID": 173,
+        "Service_ID": 313,
+        "Status_Code": "Close",
+        "Services_and_Channels_Details": "bad"
+      },
+      {
+        "Customer_Interaction_ID": 237,
+        "Channel_ID": 55,
+        "Customer_ID": 103,
+        "Service_ID": 313,
+        "Status_Code": "Close",
+        "Services_and_Channels_Details": "bad"
+      },
+      {
+        "Customer_Interaction_ID": 322,
+        "Channel_ID": 65,
+        "Customer_ID": 78,
+        "Service_ID": 575,
+        "Status_Code": "Stuck",
+        "Services_and_Channels_Details": "bad"
+      },
+      {
+        "Customer_Interaction_ID": 336,
+        "Channel_ID": 78,
+        "Customer_ID": 286,
+        "Service_ID": 457,
+        "Status_Code": "Stuck",
+        "Services_and_Channels_Details": "good"
+      },
+      {
+        "Customer_Interaction_ID": 514,
+        "Channel_ID": 55,
+        "Customer_ID": 113,
+        "Service_ID": 313,
+        "Status_Code": "Close",
+        "Services_and_Channels_Details": "good"
+      },
+      {
+        "Customer_Interaction_ID": 552,
+        "Channel_ID": 45,
+        "Customer_ID": 32,
+        "Service_ID": 575,
+        "Status_Code": "Open",
+        "Services_and_Channels_Details": "good"
+      },
+      {
+        "Customer_Interaction_ID": 591,
+        "Channel_ID": 16,
+        "Customer_ID": 113,
+        "Service_ID": 828,
+        "Status_Code": "Close",
+        "Services_and_Channels_Details": "good"
+      },
+      {
+        "Customer_Interaction_ID": 607,
+        "Channel_ID": 16,
+        "Customer_ID": 286,
+        "Service_ID": 430,
+        "Status_Code": "Stuck",
+        "Services_and_Channels_Details": "bad"
+      },
+      {
+        "Customer_Interaction_ID": 749,
+        "Channel_ID": 65,
+        "Customer_ID": 103,
+        "Service_ID": 313,
+        "Status_Code": "Open",
+        "Services_and_Channels_Details": "good"
+      },
+      {
+        "Customer_Interaction_ID": 871,
+        "Channel_ID": 78,
+        "Customer_ID": 293,
+        "Service_ID": 620,
+        "Status_Code": "Stuck",
+        "Services_and_Channels_Details": "bad"
+      }
+    ],
+    "Customers": [
+      {
+        "Customer_ID": 12,
+        "Customer_Details": "Amalia Johnston"
+      },
+      {
+        "Customer_ID": 32,
+        "Customer_Details": "Miss Annamarie Lowe"
+      },
+      {
+        "Customer_ID": 78,
+        "Customer_Details": "Miss Alexandra Kemmer MD"
+      },
+      {
+        "Customer_ID": 93,
+        "Customer_Details": "Agustina Stoltenberg"
+      },
+      {
+        "Customer_ID": 98,
+        "Customer_Details": "Dr. Jessyca Roob"
+      },
+      {
+        "Customer_ID": 103,
+        "Customer_Details": "Hardy Kutch"
+      },
+      {
+        "Customer_ID": 113,
+        "Customer_Details": "Vicky Keeling"
+      },
+      {
+        "Customer_ID": 119,
+        "Customer_Details": "Verdie Stehr"
+      },
+      {
+        "Customer_ID": 173,
+        "Customer_Details": "Dr. Rupert Lind"
+      },
+      {
+        "Customer_ID": 212,
+        "Customer_Details": "Flo Crooks"
+      },
+      {
+        "Customer_ID": 217,
+        "Customer_Details": "Baron Gottlieb"
+      },
+      {
+        "Customer_ID": 256,
+        "Customer_Details": "Delores Fahey"
+      },
+      {
+        "Customer_ID": 286,
+        "Customer_Details": "Sterling Spencer"
+      },
+      {
+        "Customer_ID": 293,
+        "Customer_Details": "Mr. Rollin Jakubowski"
+      },
+      {
+        "Customer_ID": 295,
+        "Customer_Details": "Mr. Kraig Mohr"
+      }
+    ],
+    "Customers_and_Services": [
+      {
+        "Customers_and_Services_ID": 123,
+        "Customer_ID": 12,
+        "Service_ID": 313,
+        "Customers_and_Services_Details": "Satisfied"
+      },
+      {
+        "Customers_and_Services_ID": 130,
+        "Customer_ID": 12,
+        "Service_ID": 620,
+        "Customers_and_Services_Details": "Satisfied"
+      },
+      {
+        "Customers_and_Services_ID": 203,
+        "Customer_ID": 93,
+        "Service_ID": 828,
+        "Customers_and_Services_Details": "Satisfied"
+      },
+      {
+        "Customers_and_Services_ID": 228,
+        "Customer_ID": 286,
+        "Service_ID": 430,
+        "Customers_and_Services_Details": "Satisfied"
+      },
+      {
+        "Customers_and_Services_ID": 350,
+        "Customer_ID": 113,
+        "Service_ID": 313,
+        "Customers_and_Services_Details": "Satisfied"
+      },
+      {
+        "Customers_and_Services_ID": 420,
+        "Customer_ID": 113,
+        "Service_ID": 575,
+        "Customers_and_Services_Details": "Satisfied"
+      },
+      {
+        "Customers_and_Services_ID": 428,
+        "Customer_ID": 103,
+        "Service_ID": 575,
+        "Customers_and_Services_Details": "Unsatisfied"
+      },
+      {
+        "Customers_and_Services_ID": 465,
+        "Customer_ID": 217,
+        "Service_ID": 457,
+        "Customers_and_Services_Details": "Unsatisfied"
+      },
+      {
+        "Customers_and_Services_ID": 475,
+        "Customer_ID": 78,
+        "Service_ID": 575,
+        "Customers_and_Services_Details": "Unsatisfied"
+      },
+      {
+        "Customers_and_Services_ID": 606,
+        "Customer_ID": 256,
+        "Service_ID": 828,
+        "Customers_and_Services_Details": "Unsatisfied"
+      },
+      {
+        "Customers_and_Services_ID": 669,
+        "Customer_ID": 293,
+        "Service_ID": 457,
+        "Customers_and_Services_Details": "Unsatisfied"
+      },
+      {
+        "Customers_and_Services_ID": 677,
+        "Customer_ID": 103,
+        "Service_ID": 313,
+        "Customers_and_Services_Details": "Unsatisfied"
+      },
+      {
+        "Customers_and_Services_ID": 680,
+        "Customer_ID": 113,
+        "Service_ID": 430,
+        "Customers_and_Services_Details": "Satisfied"
+      },
+      {
+        "Customers_and_Services_ID": 683,
+        "Customer_ID": 119,
+        "Service_ID": 828,
+        "Customers_and_Services_Details": "Unsatisfied"
+      },
+      {
+        "Customers_and_Services_ID": 759,
+        "Customer_ID": 93,
+        "Service_ID": 620,
+        "Customers_and_Services_Details": "Satisfied"
+      },
+      {
+        "Customers_and_Services_ID": 766,
+        "Customer_ID": 103,
+        "Service_ID": 620,
+        "Customers_and_Services_Details": "Unsatisfied"
+      },
+      {
+        "Customers_and_Services_ID": 795,
+        "Customer_ID": 173,
+        "Service_ID": 606,
+        "Customers_and_Services_Details": "Satisfied"
+      },
+      {
+        "Customers_and_Services_ID": 823,
+        "Customer_ID": 286,
+        "Service_ID": 575,
+        "Customers_and_Services_Details": "Unsatisfied"
+      },
+      {
+        "Customers_and_Services_ID": 972,
+        "Customer_ID": 212,
+        "Service_ID": 430,
+        "Customers_and_Services_Details": "Unsatisfied"
+      },
+      {
+        "Customers_and_Services_ID": 983,
+        "Customer_ID": 98,
+        "Service_ID": 620,
+        "Customers_and_Services_Details": "Satisfied"
+      }
+    ],
+    "Integration_Platform": [
+      {
+        "Integration_Platform_ID": 299,
+        "Customer_Interaction_ID": 225,
+        "Integration_Platform_Details": "Success"
+      },
+      {
+        "Integration_Platform_ID": 447,
+        "Customer_Interaction_ID": 117,
+        "Integration_Platform_Details": "Success"
+      },
+      {
+        "Integration_Platform_ID": 519,
+        "Customer_Interaction_ID": 607,
+        "Integration_Platform_Details": "Success"
+      },
+      {
+        "Integration_Platform_ID": 536,
+        "Customer_Interaction_ID": 322,
+        "Integration_Platform_Details": "Success"
+      },
+      {
+        "Integration_Platform_ID": 599,
+        "Customer_Interaction_ID": 322,
+        "Integration_Platform_Details": "Success"
+      },
+      {
+        "Integration_Platform_ID": 605,
+        "Customer_Interaction_ID": 322,
+        "Integration_Platform_Details": "Success"
+      },
+      {
+        "Integration_Platform_ID": 626,
+        "Customer_Interaction_ID": 117,
+        "Integration_Platform_Details": "Success"
+      },
+      {
+        "Integration_Platform_ID": 677,
+        "Customer_Interaction_ID": 117,
+        "Integration_Platform_Details": "Success"
+      },
+      {
+        "Integration_Platform_ID": 678,
+        "Customer_Interaction_ID": 552,
+        "Integration_Platform_Details": "Fail"
+      },
+      {
+        "Integration_Platform_ID": 747,
+        "Customer_Interaction_ID": 322,
+        "Integration_Platform_Details": "Success"
+      },
+      {
+        "Integration_Platform_ID": 751,
+        "Customer_Interaction_ID": 749,
+        "Integration_Platform_Details": "Success"
+      },
+      {
+        "Integration_Platform_ID": 761,
+        "Customer_Interaction_ID": 607,
+        "Integration_Platform_Details": "Success"
+      },
+      {
+        "Integration_Platform_ID": 784,
+        "Customer_Interaction_ID": 607,
+        "Integration_Platform_Details": "Success"
+      },
+      {
+        "Integration_Platform_ID": 812,
+        "Customer_Interaction_ID": 322,
+        "Integration_Platform_Details": "Fail"
+      },
+      {
+        "Integration_Platform_ID": 833,
+        "Customer_Interaction_ID": 169,
+        "Integration_Platform_Details": "Fail"
+      }
+    ],
+    "Services": [
+      {
+        "Service_ID": 313,
+        "Service_Details": "driving license"
+      },
+      {
+        "Service_ID": 430,
+        "Service_Details": "broker license"
+      },
+      {
+        "Service_ID": 457,
+        "Service_Details": "dog license"
+      },
+      {
+        "Service_ID": 575,
+        "Service_Details": "building permit"
+      },
+      {
+        "Service_ID": 606,
+        "Service_Details": "liquor license"
+      },
+      {
+        "Service_ID": 620,
+        "Service_Details": "library card"
+      },
+      {
+        "Service_ID": 828,
+        "Service_Details": "working permit"
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_test"
+}

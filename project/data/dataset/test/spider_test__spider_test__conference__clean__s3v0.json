@@ -1,0 +1,339 @@
+{
+  "name": "spider_test__spider_test__conference__clean__s3v0",
+  "entities": [
+    {
+      "name": "conference",
+      "attributes": [
+        {
+          "name": "Conference_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Conference_Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Year",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "conference_participation",
+      "attributes": [
+        {
+          "name": "Conference_ID",
+          "type": "varchar",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "staff_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "institution",
+      "attributes": [
+        {
+          "name": "Institution_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Institution_Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Founded",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "staff",
+      "attributes": [
+        {
+          "name": "staff_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Age",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Nationality",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Institution_ID",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "conference_participation.Conference_ID->conference.Conference_ID",
+      "from": "conference_participation",
+      "from_attr": "Conference_ID",
+      "to": "conference",
+      "to_attr": "Conference_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "conference_participation.staff_ID->staff.staff_ID",
+      "from": "conference_participation",
+      "from_attr": "staff_ID",
+      "to": "staff",
+      "to_attr": "Institution_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "staff.Institution_ID->institution.Institution_ID",
+      "from": "staff",
+      "from_attr": "Institution_ID",
+      "to": "institution",
+      "to_attr": "Institution_ID",
+      "cardinality": "M:N"
+    }
+  ],
+  "data": {
+    "conference": [
+      {
+        "Conference_ID": 1,
+        "Conference_Name": "ACL",
+        "Year": 2003,
+        "Location": "Philippines"
+      },
+      {
+        "Conference_ID": 2,
+        "Conference_Name": "ACL",
+        "Year": 2004,
+        "Location": "Philippines"
+      },
+      {
+        "Conference_ID": 3,
+        "Conference_Name": "Naccl",
+        "Year": 2003,
+        "Location": "Japan"
+      },
+      {
+        "Conference_ID": 4,
+        "Conference_Name": "Naccl",
+        "Year": 2004,
+        "Location": "China"
+      },
+      {
+        "Conference_ID": 5,
+        "Conference_Name": "AICS",
+        "Year": 2003,
+        "Location": "England"
+      },
+      {
+        "Conference_ID": 6,
+        "Conference_Name": "AICS",
+        "Year": 2004,
+        "Location": "USA"
+      }
+    ],
+    "conference_participation": [
+      {
+        "Conference_ID": 1,
+        "staff_ID": 6,
+        "role": "Speaker"
+      },
+      {
+        "Conference_ID": 2,
+        "staff_ID": 5,
+        "role": "Sponsor"
+      },
+      {
+        "Conference_ID": 1,
+        "staff_ID": 4,
+        "role": "Speaker"
+      },
+      {
+        "Conference_ID": 1,
+        "staff_ID": 2,
+        "role": "Sponsor"
+      },
+      {
+        "Conference_ID": 2,
+        "staff_ID": 7,
+        "role": "Speaker"
+      },
+      {
+        "Conference_ID": 4,
+        "staff_ID": 5,
+        "role": "Participant"
+      },
+      {
+        "Conference_ID": 1,
+        "staff_ID": 1,
+        "role": "Sponsor"
+      },
+      {
+        "Conference_ID": 5,
+        "staff_ID": 5,
+        "role": "Speaker"
+      },
+      {
+        "Conference_ID": 6,
+        "staff_ID": 5,
+        "role": "Participant"
+      }
+    ],
+    "institution": [
+      {
+        "Institution_ID": 1,
+        "Institution_Name": "Illinois State University",
+        "Location": "Normal, Illinois",
+        "Founded": 1857
+      },
+      {
+        "Institution_ID": 2,
+        "Institution_Name": "Bradley University",
+        "Location": "Peoria, Illinois",
+        "Founded": 1897
+      },
+      {
+        "Institution_ID": 3,
+        "Institution_Name": "Eureka College",
+        "Location": "Eureka, Illinois",
+        "Founded": 1855
+      },
+      {
+        "Institution_ID": 4,
+        "Institution_Name": "Hedding College (defunct)",
+        "Location": "Abingdon, Illinois",
+        "Founded": 1855
+      },
+      {
+        "Institution_ID": 5,
+        "Institution_Name": "Illinois College",
+        "Location": "Jacksonville, Illinois",
+        "Founded": 1829
+      },
+      {
+        "Institution_ID": 6,
+        "Institution_Name": "Illinois Wesleyan University",
+        "Location": "Bloomington, Illinois",
+        "Founded": 1850
+      },
+      {
+        "Institution_ID": 7,
+        "Institution_Name": "Lincoln College, Illinois",
+        "Location": "Lincoln, Illinois",
+        "Founded": 1865
+      },
+      {
+        "Institution_ID": 8,
+        "Institution_Name": "Lombard College (defunct)",
+        "Location": "Galesburg, Illinois",
+        "Founded": 1853
+      },
+      {
+        "Institution_ID": 9,
+        "Institution_Name": "Millikin University",
+        "Location": "Decatur, Illinois",
+        "Founded": 1901
+      },
+      {
+        "Institution_ID": 10,
+        "Institution_Name": "Shurtleff College (defunct)",
+        "Location": "Alton, Illinois",
+        "Founded": 1827
+      }
+    ],
+    "staff": [
+      {
+        "staff_ID": 1,
+        "name": "Bobby Jackson",
+        "Age": 24,
+        "Nationality": "United States",
+        "Institution_ID": 1
+      },
+      {
+        "staff_ID": 2,
+        "name": "Casey Jacobsen",
+        "Age": 23,
+        "Nationality": "United States",
+        "Institution_ID": 2
+      },
+      {
+        "staff_ID": 3,
+        "name": "Alexander Johnson",
+        "Age": 42,
+        "Nationality": "United Kindom",
+        "Institution_ID": 3
+      },
+      {
+        "staff_ID": 4,
+        "name": "Chris Johnson",
+        "Age": 34,
+        "Nationality": "Canada",
+        "Institution_ID": 4
+      },
+      {
+        "staff_ID": 5,
+        "name": "Bobby Jones",
+        "Age": 28,
+        "Nationality": "United States",
+        "Institution_ID": 5
+      },
+      {
+        "staff_ID": 6,
+        "name": "Dahntay Jones",
+        "Age": 30,
+        "Nationality": "United Kindom",
+        "Institution_ID": 10
+      },
+      {
+        "staff_ID": 7,
+        "name": "Damon Jones",
+        "Age": 41,
+        "Nationality": "United Kindom",
+        "Institution_ID": 8
+      }
+    ]
+  }
+}

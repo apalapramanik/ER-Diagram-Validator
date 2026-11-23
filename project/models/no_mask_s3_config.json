@@ -1,0 +1,14 @@
+{
+ "epochs": 60,
+ "hidden": 64,
+ "layers": 2,
+ "lr": 0.005,
+ "mask_prob": 0.0,
+ "consistency": 0.0,
+ "bases_per_batch": 6,
+ "no_data": false,
+ "alt": true,
+ "calibrate": true,
+ "seed": 3,
+ "out": "models/no_mask_s3.pt"
+}

@@ -1,0 +1,1650 @@
+{
+  "name": "csu_1",
+  "entities": [
+    {
+      "name": "Campuses",
+      "attributes": [
+        {
+          "name": "Id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Campus",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "County",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Year",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "csu_fees",
+      "attributes": [
+        {
+          "name": "Campus",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Year",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "CampusFee",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "degrees",
+      "attributes": [
+        {
+          "name": "Year",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Campus",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Degrees",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "discipline_enrollments",
+      "attributes": [
+        {
+          "name": "Campus",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Discipline",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Year",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Undergraduate",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Graduate",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "enrollments",
+      "attributes": [
+        {
+          "name": "Campus",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Year",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "TotalEnrollment_AY",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "FTE_AY",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "faculty",
+      "attributes": [
+        {
+          "name": "Campus",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Year",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Faculty",
+          "type": "real",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "csu_fees.Campus->Campuses.Id",
+      "from": "csu_fees",
+      "from_attr": "Campus",
+      "to": "Campuses",
+      "to_attr": "Id",
+      "cardinality": "1:1"
+    },
+    {
+      "name": "degrees.Campus->Campuses.Id",
+      "from": "degrees",
+      "from_attr": "Campus",
+      "to": "Campuses",
+      "to_attr": "Id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "discipline_enrollments.Campus->Campuses.Id",
+      "from": "discipline_enrollments",
+      "from_attr": "Campus",
+      "to": "Campuses",
+      "to_attr": "Id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "enrollments.Campus->Campuses.Id",
+      "from": "enrollments",
+      "from_attr": "Campus",
+      "to": "Campuses",
+      "to_attr": "Id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "faculty.Campus->Campuses.Id",
+      "from": "faculty",
+      "from_attr": "Campus",
+      "to": "Campuses",
+      "to_attr": "Id",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Campuses": [
+      {
+        "Id": 1,
+        "Campus": "California State University-Bakersfield",
+        "Location": "Bakersfield",
+        "County": "Kern",
+        "Year": 1965
+      },
+      {
+        "Id": 2,
+        "Campus": "California State University-Channel Islands",
+        "Location": "Camarillo",
+        "County": "Ventura",
+        "Year": 2002
+      },
+      {
+        "Id": 3,
+        "Campus": "California State University-Chico",
+        "Location": "Chico",
+        "County": "Butte",
+        "Year": 1887
+      },
+      {
+        "Id": 4,
+        "Campus": "California State University-Dominguez Hills",
+        "Location": "Carson",
+        "County": "Los Angeles",
+        "Year": 1960
+      },
+      {
+        "Id": 5,
+        "Campus": "California State University-East Bay",
+        "Location": "Hayward",
+        "County": "Alameida",
+        "Year": 1957
+      },
+      {
+        "Id": 6,
+        "Campus": "Fresno State University",
+        "Location": "Fresno",
+        "County": "Fresno",
+        "Year": 1911
+      },
+      {
+        "Id": 7,
+        "Campus": "California State University-Fullerton",
+        "Location": "Fullerton",
+        "County": "Orange",
+        "Year": 1957
+      },
+      {
+        "Id": 8,
+        "Campus": "Humboldt State University",
+        "Location": "Arcata",
+        "County": "Humboldt",
+        "Year": 1913
+      },
+      {
+        "Id": 9,
+        "Campus": "Long Beach State University",
+        "Location": "Long Beach",
+        "County": "Los Angeles",
+        "Year": 1949
+      },
+      {
+        "Id": 10,
+        "Campus": "California State University-Los Angeles",
+        "Location": "Los Angeles",
+        "County": "Los Angeles",
+        "Year": 1947
+      },
+      {
+        "Id": 11,
+        "Campus": "California  Maritime Academy",
+        "Location": "Vallejo",
+        "County": "Solano",
+        "Year": 1929
+      },
+      {
+        "Id": 12,
+        "Campus": "California State University-Monterey Bay",
+        "Location": "Seaside",
+        "County": "Monterey",
+        "Year": 1994
+      },
+      {
+        "Id": 13,
+        "Campus": "California State University-Northridge",
+        "Location": "Northridge",
+        "County": "Los Angeles",
+        "Year": 1958
+      },
+      {
+        "Id": 14,
+        "Campus": "California State Polytechnic University-Pomona",
+        "Location": "Pomona",
+        "County": "Los Angeles",
+        "Year": 1938
+      },
+      {
+        "Id": 15,
+        "Campus": "California State University-Sacramento",
+        "Location": "Sacramento",
+        "County": "Sacramento",
+        "Year": 1947
+      },
+      {
+        "Id": 16,
+        "Campus": "California State University-San Bernardino",
+        "Location": "San Bernardino",
+        "County": "San Bernardino",
+        "Year": 1960
+      },
+      {
+        "Id": 17,
+        "Campus": "San Diego State University",
+        "Location": "San Diego",
+        "County": "San Diego",
+        "Year": 1897
+      },
+      {
+        "Id": 18,
+        "Campus": "San Francisco State University",
+        "Location": "San Francisco",
+        "County": "San Francisco",
+        "Year": 1899
+      },
+      {
+        "Id": 19,
+        "Campus": "San Jose State University",
+        "Location": "San Jose",
+        "County": "Santa Clara",
+        "Year": 1857
+      },
+      {
+        "Id": 20,
+        "Campus": "California Polytechnic State University-San Luis Obispo",
+        "Location": "San Luis Obispo",
+        "County": "San Luis Obispo",
+        "Year": 1901
+      },
+      {
+        "Id": 21,
+        "Campus": "California State University-San Marcos",
+        "Location": "San Marcos",
+        "County": "San Diego",
+        "Year": 1989
+      },
+      {
+        "Id": 22,
+        "Campus": "Sonoma State University",
+        "Location": "Rohnert Park",
+        "County": "Sonoma",
+        "Year": 1960
+      },
+      {
+        "Id": 23,
+        "Campus": "California State University-Stanislaus",
+        "Location": "Turlock",
+        "County": "Stanislaus",
+        "Year": 1957
+      }
+    ],
+    "csu_fees": [
+      {
+        "Campus": 1,
+        "Year": 1996,
+        "CampusFee": 1951
+      },
+      {
+        "Campus": 2,
+        "Year": 2003,
+        "CampusFee": 1868
+      },
+      {
+        "Campus": 3,
+        "Year": 1996,
+        "CampusFee": 2042
+      },
+      {
+        "Campus": 4,
+        "Year": 1996,
+        "CampusFee": 1816
+      },
+      {
+        "Campus": 5,
+        "Year": 1996,
+        "CampusFee": 1818
+      },
+      {
+        "Campus": 6,
+        "Year": 1996,
+        "CampusFee": 1916
+      },
+      {
+        "Campus": 7,
+        "Year": 1996,
+        "CampusFee": 1797
+      },
+      {
+        "Campus": 8,
+        "Year": 1996,
+        "CampusFee": 1884
+      },
+      {
+        "Campus": 9,
+        "Year": 1996,
+        "CampusFee": 1824
+      },
+      {
+        "Campus": 10,
+        "Year": 1996,
+        "CampusFee": 1751
+      },
+      {
+        "Campus": 11,
+        "Year": 1996,
+        "CampusFee": 2258
+      },
+      {
+        "Campus": 12,
+        "Year": 1996,
+        "CampusFee": 2009
+      },
+      {
+        "Campus": 13,
+        "Year": 1996,
+        "CampusFee": 1970
+      },
+      {
+        "Campus": 14,
+        "Year": 1996,
+        "CampusFee": 1903
+      },
+      {
+        "Campus": 15,
+        "Year": 1996,
+        "CampusFee": 1950
+      },
+      {
+        "Campus": 16,
+        "Year": 1996,
+        "CampusFee": 1875
+      },
+      {
+        "Campus": 17,
+        "Year": 1996,
+        "CampusFee": 1902
+      },
+      {
+        "Campus": 18,
+        "Year": 1996,
+        "CampusFee": 1978
+      },
+      {
+        "Campus": 19,
+        "Year": 1996,
+        "CampusFee": 2001
+      },
+      {
+        "Campus": 20,
+        "Year": 1996,
+        "CampusFee": 2204
+      },
+      {
+        "Campus": 21,
+        "Year": 1996,
+        "CampusFee": 1720
+      },
+      {
+        "Campus": 22,
+        "Year": 1996,
+        "CampusFee": 2110
+      },
+      {
+        "Campus": 23,
+        "Year": 1996,
+        "CampusFee": 1915
+      }
+    ],
+    "degrees": [
+      {
+        "Year": 1990,
+        "Campus": 1,
+        "Degrees": 701
+      },
+      {
+        "Year": 1991,
+        "Campus": 1,
+        "Degrees": 681
+      },
+      {
+        "Year": 1992,
+        "Campus": 1,
+        "Degrees": 791
+      },
+      {
+        "Year": 1993,
+        "Campus": 1,
+        "Degrees": 801
+      },
+      {
+        "Year": 1994,
+        "Campus": 1,
+        "Degrees": 849
+      },
+      {
+        "Year": 1995,
+        "Campus": 1,
+        "Degrees": 818
+      },
+      {
+        "Year": 1996,
+        "Campus": 1,
+        "Degrees": 804
+      },
+      {
+        "Year": 1997,
+        "Campus": 1,
+        "Degrees": 928
+      },
+      {
+        "Year": 1998,
+        "Campus": 1,
+        "Degrees": 816
+      },
+      {
+        "Year": 1999,
+        "Campus": 1,
+        "Degrees": 959
+      },
+      {
+        "Year": 2000,
+        "Campus": 1,
+        "Degrees": 955
+      },
+      {
+        "Year": 2001,
+        "Campus": 1,
+        "Degrees": 1086
+      },
+      {
+        "Year": 2002,
+        "Campus": 1,
+        "Degrees": 1151
+      },
+      {
+        "Year": 2003,
+        "Campus": 1,
+        "Degrees": 1193
+      },
+      {
+        "Year": 2004,
+        "Campus": 1,
+        "Degrees": 1243
+      },
+      {
+        "Year": 2002,
+        "Campus": 2,
+        "Degrees": 2
+      },
+      {
+        "Year": 2003,
+        "Campus": 2,
+        "Degrees": 142
+      },
+      {
+        "Year": 2004,
+        "Campus": 2,
+        "Degrees": 346
+      },
+      {
+        "Year": 1990,
+        "Campus": 3,
+        "Degrees": 2880
+      },
+      {
+        "Year": 1991,
+        "Campus": 3,
+        "Degrees": 3036
+      },
+      {
+        "Year": 1992,
+        "Campus": 3,
+        "Degrees": 3026
+      },
+      {
+        "Year": 1993,
+        "Campus": 3,
+        "Degrees": 3008
+      },
+      {
+        "Year": 1994,
+        "Campus": 3,
+        "Degrees": 2852
+      },
+      {
+        "Year": 1995,
+        "Campus": 3,
+        "Degrees": 2678
+      },
+      {
+        "Year": 1996,
+        "Campus": 3,
+        "Degrees": 2636
+      },
+      {
+        "Year": 1997,
+        "Campus": 3,
+        "Degrees": 2453
+      },
+      {
+        "Year": 1998,
+        "Campus": 3,
+        "Degrees": 2677
+      },
+      {
+        "Year": 1999,
+        "Campus": 3,
+        "Degrees": 2401
+      },
+      {
+        "Year": 2000,
+        "Campus": 3,
+        "Degrees": 2696
+      },
+      {
+        "Year": 2001,
+        "Campus": 3,
+        "Degrees": 2943
+      },
+      {
+        "Year": 2002,
+        "Campus": 3,
+        "Degrees": 3045
+      },
+      {
+        "Year": 2003,
+        "Campus": 3,
+        "Degrees": 3128
+      },
+      {
+        "Year": 2004,
+        "Campus": 3,
+        "Degrees": 2724
+      },
+      {
+        "Year": 1990,
+        "Campus": 4,
+        "Degrees": 1128
+      },
+      {
+        "Year": 1991,
+        "Campus": 4,
+        "Degrees": 1218
+      },
+      {
+        "Year": 1992,
+        "Campus": 4,
+        "Degrees": 1471
+      },
+      {
+        "Year": 1993,
+        "Campus": 4,
+        "Degrees": 1598
+      },
+      {
+        "Year": 1994,
+        "Campus": 4,
+        "Degrees": 1744
+      },
+      {
+        "Year": 1995,
+        "Campus": 4,
+        "Degrees": 1693
+      },
+      {
+        "Year": 1996,
+        "Campus": 4,
+        "Degrees": 1728
+      },
+      {
+        "Year": 1997,
+        "Campus": 4,
+        "Degrees": 1735
+      },
+      {
+        "Year": 1998,
+        "Campus": 4,
+        "Degrees": 1806
+      },
+      {
+        "Year": 1999,
+        "Campus": 4,
+        "Degrees": 1651
+      },
+      {
+        "Year": 2000,
+        "Campus": 4,
+        "Degrees": 1703
+      },
+      {
+        "Year": 2001,
+        "Campus": 4,
+        "Degrees": 1746
+      },
+      {
+        "Year": 2002,
+        "Campus": 4,
+        "Degrees": 1775
+      },
+      {
+        "Year": 2003,
+        "Campus": 4,
+        "Degrees": 1849
+      },
+      {
+        "Year": 2004,
+        "Campus": 4,
+        "Degrees": 1716
+      },
+      {
+        "Year": 1990,
+        "Campus": 5,
+        "Degrees": 2025
+      },
+      {
+        "Year": 1991,
+        "Campus": 5,
+        "Degrees": 1960
+      }
+    ],
+    "discipline_enrollments": [
+      {
+        "Campus": 1,
+        "Discipline": 4,
+        "Year": 2004,
+        "Undergraduate": 248,
+        "Graduate": 0
+      },
+      {
+        "Campus": 1,
+        "Discipline": 5,
+        "Year": 2004,
+        "Undergraduate": 811,
+        "Graduate": 73
+      },
+      {
+        "Campus": 1,
+        "Discipline": 6,
+        "Year": 2004,
+        "Undergraduate": 199,
+        "Graduate": 0
+      },
+      {
+        "Campus": 1,
+        "Discipline": 7,
+        "Year": 2004,
+        "Undergraduate": 179,
+        "Graduate": 0
+      },
+      {
+        "Campus": 1,
+        "Discipline": 8,
+        "Year": 2004,
+        "Undergraduate": 293,
+        "Graduate": 422
+      },
+      {
+        "Campus": 1,
+        "Discipline": 10,
+        "Year": 2004,
+        "Undergraduate": 164,
+        "Graduate": 0
+      },
+      {
+        "Campus": 1,
+        "Discipline": 11,
+        "Year": 2004,
+        "Undergraduate": 60,
+        "Graduate": 6
+      },
+      {
+        "Campus": 1,
+        "Discipline": 12,
+        "Year": 2004,
+        "Undergraduate": 457,
+        "Graduate": 35
+      },
+      {
+        "Campus": 1,
+        "Discipline": 14,
+        "Year": 2004,
+        "Undergraduate": 1153,
+        "Graduate": 6
+      },
+      {
+        "Campus": 1,
+        "Discipline": 15,
+        "Year": 2004,
+        "Undergraduate": 244,
+        "Graduate": 23
+      },
+      {
+        "Campus": 1,
+        "Discipline": 17,
+        "Year": 2004,
+        "Undergraduate": 115,
+        "Graduate": 8
+      },
+      {
+        "Campus": 1,
+        "Discipline": 18,
+        "Year": 2004,
+        "Undergraduate": 102,
+        "Graduate": 7
+      },
+      {
+        "Campus": 1,
+        "Discipline": 19,
+        "Year": 2004,
+        "Undergraduate": 501,
+        "Graduate": 50
+      },
+      {
+        "Campus": 1,
+        "Discipline": 20,
+        "Year": 2004,
+        "Undergraduate": 383,
+        "Graduate": 142
+      },
+      {
+        "Campus": 1,
+        "Discipline": 21,
+        "Year": 2004,
+        "Undergraduate": 584,
+        "Graduate": 32
+      },
+      {
+        "Campus": 1,
+        "Discipline": 22,
+        "Year": 2004,
+        "Undergraduate": 514,
+        "Graduate": 0
+      },
+      {
+        "Campus": 2,
+        "Discipline": 4,
+        "Year": 2004,
+        "Undergraduate": 155,
+        "Graduate": 0
+      },
+      {
+        "Campus": 2,
+        "Discipline": 5,
+        "Year": 2004,
+        "Undergraduate": 364,
+        "Graduate": 0
+      },
+      {
+        "Campus": 2,
+        "Discipline": 7,
+        "Year": 2004,
+        "Undergraduate": 72,
+        "Graduate": 0
+      },
+      {
+        "Campus": 2,
+        "Discipline": 10,
+        "Year": 2004,
+        "Undergraduate": 127,
+        "Graduate": 0
+      },
+      {
+        "Campus": 2,
+        "Discipline": 14,
+        "Year": 2004,
+        "Undergraduate": 516,
+        "Graduate": 0
+      },
+      {
+        "Campus": 2,
+        "Discipline": 15,
+        "Year": 2004,
+        "Undergraduate": 117,
+        "Graduate": 0
+      },
+      {
+        "Campus": 2,
+        "Discipline": 17,
+        "Year": 2004,
+        "Undergraduate": 60,
+        "Graduate": 0
+      },
+      {
+        "Campus": 2,
+        "Discipline": 19,
+        "Year": 2004,
+        "Undergraduate": 207,
+        "Graduate": 0
+      },
+      {
+        "Campus": 2,
+        "Discipline": 21,
+        "Year": 2004,
+        "Undergraduate": 84,
+        "Graduate": 0
+      },
+      {
+        "Campus": 2,
+        "Discipline": 22,
+        "Year": 2004,
+        "Undergraduate": 118,
+        "Graduate": 0
+      },
+      {
+        "Campus": 3,
+        "Discipline": 1,
+        "Year": 2004,
+        "Undergraduate": 380,
+        "Graduate": 0
+      },
+      {
+        "Campus": 3,
+        "Discipline": 2,
+        "Year": 2004,
+        "Undergraduate": 0,
+        "Graduate": 4
+      },
+      {
+        "Campus": 3,
+        "Discipline": 3,
+        "Year": 2004,
+        "Undergraduate": 36,
+        "Graduate": 0
+      },
+      {
+        "Campus": 3,
+        "Discipline": 4,
+        "Year": 2004,
+        "Undergraduate": 381,
+        "Graduate": 27
+      },
+      {
+        "Campus": 3,
+        "Discipline": 5,
+        "Year": 2004,
+        "Undergraduate": 2264,
+        "Graduate": 46
+      },
+      {
+        "Campus": 3,
+        "Discipline": 6,
+        "Year": 2004,
+        "Undergraduate": 762,
+        "Graduate": 21
+      },
+      {
+        "Campus": 3,
+        "Discipline": 7,
+        "Year": 2004,
+        "Undergraduate": 489,
+        "Graduate": 64
+      },
+      {
+        "Campus": 3,
+        "Discipline": 8,
+        "Year": 2004,
+        "Undergraduate": 637,
+        "Graduate": 181
+      },
+      {
+        "Campus": 3,
+        "Discipline": 9,
+        "Year": 2004,
+        "Undergraduate": 1298,
+        "Graduate": 25
+      },
+      {
+        "Campus": 3,
+        "Discipline": 10,
+        "Year": 2004,
+        "Undergraduate": 836,
+        "Graduate": 25
+      },
+      {
+        "Campus": 3,
+        "Discipline": 11,
+        "Year": 2004,
+        "Undergraduate": 108,
+        "Graduate": 0
+      },
+      {
+        "Campus": 3,
+        "Discipline": 12,
+        "Year": 2004,
+        "Undergraduate": 426,
+        "Graduate": 60
+      },
+      {
+        "Campus": 3,
+        "Discipline": 13,
+        "Year": 2004,
+        "Undergraduate": 113,
+        "Graduate": 16
+      },
+      {
+        "Campus": 3,
+        "Discipline": 14,
+        "Year": 2004,
+        "Undergraduate": 1275,
+        "Graduate": 46
+      },
+      {
+        "Campus": 3,
+        "Discipline": 15,
+        "Year": 2004,
+        "Undergraduate": 643,
+        "Graduate": 44
+      },
+      {
+        "Campus": 3,
+        "Discipline": 17,
+        "Year": 2004,
+        "Undergraduate": 141,
+        "Graduate": 0
+      },
+      {
+        "Campus": 3,
+        "Discipline": 18,
+        "Year": 2004,
+        "Undergraduate": 130,
+        "Graduate": 13
+      },
+      {
+        "Campus": 3,
+        "Discipline": 19,
+        "Year": 2004,
+        "Undergraduate": 657,
+        "Graduate": 88
+      },
+      {
+        "Campus": 3,
+        "Discipline": 20,
+        "Year": 2004,
+        "Undergraduate": 774,
+        "Graduate": 108
+      },
+      {
+        "Campus": 3,
+        "Discipline": 21,
+        "Year": 2004,
+        "Undergraduate": 1264,
+        "Graduate": 107
+      },
+      {
+        "Campus": 3,
+        "Discipline": 22,
+        "Year": 2004,
+        "Undergraduate": 1665,
+        "Graduate": 0
+      },
+      {
+        "Campus": 4,
+        "Discipline": 4,
+        "Year": 2004,
+        "Undergraduate": 267,
+        "Graduate": 19
+      },
+      {
+        "Campus": 4,
+        "Discipline": 5,
+        "Year": 2004,
+        "Undergraduate": 1502,
+        "Graduate": 72
+      },
+      {
+        "Campus": 4,
+        "Discipline": 6,
+        "Year": 2004,
+        "Undergraduate": 233,
+        "Graduate": 0
+      }
+    ],
+    "enrollments": [
+      {
+        "Campus": 1,
+        "Year": 1956,
+        "TotalEnrollment_AY": 384,
+        "FTE_AY": 123
+      },
+      {
+        "Campus": 1,
+        "Year": 1957,
+        "TotalEnrollment_AY": 432,
+        "FTE_AY": 151
+      },
+      {
+        "Campus": 1,
+        "Year": 1958,
+        "TotalEnrollment_AY": 422,
+        "FTE_AY": 178
+      },
+      {
+        "Campus": 1,
+        "Year": 1959,
+        "TotalEnrollment_AY": 443,
+        "FTE_AY": 184
+      },
+      {
+        "Campus": 1,
+        "Year": 1960,
+        "TotalEnrollment_AY": 414,
+        "FTE_AY": 191
+      },
+      {
+        "Campus": 1,
+        "Year": 1961,
+        "TotalEnrollment_AY": 434,
+        "FTE_AY": 203
+      },
+      {
+        "Campus": 1,
+        "Year": 1962,
+        "TotalEnrollment_AY": 495,
+        "FTE_AY": 230
+      },
+      {
+        "Campus": 1,
+        "Year": 1963,
+        "TotalEnrollment_AY": 533,
+        "FTE_AY": 262
+      },
+      {
+        "Campus": 1,
+        "Year": 1964,
+        "TotalEnrollment_AY": 518,
+        "FTE_AY": 238
+      },
+      {
+        "Campus": 1,
+        "Year": 1965,
+        "TotalEnrollment_AY": 457,
+        "FTE_AY": 210
+      },
+      {
+        "Campus": 1,
+        "Year": 1966,
+        "TotalEnrollment_AY": 492,
+        "FTE_AY": 233
+      },
+      {
+        "Campus": 1,
+        "Year": 1967,
+        "TotalEnrollment_AY": 560,
+        "FTE_AY": 281
+      },
+      {
+        "Campus": 1,
+        "Year": 1968,
+        "TotalEnrollment_AY": 684,
+        "FTE_AY": 358
+      },
+      {
+        "Campus": 1,
+        "Year": 1969,
+        "TotalEnrollment_AY": 790,
+        "FTE_AY": 475
+      },
+      {
+        "Campus": 1,
+        "Year": 1970,
+        "TotalEnrollment_AY": 1036,
+        "FTE_AY": 852
+      },
+      {
+        "Campus": 1,
+        "Year": 1971,
+        "TotalEnrollment_AY": 1757,
+        "FTE_AY": 1495
+      },
+      {
+        "Campus": 1,
+        "Year": 1972,
+        "TotalEnrollment_AY": 2263,
+        "FTE_AY": 1941
+      },
+      {
+        "Campus": 1,
+        "Year": 1973,
+        "TotalEnrollment_AY": 2719,
+        "FTE_AY": 2296
+      },
+      {
+        "Campus": 1,
+        "Year": 1974,
+        "TotalEnrollment_AY": 2847,
+        "FTE_AY": 2268
+      },
+      {
+        "Campus": 1,
+        "Year": 1975,
+        "TotalEnrollment_AY": 2982,
+        "FTE_AY": 2295
+      },
+      {
+        "Campus": 1,
+        "Year": 1976,
+        "TotalEnrollment_AY": 3070,
+        "FTE_AY": 2338
+      },
+      {
+        "Campus": 1,
+        "Year": 1977,
+        "TotalEnrollment_AY": 3107,
+        "FTE_AY": 2322
+      },
+      {
+        "Campus": 1,
+        "Year": 1978,
+        "TotalEnrollment_AY": 2927,
+        "FTE_AY": 2239
+      },
+      {
+        "Campus": 1,
+        "Year": 1979,
+        "TotalEnrollment_AY": 2956,
+        "FTE_AY": 2219
+      },
+      {
+        "Campus": 1,
+        "Year": 1980,
+        "TotalEnrollment_AY": 3115,
+        "FTE_AY": 2328
+      },
+      {
+        "Campus": 1,
+        "Year": 1981,
+        "TotalEnrollment_AY": 3220,
+        "FTE_AY": 2358
+      },
+      {
+        "Campus": 1,
+        "Year": 1982,
+        "TotalEnrollment_AY": 3256,
+        "FTE_AY": 2403
+      },
+      {
+        "Campus": 1,
+        "Year": 1983,
+        "TotalEnrollment_AY": 3326,
+        "FTE_AY": 2470
+      },
+      {
+        "Campus": 1,
+        "Year": 1984,
+        "TotalEnrollment_AY": 3501,
+        "FTE_AY": 2547
+      },
+      {
+        "Campus": 1,
+        "Year": 1985,
+        "TotalEnrollment_AY": 3720,
+        "FTE_AY": 2760
+      },
+      {
+        "Campus": 1,
+        "Year": 1986,
+        "TotalEnrollment_AY": 4183,
+        "FTE_AY": 3033
+      },
+      {
+        "Campus": 1,
+        "Year": 1987,
+        "TotalEnrollment_AY": 4494,
+        "FTE_AY": 3312
+      },
+      {
+        "Campus": 1,
+        "Year": 1988,
+        "TotalEnrollment_AY": 4810,
+        "FTE_AY": 3602
+      },
+      {
+        "Campus": 1,
+        "Year": 1989,
+        "TotalEnrollment_AY": 5117,
+        "FTE_AY": 3877
+      },
+      {
+        "Campus": 1,
+        "Year": 1990,
+        "TotalEnrollment_AY": 5300,
+        "FTE_AY": 3845
+      },
+      {
+        "Campus": 1,
+        "Year": 1991,
+        "TotalEnrollment_AY": 5440,
+        "FTE_AY": 4146
+      },
+      {
+        "Campus": 1,
+        "Year": 1992,
+        "TotalEnrollment_AY": 5313,
+        "FTE_AY": 4219
+      },
+      {
+        "Campus": 1,
+        "Year": 1993,
+        "TotalEnrollment_AY": 5178,
+        "FTE_AY": 4158
+      },
+      {
+        "Campus": 1,
+        "Year": 1994,
+        "TotalEnrollment_AY": 5029,
+        "FTE_AY": 4057
+      },
+      {
+        "Campus": 1,
+        "Year": 1995,
+        "TotalEnrollment_AY": 5121,
+        "FTE_AY": 4179
+      },
+      {
+        "Campus": 1,
+        "Year": 1996,
+        "TotalEnrollment_AY": 5256,
+        "FTE_AY": 4394
+      },
+      {
+        "Campus": 1,
+        "Year": 1997,
+        "TotalEnrollment_AY": 5445,
+        "FTE_AY": 4585
+      },
+      {
+        "Campus": 1,
+        "Year": 1998,
+        "TotalEnrollment_AY": 5578,
+        "FTE_AY": 4703
+      },
+      {
+        "Campus": 1,
+        "Year": 1999,
+        "TotalEnrollment_AY": 6059,
+        "FTE_AY": 5108
+      },
+      {
+        "Campus": 1,
+        "Year": 2000,
+        "TotalEnrollment_AY": 6383,
+        "FTE_AY": 5358
+      },
+      {
+        "Campus": 1,
+        "Year": 2001,
+        "TotalEnrollment_AY": 7027,
+        "FTE_AY": 5914
+      },
+      {
+        "Campus": 1,
+        "Year": 2002,
+        "TotalEnrollment_AY": 7577,
+        "FTE_AY": 6410
+      },
+      {
+        "Campus": 1,
+        "Year": 2003,
+        "TotalEnrollment_AY": 7597,
+        "FTE_AY": 6358
+      },
+      {
+        "Campus": 1,
+        "Year": 2004,
+        "TotalEnrollment_AY": 7470,
+        "FTE_AY": 6330
+      },
+      {
+        "Campus": 2,
+        "Year": 2002,
+        "TotalEnrollment_AY": 771,
+        "FTE_AY": 562
+      }
+    ],
+    "faculty": [
+      {
+        "Campus": 1,
+        "Year": 2002,
+        "Faculty": 357.1
+      },
+      {
+        "Campus": 2,
+        "Year": 2002,
+        "Faculty": 48.4
+      },
+      {
+        "Campus": 3,
+        "Year": 2002,
+        "Faculty": 742.8
+      },
+      {
+        "Campus": 4,
+        "Year": 2002,
+        "Faculty": 449.8
+      },
+      {
+        "Campus": 5,
+        "Year": 2002,
+        "Faculty": 552.0
+      },
+      {
+        "Campus": 6,
+        "Year": 2002,
+        "Faculty": 694.6
+      },
+      {
+        "Campus": 7,
+        "Year": 2002,
+        "Faculty": 1257.3
+      },
+      {
+        "Campus": 8,
+        "Year": 2002,
+        "Faculty": 435.4
+      },
+      {
+        "Campus": 9,
+        "Year": 2002,
+        "Faculty": 1429.0
+      },
+      {
+        "Campus": 10,
+        "Year": 2002,
+        "Faculty": 831.5
+      },
+      {
+        "Campus": 11,
+        "Year": 2002,
+        "Faculty": 53.8
+      },
+      {
+        "Campus": 12,
+        "Year": 2002,
+        "Faculty": 156.4
+      },
+      {
+        "Campus": 13,
+        "Year": 2002,
+        "Faculty": 1141.2
+      },
+      {
+        "Campus": 14,
+        "Year": 2002,
+        "Faculty": 873.5
+      },
+      {
+        "Campus": 15,
+        "Year": 2002,
+        "Faculty": 1102.0
+      },
+      {
+        "Campus": 16,
+        "Year": 2002,
+        "Faculty": 670.9
+      },
+      {
+        "Campus": 17,
+        "Year": 2002,
+        "Faculty": 1555.7
+      },
+      {
+        "Campus": 18,
+        "Year": 2002,
+        "Faculty": 1173.3
+      },
+      {
+        "Campus": 19,
+        "Year": 2002,
+        "Faculty": 1177.5
+      },
+      {
+        "Campus": 20,
+        "Year": 2002,
+        "Faculty": 945.6
+      },
+      {
+        "Campus": 21,
+        "Year": 2002,
+        "Faculty": 290.4
+      },
+      {
+        "Campus": 22,
+        "Year": 2002,
+        "Faculty": 334.4
+      },
+      {
+        "Campus": 23,
+        "Year": 2002,
+        "Faculty": 319.5
+      },
+      {
+        "Campus": 1,
+        "Year": 2003,
+        "Faculty": 361.6
+      },
+      {
+        "Campus": 2,
+        "Year": 2003,
+        "Faculty": 92.5
+      },
+      {
+        "Campus": 3,
+        "Year": 2003,
+        "Faculty": 697.4
+      },
+      {
+        "Campus": 4,
+        "Year": 2003,
+        "Faculty": 470.5
+      },
+      {
+        "Campus": 5,
+        "Year": 2003,
+        "Faculty": 526.0
+      },
+      {
+        "Campus": 6,
+        "Year": 2003,
+        "Faculty": 738.0
+      },
+      {
+        "Campus": 7,
+        "Year": 2003,
+        "Faculty": 1253.5
+      },
+      {
+        "Campus": 8,
+        "Year": 2003,
+        "Faculty": 406.2
+      },
+      {
+        "Campus": 9,
+        "Year": 2003,
+        "Faculty": 1388.5
+      },
+      {
+        "Campus": 10,
+        "Year": 2003,
+        "Faculty": 793.7
+      },
+      {
+        "Campus": 11,
+        "Year": 2003,
+        "Faculty": 53.6
+      },
+      {
+        "Campus": 12,
+        "Year": 2003,
+        "Faculty": 153.9
+      },
+      {
+        "Campus": 13,
+        "Year": 2003,
+        "Faculty": 1163.1
+      },
+      {
+        "Campus": 14,
+        "Year": 2003,
+        "Faculty": 857.5
+      },
+      {
+        "Campus": 15,
+        "Year": 2003,
+        "Faculty": 1107.2
+      },
+      {
+        "Campus": 16,
+        "Year": 2003,
+        "Faculty": 660.0
+      },
+      {
+        "Campus": 17,
+        "Year": 2003,
+        "Faculty": 1447.1
+      },
+      {
+        "Campus": 18,
+        "Year": 2003,
+        "Faculty": 1116.3
+      },
+      {
+        "Campus": 19,
+        "Year": 2003,
+        "Faculty": 1091.3
+      },
+      {
+        "Campus": 20,
+        "Year": 2003,
+        "Faculty": 935.7
+      },
+      {
+        "Campus": 21,
+        "Year": 2003,
+        "Faculty": 282.1
+      },
+      {
+        "Campus": 22,
+        "Year": 2003,
+        "Faculty": 315.4
+      },
+      {
+        "Campus": 23,
+        "Year": 2003,
+        "Faculty": 333.9
+      },
+      {
+        "Campus": 1,
+        "Year": 2004,
+        "Faculty": 346.2
+      },
+      {
+        "Campus": 2,
+        "Year": 2004,
+        "Faculty": 117.7
+      },
+      {
+        "Campus": 3,
+        "Year": 2004,
+        "Faculty": 656.0
+      },
+      {
+        "Campus": 4,
+        "Year": 2004,
+        "Faculty": 406.2
+      }
+    ]
+  },
+  "data_truncated": [
+    "degrees",
+    "discipline_enrollments",
+    "enrollments",
+    "faculty"
+  ],
+  "m1_clean": false,
+  "source": "spider_train_dev"
+}

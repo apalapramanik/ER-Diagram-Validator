@@ -1,0 +1,329 @@
+{
+  "name": "spider_test__spider_test__headphone_store__clean__s1v1",
+  "entities": [
+    {
+      "name": "headphone",
+      "attributes": [
+        {
+          "name": "Headphone_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Model",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Class",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Driver-matched_dB",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Construction",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Earpads",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Price",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "stock",
+      "attributes": [
+        {
+          "name": "Store_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Headphone_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Quantity",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "store",
+      "attributes": [
+        {
+          "name": "Store_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Neighborhood",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Parking",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Date_Opened",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "stock.Headphone_ID->headphone.Headphone_ID",
+      "from": "stock",
+      "from_attr": "Headphone_ID",
+      "to": "headphone",
+      "to_attr": "Class",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "stock.Store_ID->store.Store_ID",
+      "from": "stock",
+      "from_attr": "Store_ID",
+      "to": "store",
+      "to_attr": "Store_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "headphone": [
+      {
+        "Headphone_ID": 1,
+        "Model": "iGrado",
+        "Class": "Prestige",
+        "Driver-matched_dB": 0.1,
+        "Construction": "Plastic",
+        "Earpads": "Comfort Pads",
+        "Price": 49
+      },
+      {
+        "Headphone_ID": 2,
+        "Model": "SR60i",
+        "Class": "Prestige",
+        "Driver-matched_dB": 0.1,
+        "Construction": "Plastic",
+        "Earpads": "Comfort Pads",
+        "Price": 79
+      },
+      {
+        "Headphone_ID": 3,
+        "Model": "SR80i",
+        "Class": "Prestige",
+        "Driver-matched_dB": 0.1,
+        "Construction": "Plastic",
+        "Earpads": "Comfort Pads",
+        "Price": 99
+      },
+      {
+        "Headphone_ID": 4,
+        "Model": "SR125i",
+        "Class": "Prestige",
+        "Driver-matched_dB": 0.1,
+        "Construction": "Plastic",
+        "Earpads": "Comfort Pads",
+        "Price": 150
+      },
+      {
+        "Headphone_ID": 5,
+        "Model": "SR225i",
+        "Class": "Prestige",
+        "Driver-matched_dB": 0.05,
+        "Construction": "Plastic",
+        "Earpads": "Bowls",
+        "Price": 200
+      },
+      {
+        "Headphone_ID": 6,
+        "Model": "SR325i",
+        "Class": "Prestige",
+        "Driver-matched_dB": 0.05,
+        "Construction": "Aluminum alloy/ Plastic inner sleeve",
+        "Earpads": "Bowls",
+        "Price": 295
+      },
+      {
+        "Headphone_ID": 7,
+        "Model": "RS2i",
+        "Class": "Reference",
+        "Driver-matched_dB": 0.05,
+        "Construction": "Hand-Crafted Mahogany",
+        "Earpads": "Bowls",
+        "Price": 495
+      },
+      {
+        "Headphone_ID": 8,
+        "Model": "RS1i",
+        "Class": "Reference",
+        "Driver-matched_dB": 0.05,
+        "Construction": "Hand-Crafted Mahogany",
+        "Earpads": "Bowls",
+        "Price": 695
+      },
+      {
+        "Headphone_ID": 9,
+        "Model": "GS1000i",
+        "Class": "Statement",
+        "Driver-matched_dB": 0.05,
+        "Construction": "Hand-Crafted Mahogany",
+        "Earpads": "Circumaural Bowls",
+        "Price": 995
+      },
+      {
+        "Headphone_ID": 10,
+        "Model": "PS500",
+        "Class": "Professional",
+        "Driver-matched_dB": 0.05,
+        "Construction": "Hand-Crafted Mahogany / Aluminum",
+        "Earpads": "Bowls",
+        "Price": 595
+      },
+      {
+        "Headphone_ID": 11,
+        "Model": "PS1000",
+        "Class": "Professional",
+        "Driver-matched_dB": 0.05,
+        "Construction": "Hand-Crafted Mahogany / Aluminum",
+        "Earpads": "Circumaural Bowls",
+        "Price": 1695
+      }
+    ],
+    "stock": [
+      {
+        "Store_ID": 1,
+        "Headphone_ID": 6,
+        "Quantity": 100
+      },
+      {
+        "Store_ID": 2,
+        "Headphone_ID": 2,
+        "Quantity": 170
+      },
+      {
+        "Store_ID": 3,
+        "Headphone_ID": 1,
+        "Quantity": 34
+      },
+      {
+        "Store_ID": 4,
+        "Headphone_ID": 3,
+        "Quantity": 50
+      },
+      {
+        "Store_ID": 5,
+        "Headphone_ID": 5,
+        "Quantity": 100
+      },
+      {
+        "Store_ID": 7,
+        "Headphone_ID": 4,
+        "Quantity": 116
+      },
+      {
+        "Store_ID": 3,
+        "Headphone_ID": 4,
+        "Quantity": 14
+      },
+      {
+        "Store_ID": 2,
+        "Headphone_ID": 3,
+        "Quantity": 300
+      }
+    ],
+    "store": [
+      {
+        "Store_ID": 1,
+        "Name": "Laurel Canyon",
+        "Neighborhood": "Valley Village",
+        "Parking": "None",
+        "Date_Opened": "October 29, 2005"
+      },
+      {
+        "Store_ID": 2,
+        "Name": "Woodman",
+        "Neighborhood": "Valley Glen",
+        "Parking": "None",
+        "Date_Opened": "October 29, 2005"
+      },
+      {
+        "Store_ID": 3,
+        "Name": "Sepulveda",
+        "Neighborhood": "Van Nuys",
+        "Parking": "1,205 Spaces",
+        "Date_Opened": "October 29, 2005"
+      },
+      {
+        "Store_ID": 4,
+        "Name": "Woodley",
+        "Neighborhood": "Van Nuys",
+        "Parking": "None",
+        "Date_Opened": "October 29, 2005"
+      },
+      {
+        "Store_ID": 5,
+        "Name": "Reseda",
+        "Neighborhood": "Tarzana",
+        "Parking": "522 Spaces",
+        "Date_Opened": "October 29, 2005"
+      },
+      {
+        "Store_ID": 6,
+        "Name": "Tampa",
+        "Neighborhood": "Tarzana",
+        "Parking": "n/a",
+        "Date_Opened": "October 29, 2005"
+      },
+      {
+        "Store_ID": 7,
+        "Name": "Pierce College",
+        "Neighborhood": "Winnetka",
+        "Parking": "373 Spaces",
+        "Date_Opened": "October 29, 2005"
+      },
+      {
+        "Store_ID": 8,
+        "Name": "Sherman Way",
+        "Neighborhood": "Canoga Park",
+        "Parking": "Park & Ride Lot",
+        "Date_Opened": "June 30, 2012"
+      },
+      {
+        "Store_ID": 9,
+        "Name": "Roscoe",
+        "Neighborhood": "Canoga Park",
+        "Parking": "None",
+        "Date_Opened": "June 30, 2012"
+      }
+    ]
+  }
+}

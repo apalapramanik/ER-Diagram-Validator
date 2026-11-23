@@ -1,0 +1,364 @@
+{
+  "name": "spider_test__music_1__clean",
+  "entities": [
+    {
+      "name": "artist",
+      "attributes": [
+        {
+          "name": "artist_name",
+          "type": "varchar2(50)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "country",
+          "type": "varchar2(20)",
+          "nullable": true
+        },
+        {
+          "name": "gender",
+          "type": "varchar2(20)",
+          "nullable": true
+        },
+        {
+          "name": "preferred_genre",
+          "type": "varchar2(50)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "files",
+      "attributes": [
+        {
+          "name": "f_id",
+          "type": "number(10)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "artist_name",
+          "type": "varchar2(50)",
+          "nullable": true
+        },
+        {
+          "name": "file_size",
+          "type": "varchar2(20)",
+          "nullable": true
+        },
+        {
+          "name": "duration",
+          "type": "varchar2(20)",
+          "nullable": true
+        },
+        {
+          "name": "formats",
+          "type": "varchar2(20)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "genre",
+      "attributes": [
+        {
+          "name": "g_name",
+          "type": "varchar2(20)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "rating",
+          "type": "varchar2(10)",
+          "nullable": true
+        },
+        {
+          "name": "most_popular_in",
+          "type": "varchar2(50)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "song",
+      "attributes": [
+        {
+          "name": "song_name",
+          "type": "varchar2(50)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "artist_name",
+          "type": "varchar2(50)",
+          "nullable": true
+        },
+        {
+          "name": "country",
+          "type": "varchar2(20)",
+          "nullable": true
+        },
+        {
+          "name": "f_id",
+          "type": "number(10)",
+          "nullable": true
+        },
+        {
+          "name": "genre_is",
+          "type": "varchar2(20)",
+          "nullable": true
+        },
+        {
+          "name": "rating",
+          "type": "number(10)",
+          "nullable": true
+        },
+        {
+          "name": "languages",
+          "type": "varchar2(20)",
+          "nullable": true
+        },
+        {
+          "name": "releasedate",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "resolution",
+          "type": "number(10)",
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "artist.preferred_genre->genre.g_name",
+      "from": "artist",
+      "from_attr": "preferred_genre",
+      "to": "genre",
+      "to_attr": "g_name",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "files.artist_name->artist.artist_name",
+      "from": "files",
+      "from_attr": "artist_name",
+      "to": "artist",
+      "to_attr": "artist_name",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "song.genre_is->genre.g_name",
+      "from": "song",
+      "from_attr": "genre_is",
+      "to": "genre",
+      "to_attr": "g_name",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "song.f_id->files.f_id",
+      "from": "song",
+      "from_attr": "f_id",
+      "to": "files",
+      "to_attr": "f_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "song.artist_name->artist.artist_name",
+      "from": "song",
+      "from_attr": "artist_name",
+      "to": "artist",
+      "to_attr": "artist_name",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "artist": [
+      {
+        "artist_name": "Shrikanta",
+        "country": "India",
+        "gender": "Male",
+        "preferred_genre": "tagore"
+      },
+      {
+        "artist_name": "Prity",
+        "country": "Bangladesh",
+        "gender": "Female",
+        "preferred_genre": "nazrul"
+      },
+      {
+        "artist_name": "Farida",
+        "country": "Bangladesh",
+        "gender": "Female",
+        "preferred_genre": "folk"
+      },
+      {
+        "artist_name": "Topu",
+        "country": "India",
+        "gender": "Female",
+        "preferred_genre": "modern"
+      },
+      {
+        "artist_name": "Enrique",
+        "country": "USA",
+        "gender": "Male",
+        "preferred_genre": "blues"
+      },
+      {
+        "artist_name": "Michel",
+        "country": "UK",
+        "gender": "Male",
+        "preferred_genre": "pop"
+      }
+    ],
+    "files": [
+      {
+        "f_id": 1,
+        "artist_name": "Shrikanta",
+        "file_size": "3.78 MB",
+        "duration": "3:45",
+        "formats": "mp4"
+      },
+      {
+        "f_id": 2,
+        "artist_name": "Prity",
+        "file_size": "4.12 MB",
+        "duration": "2:56",
+        "formats": "mp3"
+      },
+      {
+        "f_id": 3,
+        "artist_name": "Farida",
+        "file_size": "3.69 MB",
+        "duration": "4:12",
+        "formats": "mp4"
+      },
+      {
+        "f_id": 4,
+        "artist_name": "Enrique",
+        "file_size": "4.58 MB",
+        "duration": "5:23",
+        "formats": "mp4"
+      },
+      {
+        "f_id": 5,
+        "artist_name": "Michel",
+        "file_size": "5.10 MB",
+        "duration": "4:34",
+        "formats": "mp3"
+      },
+      {
+        "f_id": 6,
+        "artist_name": "Topu",
+        "file_size": "4.10 MB",
+        "duration": "4:30",
+        "formats": "mp4"
+      }
+    ],
+    "genre": [
+      {
+        "g_name": "tagore",
+        "rating": "8",
+        "most_popular_in": "Bangladesh"
+      },
+      {
+        "g_name": "nazrul",
+        "rating": "7",
+        "most_popular_in": "Bangladesh"
+      },
+      {
+        "g_name": "folk",
+        "rating": "9",
+        "most_popular_in": "Sylhet,Chittagong,Kustia"
+      },
+      {
+        "g_name": "modern",
+        "rating": "8",
+        "most_popular_in": "Bangladesh"
+      },
+      {
+        "g_name": "blues",
+        "rating": "7",
+        "most_popular_in": "Canada"
+      },
+      {
+        "g_name": "pop",
+        "rating": "9",
+        "most_popular_in": "America"
+      }
+    ],
+    "song": [
+      {
+        "song_name": "Tumi robe nirobe",
+        "artist_name": "Shrikanta",
+        "country": "India",
+        "f_id": 1,
+        "genre_is": "tagore",
+        "rating": 8,
+        "languages": "bangla",
+        "releasedate": "28-AUG-2011",
+        "resolution": 1080
+      },
+      {
+        "song_name": "Shukno patar nupur pae",
+        "artist_name": "Prity",
+        "country": "Bangladesh",
+        "f_id": 2,
+        "genre_is": "nazrul",
+        "rating": 5,
+        "languages": "bangla",
+        "releasedate": "21-SEP-1997",
+        "resolution": 512
+      },
+      {
+        "song_name": "Ami opar hoye",
+        "artist_name": "Farida",
+        "country": "Bangladesh",
+        "f_id": 3,
+        "genre_is": "folk",
+        "rating": 7,
+        "languages": "bangla",
+        "releasedate": "7-APR-2001",
+        "resolution": 320
+      },
+      {
+        "song_name": "My love",
+        "artist_name": "Enrique",
+        "country": "USA",
+        "f_id": 4,
+        "genre_is": "blues",
+        "rating": 6,
+        "languages": "english",
+        "releasedate": "24-JAN-2007",
+        "resolution": 1080
+      },
+      {
+        "song_name": "Just beat it",
+        "artist_name": "Michel",
+        "country": "UK",
+        "f_id": 5,
+        "genre_is": "pop",
+        "rating": 8,
+        "languages": "english",
+        "releasedate": "17-MAR-2002",
+        "resolution": 720
+      },
+      {
+        "song_name": "Aj ei akash",
+        "artist_name": "Topu",
+        "country": "India",
+        "f_id": 6,
+        "genre_is": "modern",
+        "rating": 10,
+        "languages": "bangla",
+        "releasedate": "27-MAR-2004",
+        "resolution": 320
+      }
+    ]
+  }
+}

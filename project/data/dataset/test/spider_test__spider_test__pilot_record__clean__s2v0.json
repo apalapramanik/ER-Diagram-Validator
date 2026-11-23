@@ -1,0 +1,297 @@
+{
+  "name": "spider_test__spider_test__pilot_record__clean__s2v0",
+  "entities": [
+    {
+      "name": "aircraft",
+      "attributes": [
+        {
+          "name": "Aircraft_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Order_Year",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Manufacturer",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Model",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Fleet_Series",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Powertrain",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Fuel_Propulsion",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "pilot",
+      "attributes": [
+        {
+          "name": "Pilot_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Pilot_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Rank",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Age",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Nationality",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Position",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Join_Year",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Team",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "pilot_record",
+      "attributes": [
+        {
+          "name": "Record_ID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Pilot_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Aircraft_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "pilot_record.Aircraft_ID->aircraft.Aircraft_ID",
+      "from": "pilot_record",
+      "from_attr": "Aircraft_ID",
+      "to": "pilot",
+      "to_attr": "Pilot_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "pilot_record.Pilot_ID->pilot.Pilot_ID",
+      "from": "pilot_record",
+      "from_attr": "Pilot_ID",
+      "to": "pilot",
+      "to_attr": "Age",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "aircraft": [
+      {
+        "Aircraft_ID": 1,
+        "Order_Year": 1992,
+        "Manufacturer": "Gillig",
+        "Model": "Phantom (High Floor)",
+        "Fleet_Series": "444-464 (21)",
+        "Powertrain": "DD S50EGR Allison WB-400R",
+        "Fuel_Propulsion": "Diesel"
+      },
+      {
+        "Aircraft_ID": 2,
+        "Order_Year": 1996,
+        "Manufacturer": "Gillig",
+        "Model": "Phantom (High Floor)",
+        "Fleet_Series": "465-467 (3)",
+        "Powertrain": "DD S50 Allison WB-400R",
+        "Fuel_Propulsion": "Diesel"
+      },
+      {
+        "Aircraft_ID": 3,
+        "Order_Year": 1998,
+        "Manufacturer": "Gillig",
+        "Model": "Phantom (High Floor)",
+        "Fleet_Series": "468-473 (6)",
+        "Powertrain": "DD S50 Allison WB-400R",
+        "Fuel_Propulsion": "Diesel"
+      },
+      {
+        "Aircraft_ID": 4,
+        "Order_Year": 2000,
+        "Manufacturer": "Gillig",
+        "Model": "Advantage (Low Floor)",
+        "Fleet_Series": "474-481 (8)",
+        "Powertrain": "Cummins ISC Allison WB-400R",
+        "Fuel_Propulsion": "Diesel"
+      },
+      {
+        "Aircraft_ID": 5,
+        "Order_Year": 2002,
+        "Manufacturer": "Gillig",
+        "Model": "Advantage (Low Floor)",
+        "Fleet_Series": "482-492 (11)",
+        "Powertrain": "Cummins ISL Allison WB-400R",
+        "Fuel_Propulsion": "Diesel"
+      },
+      {
+        "Aircraft_ID": 6,
+        "Order_Year": 2010,
+        "Manufacturer": "NFI",
+        "Model": "GE40LFR",
+        "Fleet_Series": "300-309 (10)",
+        "Powertrain": "Ford Triton V10 ISE-Thundervolt TB40-HG",
+        "Fuel_Propulsion": "Hybrid"
+      },
+      {
+        "Aircraft_ID": 7,
+        "Order_Year": 2011,
+        "Manufacturer": "NFI",
+        "Model": "C40LFR",
+        "Fleet_Series": "310-329 (20)",
+        "Powertrain": "Cummins Westport ISL-G Allison WB-400R",
+        "Fuel_Propulsion": "CNG"
+      }
+    ],
+    "pilot": [
+      {
+        "Pilot_ID": 1,
+        "Pilot_name": "Patrick O'Bryant",
+        "Rank": 13,
+        "Age": 33,
+        "Nationality": "United States",
+        "Position": "Center Team",
+        "Join_Year": 2009,
+        "Team": "Bradley"
+      },
+      {
+        "Pilot_ID": 2,
+        "Pilot_name": "Jermaine O'Neal",
+        "Rank": 6,
+        "Age": 40,
+        "Nationality": "United States",
+        "Position": "Forward-Center Team",
+        "Join_Year": 2008,
+        "Team": "Eau Claire High School"
+      },
+      {
+        "Pilot_ID": 3,
+        "Pilot_name": "Dan O'Sullivan",
+        "Rank": 45,
+        "Age": 37,
+        "Nationality": "United States",
+        "Position": "Center Team",
+        "Join_Year": 1999,
+        "Team": "Fordham"
+      },
+      {
+        "Pilot_ID": 4,
+        "Pilot_name": "Charles Oakley",
+        "Rank": 34,
+        "Age": 22,
+        "Nationality": "United Kindom",
+        "Position": "Forward Team",
+        "Join_Year": 2001,
+        "Team": "Virginia Union"
+      },
+      {
+        "Pilot_ID": 5,
+        "Pilot_name": "Hakeem Olajuwon",
+        "Rank": 34,
+        "Age": 32,
+        "Nationality": "Nigeria",
+        "Position": "Center Team",
+        "Join_Year": 2010,
+        "Team": "Houston"
+      }
+    ],
+    "pilot_record": [
+      {
+        "Record_ID": 1,
+        "Pilot_ID": 1,
+        "Aircraft_ID": 1,
+        "Date": "2003/01/04"
+      },
+      {
+        "Record_ID": 2,
+        "Pilot_ID": 2,
+        "Aircraft_ID": 1,
+        "Date": "2004/01/04"
+      },
+      {
+        "Record_ID": 3,
+        "Pilot_ID": 1,
+        "Aircraft_ID": 4,
+        "Date": "2005/01/04"
+      },
+      {
+        "Record_ID": 4,
+        "Pilot_ID": 3,
+        "Aircraft_ID": 6,
+        "Date": "2006/01/04"
+      },
+      {
+        "Record_ID": 5,
+        "Pilot_ID": 4,
+        "Aircraft_ID": 2,
+        "Date": "2007/01/04"
+      },
+      {
+        "Record_ID": 6,
+        "Pilot_ID": 1,
+        "Aircraft_ID": 5,
+        "Date": "2008/01/04"
+      }
+    ]
+  }
+}

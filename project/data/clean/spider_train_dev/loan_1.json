@@ -1,0 +1,231 @@
+{
+  "name": "loan_1",
+  "entities": [
+    {
+      "name": "bank",
+      "attributes": [
+        {
+          "name": "branch_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "bname",
+          "type": "varchar(20)",
+          "nullable": true
+        },
+        {
+          "name": "no_of_customers",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "city",
+          "type": "varchar(10)",
+          "nullable": true
+        },
+        {
+          "name": "state",
+          "type": "varchar(20)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "customer",
+      "attributes": [
+        {
+          "name": "cust_ID",
+          "type": "varchar(3)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "cust_name",
+          "type": "varchar(20)",
+          "nullable": true
+        },
+        {
+          "name": "acc_type",
+          "type": "char(1)",
+          "nullable": true
+        },
+        {
+          "name": "acc_bal",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "no_of_loans",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "credit_score",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "branch_ID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "state",
+          "type": "varchar(20)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "loan",
+      "attributes": [
+        {
+          "name": "loan_ID",
+          "type": "varchar(3)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "loan_type",
+          "type": "varchar(15)",
+          "nullable": true
+        },
+        {
+          "name": "cust_ID",
+          "type": "varchar(3)",
+          "nullable": true
+        },
+        {
+          "name": "branch_ID",
+          "type": "varchar(3)",
+          "nullable": true
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "customer.branch_ID->bank.branch_ID",
+      "from": "customer",
+      "from_attr": "branch_ID",
+      "to": "bank",
+      "to_attr": "branch_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "loan.cust_ID->customer.Cust_ID",
+      "from": "loan",
+      "from_attr": "cust_ID",
+      "to": "customer",
+      "to_attr": "Cust_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "loan.branch_ID->bank.branch_ID",
+      "from": "loan",
+      "from_attr": "branch_ID",
+      "to": "bank",
+      "to_attr": "branch_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "bank": [
+      {
+        "branch_ID": 1,
+        "bname": "morningside",
+        "no_of_customers": 203,
+        "city": "New York City",
+        "state": "New York"
+      },
+      {
+        "branch_ID": 2,
+        "bname": "downtown",
+        "no_of_customers": 123,
+        "city": "Salt Lake City",
+        "state": "Utah"
+      },
+      {
+        "branch_ID": 3,
+        "bname": "broadway",
+        "no_of_customers": 453,
+        "city": "New York City",
+        "state": "New York"
+      },
+      {
+        "branch_ID": 4,
+        "bname": "high",
+        "no_of_customers": 367,
+        "city": "Austin",
+        "state": "Texas"
+      }
+    ],
+    "customer": [
+      {
+        "cust_ID": "1",
+        "cust_name": "Mary",
+        "acc_type": "saving",
+        "acc_bal": 2000,
+        "no_of_loans": 2,
+        "credit_score": 30,
+        "branch_ID": 2,
+        "state": "Utah"
+      },
+      {
+        "cust_ID": "2",
+        "cust_name": "Jack",
+        "acc_type": "checking",
+        "acc_bal": 1000,
+        "no_of_loans": 1,
+        "credit_score": 20,
+        "branch_ID": 1,
+        "state": "Texas"
+      },
+      {
+        "cust_ID": "3",
+        "cust_name": "Owen",
+        "acc_type": "saving",
+        "acc_bal": 800000,
+        "no_of_loans": 0,
+        "credit_score": 210,
+        "branch_ID": 3,
+        "state": "New York"
+      }
+    ],
+    "loan": [
+      {
+        "loan_ID": "1",
+        "loan_type": "Mortgages",
+        "cust_ID": "1",
+        "branch_ID": "1",
+        "amount": 2050
+      },
+      {
+        "loan_ID": "2",
+        "loan_type": "Auto",
+        "cust_ID": "1",
+        "branch_ID": "2",
+        "amount": 3000
+      },
+      {
+        "loan_ID": "3",
+        "loan_type": "Business",
+        "cust_ID": "3",
+        "branch_ID": "3",
+        "amount": 5000
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_train_dev"
+}

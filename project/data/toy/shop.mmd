@@ -1,0 +1,23 @@
+erDiagram
+  CUSTOMER ||--o{ ORDER : places
+  ORDER ||--|{ ORDERLINE : contains
+  PRODUCT ||--o{ ORDERLINE : appears_in
+  CUSTOMER {
+    int id PK
+    string name
+    string email UK
+  }
+  ORDER {
+    int id PK
+    int customer_id FK
+    date placed_on
+  }
+  PRODUCT {
+    int id PK
+    string title
+  }
+  ORDERLINE {
+    int order_id PK, FK
+    int product_id PK, FK
+    int qty
+  }

@@ -1,0 +1,31 @@
+# code/: programs
+Run everything from the project root, for example `./.venv/bin/python code/evaluate.py --methods rules gnn`.
+Setup: see `../README.md`. Parameters of every script: `../README.md` section 6.
+
+## Scripts (in the order you would use them)
+| Script | What it does | Reads | Writes |
+|---|---|---|---|
+| `convert.py` | any diagram format to ER JSON, then runs the rule-based check | a `.json/.sql/.sqlite/.puml/.mmd` file | printed report, optional JSON |
+| `run_demo.py` | breaks the toy diagram in each way and shows whether rules catch it | `data/toy/shop.json` | printed table |
+| `build_clean.py` | converts raw SQLite databases to ER JSON; keeps those that pass the rules as clean bases | `data/raw/` | `data/clean/` |
+| `build_dataset.py` | injects labeled errors, splits train/test by database | `data/clean/` | `data/dataset/` |
+| `train_gnn.py` | trains Method 2 (GNN) | `data/dataset/` | `models/*.pt`, config, history |
+| `evaluate.py` | scores any method with the same metrics | `data/dataset/`, `models/` | `results/*.json`, printed table |
+| `run_ablations.py` | final experiment: default GNN and two ablations, 5 seeds each | | `models/`, `results/` |
+| `run_improvements.py` | compares the GNN with and without its two improvements | | `models/`, `results/` |
+| `make_paper_assets.py` | builds the paper tables and figures from the results | `results/`, `models/*_history.json` | `paper/` |
+
+## Package `erval/` (the reusable parts)
+| Module | Role |
+|---|---|
+| `model.py` | ER JSON format and small helpers |
+| `rules.py` | Method 1: rule-based checker |
+| `gnn.py` | Method 2: graph neural network (graph building, model, prediction) |
+| `llm_method.py` | Method 3: stub for the group to implement (same input and output as the others) |
+| `mutate.py` | error injection (the 7 core types and 2 extras) with ground-truth labels |
+| `output.py` | the one report format every method returns |
+| `importers/` | SQL/SQLite (`sql.py`) and PlantUML/Mermaid (`text.py`) readers, `load_any` picks by file extension |
+
+## Adding Method 3 (LLM)
+Implement `validate(diagram)` in `erval/llm_method.py` so it returns the standard report (see `output.py`), then run
+`./.venv/bin/python code/evaluate.py --methods llm`. Design notes: `../docs/METHODS.md`.

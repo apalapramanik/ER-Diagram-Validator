@@ -1,0 +1,374 @@
+{
+  "name": "voter_1",
+  "entities": [
+    {
+      "name": "AREA_CODE_STATE",
+      "attributes": [
+        {
+          "name": "area_code",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "state",
+          "type": "varchar(2)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "CONTESTANTS",
+      "attributes": [
+        {
+          "name": "contestant_number",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "contestant_name",
+          "type": "varchar(50)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "VOTES",
+      "attributes": [
+        {
+          "name": "vote_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "phone_number",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "state",
+          "type": "varchar(2)",
+          "nullable": false
+        },
+        {
+          "name": "contestant_number",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "created",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "VOTES.contestant_number->CONTESTANTS.contestant_number",
+      "from": "VOTES",
+      "from_attr": "contestant_number",
+      "to": "CONTESTANTS",
+      "to_attr": "contestant_number",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "VOTES.state->AREA_CODE_STATE.state",
+      "from": "VOTES",
+      "from_attr": "state",
+      "to": "AREA_CODE_STATE",
+      "to_attr": "state",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "AREA_CODE_STATE": [
+      {
+        "area_code": 201,
+        "state": "NJ"
+      },
+      {
+        "area_code": 202,
+        "state": "DC"
+      },
+      {
+        "area_code": 203,
+        "state": "CT"
+      },
+      {
+        "area_code": 205,
+        "state": "AL"
+      },
+      {
+        "area_code": 206,
+        "state": "WA"
+      },
+      {
+        "area_code": 207,
+        "state": "ME"
+      },
+      {
+        "area_code": 208,
+        "state": "ID"
+      },
+      {
+        "area_code": 209,
+        "state": "CA"
+      },
+      {
+        "area_code": 210,
+        "state": "TX"
+      },
+      {
+        "area_code": 212,
+        "state": "NY"
+      },
+      {
+        "area_code": 213,
+        "state": "CA"
+      },
+      {
+        "area_code": 214,
+        "state": "TX"
+      },
+      {
+        "area_code": 215,
+        "state": "PA"
+      },
+      {
+        "area_code": 216,
+        "state": "OH"
+      },
+      {
+        "area_code": 217,
+        "state": "IL"
+      },
+      {
+        "area_code": 218,
+        "state": "MN"
+      },
+      {
+        "area_code": 219,
+        "state": "IN"
+      },
+      {
+        "area_code": 224,
+        "state": "IL"
+      },
+      {
+        "area_code": 225,
+        "state": "LA"
+      },
+      {
+        "area_code": 228,
+        "state": "MS"
+      },
+      {
+        "area_code": 229,
+        "state": "GA"
+      },
+      {
+        "area_code": 231,
+        "state": "MI"
+      },
+      {
+        "area_code": 234,
+        "state": "OH"
+      },
+      {
+        "area_code": 236,
+        "state": "VA"
+      },
+      {
+        "area_code": 239,
+        "state": "FL"
+      },
+      {
+        "area_code": 240,
+        "state": "MD"
+      },
+      {
+        "area_code": 248,
+        "state": "MI"
+      },
+      {
+        "area_code": 251,
+        "state": "AL"
+      },
+      {
+        "area_code": 252,
+        "state": "NC"
+      },
+      {
+        "area_code": 253,
+        "state": "WA"
+      },
+      {
+        "area_code": 254,
+        "state": "TX"
+      },
+      {
+        "area_code": 256,
+        "state": "AL"
+      },
+      {
+        "area_code": 260,
+        "state": "IN"
+      },
+      {
+        "area_code": 262,
+        "state": "WI"
+      },
+      {
+        "area_code": 267,
+        "state": "PA"
+      },
+      {
+        "area_code": 269,
+        "state": "MI"
+      },
+      {
+        "area_code": 270,
+        "state": "KY"
+      },
+      {
+        "area_code": 276,
+        "state": "VA"
+      },
+      {
+        "area_code": 278,
+        "state": "MI"
+      },
+      {
+        "area_code": 281,
+        "state": "TX"
+      },
+      {
+        "area_code": 283,
+        "state": "OH"
+      },
+      {
+        "area_code": 301,
+        "state": "MD"
+      },
+      {
+        "area_code": 302,
+        "state": "DE"
+      },
+      {
+        "area_code": 303,
+        "state": "CO"
+      },
+      {
+        "area_code": 304,
+        "state": "WV"
+      },
+      {
+        "area_code": 305,
+        "state": "FL"
+      },
+      {
+        "area_code": 307,
+        "state": "WY"
+      },
+      {
+        "area_code": 308,
+        "state": "NE"
+      },
+      {
+        "area_code": 309,
+        "state": "IL"
+      },
+      {
+        "area_code": 310,
+        "state": "CA"
+      }
+    ],
+    "CONTESTANTS": [
+      {
+        "contestant_number": 1,
+        "contestant_name": "Edwina Burnam"
+      },
+      {
+        "contestant_number": 2,
+        "contestant_name": "Tabatha Gehling"
+      },
+      {
+        "contestant_number": 3,
+        "contestant_name": "Kelly Clauss"
+      },
+      {
+        "contestant_number": 4,
+        "contestant_name": "Jessie Alloway"
+      },
+      {
+        "contestant_number": 5,
+        "contestant_name": "Alana Bregman"
+      },
+      {
+        "contestant_number": 6,
+        "contestant_name": "Jessie Eichman"
+      },
+      {
+        "contestant_number": 7,
+        "contestant_name": "Allie Rogalski"
+      },
+      {
+        "contestant_number": 8,
+        "contestant_name": "Nita Coster"
+      },
+      {
+        "contestant_number": 9,
+        "contestant_name": "Kurt Walser"
+      },
+      {
+        "contestant_number": 10,
+        "contestant_name": "Ericka Dieter"
+      },
+      {
+        "contestant_number": 11,
+        "contestant_name": "Loraine NygrenTania Mattioli"
+      }
+    ],
+    "VOTES": [
+      {
+        "vote_id": 1,
+        "phone_number": 7182887233,
+        "state": "NY",
+        "contestant_number": 2,
+        "created": "2018-03-09 19:03:21"
+      },
+      {
+        "vote_id": 2,
+        "phone_number": 7148407040,
+        "state": "NY",
+        "contestant_number": 3,
+        "created": "2018-03-09 19:03:36"
+      },
+      {
+        "vote_id": 3,
+        "phone_number": 6209222712,
+        "state": "CA",
+        "contestant_number": 3,
+        "created": "2018-03-09 19:03:39"
+      },
+      {
+        "vote_id": 5,
+        "phone_number": 5112677315,
+        "state": "NJ\n",
+        "contestant_number": 5,
+        "created": "2018-03-09 19:03:40"
+      }
+    ]
+  },
+  "data_truncated": [
+    "AREA_CODE_STATE"
+  ],
+  "m1_clean": false,
+  "source": "spider_train_dev"
+}

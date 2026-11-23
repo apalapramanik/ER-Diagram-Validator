@@ -1,0 +1,389 @@
+{
+  "name": "sing_contest",
+  "entities": [
+    {
+      "name": "participants",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "popularity",
+          "type": "real",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "performance_score",
+      "attributes": [
+        {
+          "name": "participant_id",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "songs_id",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "voice_sound_quality",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "rhythm_tempo",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "stage_presence",
+          "type": "real",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "songs",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "language",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "original_artist",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "english_translation",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "performance_score.songs_id->songs.id",
+      "from": "performance_score",
+      "from_attr": "songs_id",
+      "to": "songs",
+      "to_attr": "id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "performance_score.participant_id->participants.id",
+      "from": "performance_score",
+      "from_attr": "participant_id",
+      "to": "participants",
+      "to_attr": "id",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "participants": [
+      {
+        "id": 1,
+        "name": "Freeway",
+        "popularity": 30.71
+      },
+      {
+        "id": 2,
+        "name": "Biby Michael's Friend",
+        "popularity": 7.47
+      },
+      {
+        "id": 3,
+        "name": "Iskren Petsov",
+        "popularity": 5.81
+      },
+      {
+        "id": 4,
+        "name": "Sunay Chalakov",
+        "popularity": 53.11
+      },
+      {
+        "id": 5,
+        "name": "Tsetso Vlaykov",
+        "popularity": 2.9
+      }
+    ],
+    "performance_score": [
+      {
+        "participant_id": 1,
+        "songs_id": 13,
+        "voice_sound_quality": 10.0,
+        "rhythm_tempo": 9.0,
+        "stage_presence": 8.0
+      },
+      {
+        "participant_id": 1,
+        "songs_id": 12,
+        "voice_sound_quality": 8.0,
+        "rhythm_tempo": 8.0,
+        "stage_presence": 8.0
+      },
+      {
+        "participant_id": 2,
+        "songs_id": 22,
+        "voice_sound_quality": 7.0,
+        "rhythm_tempo": 4.0,
+        "stage_presence": 5.0
+      },
+      {
+        "participant_id": 2,
+        "songs_id": 23,
+        "voice_sound_quality": 2.0,
+        "rhythm_tempo": 5.0,
+        "stage_presence": 10.0
+      },
+      {
+        "participant_id": 3,
+        "songs_id": 5,
+        "voice_sound_quality": 8.0,
+        "rhythm_tempo": 7.0,
+        "stage_presence": 8.0
+      },
+      {
+        "participant_id": 3,
+        "songs_id": 7,
+        "voice_sound_quality": 7.0,
+        "rhythm_tempo": 10.0,
+        "stage_presence": 8.0
+      },
+      {
+        "participant_id": 4,
+        "songs_id": 18,
+        "voice_sound_quality": 9.0,
+        "rhythm_tempo": 9.0,
+        "stage_presence": 7.0
+      },
+      {
+        "participant_id": 4,
+        "songs_id": 7,
+        "voice_sound_quality": 6.0,
+        "rhythm_tempo": 8.0,
+        "stage_presence": 9.0
+      },
+      {
+        "participant_id": 4,
+        "songs_id": 22,
+        "voice_sound_quality": 10.0,
+        "rhythm_tempo": 10.0,
+        "stage_presence": 10.0
+      },
+      {
+        "participant_id": 5,
+        "songs_id": 25,
+        "voice_sound_quality": 9.0,
+        "rhythm_tempo": 8.0,
+        "stage_presence": 6.0
+      }
+    ],
+    "songs": [
+      {
+        "id": 1,
+        "language": "English , Russian",
+        "original_artist": "Sasha Son",
+        "name": " Love ",
+        "english_translation": "\u2014"
+      },
+      {
+        "id": 2,
+        "language": "English , Hebrew , Arabic",
+        "original_artist": "Noa and Mira Awad",
+        "name": " There Must Be Another Way ",
+        "english_translation": "\u2014"
+      },
+      {
+        "id": 3,
+        "language": "French",
+        "original_artist": "Patricia Kaas",
+        "name": " Et s\\'il fallait le faire ",
+        "english_translation": "And if it had to be done"
+      },
+      {
+        "id": 4,
+        "language": "French , English",
+        "original_artist": "Malena Ernman",
+        "name": " La voix ",
+        "english_translation": "The voice"
+      },
+      {
+        "id": 5,
+        "language": "Croatian",
+        "original_artist": "Igor Cukrov feat. Andrea",
+        "name": " Lijepa Tena ",
+        "english_translation": "Beautiful Tena"
+      },
+      {
+        "id": 6,
+        "language": "Portuguese",
+        "original_artist": "Flor-de-Lis",
+        "name": " Todas as ruas do amor ",
+        "english_translation": "All the streets of love"
+      },
+      {
+        "id": 7,
+        "language": "English",
+        "original_artist": "Yohanna",
+        "name": " Is It True? ",
+        "english_translation": "\u2014"
+      },
+      {
+        "id": 8,
+        "language": "English",
+        "original_artist": "Sakis Rouvas",
+        "name": " This Is Our Night ",
+        "english_translation": "\u2014"
+      },
+      {
+        "id": 9,
+        "language": "English , Armenian",
+        "original_artist": "Inga and Anush",
+        "name": " Jan Jan ",
+        "english_translation": "My dear"
+      },
+      {
+        "id": 10,
+        "language": "Russian , Ukrainian",
+        "original_artist": "Anastasiya Prikhodko",
+        "name": " Mamo (\u041c\u0430\u043c\u043e)",
+        "english_translation": "Mum"
+      },
+      {
+        "id": 11,
+        "language": "English",
+        "original_artist": "AySel and Arash",
+        "name": " Always ",
+        "english_translation": "\u2014"
+      },
+      {
+        "id": 12,
+        "language": "Bosnian",
+        "original_artist": "Regina",
+        "name": " Bistra voda ",
+        "english_translation": "Clear water"
+      },
+      {
+        "id": 13,
+        "language": "Romanian , English",
+        "original_artist": "Nelly Ciobanu",
+        "name": " Hora din Moldova ",
+        "english_translation": "Dance from Moldova"
+      },
+      {
+        "id": 14,
+        "language": "English",
+        "original_artist": "Chiara",
+        "name": " What If We ",
+        "english_translation": "\u2014"
+      },
+      {
+        "id": 15,
+        "language": "Estonian",
+        "original_artist": "Urban Symphony",
+        "name": " R\u00e4ndajad ",
+        "english_translation": "Nomads"
+      },
+      {
+        "id": 16,
+        "language": "English",
+        "original_artist": "Niels Brinck",
+        "name": " Believe Again ",
+        "english_translation": "\u2014"
+      },
+      {
+        "id": 17,
+        "language": "English",
+        "original_artist": "Alex Swings Oscar Sings!",
+        "name": " Miss Kiss Kiss Bang ",
+        "english_translation": "\u2014"
+      },
+      {
+        "id": 18,
+        "language": "English",
+        "original_artist": "Hadise",
+        "name": " D\u00fcm Tek Tek ",
+        "english_translation": "\u2014 [A]"
+      },
+      {
+        "id": 19,
+        "language": "English",
+        "original_artist": "Kejsi Tola",
+        "name": " Carry Me in Your Dreams ",
+        "english_translation": "\u2014"
+      },
+      {
+        "id": 20,
+        "language": "English",
+        "original_artist": "Alexander Rybak",
+        "name": " Fairytale ",
+        "english_translation": "\u2014"
+      },
+      {
+        "id": 21,
+        "language": "English",
+        "original_artist": "Svetlana Loboda",
+        "name": " Be My Valentine ",
+        "english_translation": "\u2014"
+      },
+      {
+        "id": 22,
+        "language": "English",
+        "original_artist": "Elena",
+        "name": " The Balkan Girls ",
+        "english_translation": "\u2014"
+      },
+      {
+        "id": 23,
+        "language": "English",
+        "original_artist": "Jade Ewen",
+        "name": " It is My Time ",
+        "english_translation": "\u2014"
+      },
+      {
+        "id": 24,
+        "language": "English",
+        "original_artist": "Waldo\\'s People",
+        "name": " Lose Control ",
+        "english_translation": "\u2014"
+      },
+      {
+        "id": 25,
+        "language": "Spanish , English",
+        "original_artist": "Soraya Arnelas",
+        "name": " La noche es para mi ",
+        "english_translation": "The night is for me"
+      }
+    ]
+  },
+  "m1_clean": true,
+  "source": "spider_test"
+}

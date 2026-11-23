@@ -1,0 +1,349 @@
+{
+  "name": "icfp_1",
+  "entities": [
+    {
+      "name": "Authors",
+      "attributes": [
+        {
+          "name": "authID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "lname",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "fname",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Authorship",
+      "attributes": [
+        {
+          "name": "authID",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "instID",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "paperID",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "authOrder",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Inst",
+      "attributes": [
+        {
+          "name": "instID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Papers",
+      "attributes": [
+        {
+          "name": "paperID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Authorship.paperID->Papers.paperID",
+      "from": "Authorship",
+      "from_attr": "paperID",
+      "to": "Papers",
+      "to_attr": "paperID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Authorship.instID->Inst.instID",
+      "from": "Authorship",
+      "from_attr": "instID",
+      "to": "Inst",
+      "to_attr": "instID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Authorship.authID->Authors.authID",
+      "from": "Authorship",
+      "from_attr": "authID",
+      "to": "Authors",
+      "to_attr": "authID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Authors": [
+      {
+        "authID": 50,
+        "lname": "Gibbons",
+        "fname": "Jeremy"
+      },
+      {
+        "authID": 51,
+        "lname": "Hinze",
+        "fname": "Ralf"
+      },
+      {
+        "authID": 52,
+        "lname": "James",
+        "fname": "Daniel W. H."
+      },
+      {
+        "authID": 53,
+        "lname": "Shivers",
+        "fname": "Olin"
+      },
+      {
+        "authID": 54,
+        "lname": "Turon",
+        "fname": "Aaron"
+      },
+      {
+        "authID": 55,
+        "lname": "Ahmed",
+        "fname": "Amal"
+      },
+      {
+        "authID": 56,
+        "lname": "Blume",
+        "fname": "Matthias"
+      },
+      {
+        "authID": 57,
+        "lname": "Ohori",
+        "fname": "Atsushi"
+      },
+      {
+        "authID": 58,
+        "lname": "Ueno",
+        "fname": "Katsuhiro"
+      },
+      {
+        "authID": 59,
+        "lname": "Pouillard",
+        "fname": "Nicolas"
+      },
+      {
+        "authID": 60,
+        "lname": "Weirich",
+        "fname": "Stephanie"
+      },
+      {
+        "authID": 61,
+        "lname": "Yorgey",
+        "fname": "Brent"
+      },
+      {
+        "authID": 62,
+        "lname": "Sheard",
+        "fname": "Tim"
+      }
+    ],
+    "Authorship": [
+      {
+        "authID": 50,
+        "instID": 1000,
+        "paperID": 200,
+        "authOrder": 1
+      },
+      {
+        "authID": 51,
+        "instID": 1000,
+        "paperID": 200,
+        "authOrder": 2
+      },
+      {
+        "authID": 51,
+        "instID": 1000,
+        "paperID": 201,
+        "authOrder": 1
+      },
+      {
+        "authID": 52,
+        "instID": 1000,
+        "paperID": 201,
+        "authOrder": 2
+      },
+      {
+        "authID": 53,
+        "instID": 1010,
+        "paperID": 202,
+        "authOrder": 1
+      },
+      {
+        "authID": 54,
+        "instID": 1010,
+        "paperID": 202,
+        "authOrder": 2
+      },
+      {
+        "authID": 55,
+        "instID": 1020,
+        "paperID": 203,
+        "authOrder": 1
+      },
+      {
+        "authID": 56,
+        "instID": 1030,
+        "paperID": 203,
+        "authOrder": 2
+      },
+      {
+        "authID": 57,
+        "instID": 1040,
+        "paperID": 204,
+        "authOrder": 1
+      },
+      {
+        "authID": 58,
+        "instID": 1040,
+        "paperID": 204,
+        "authOrder": 2
+      },
+      {
+        "authID": 59,
+        "instID": 1070,
+        "paperID": 205,
+        "authOrder": 1
+      },
+      {
+        "authID": 60,
+        "instID": 1050,
+        "paperID": 206,
+        "authOrder": 1
+      },
+      {
+        "authID": 61,
+        "instID": 1050,
+        "paperID": 206,
+        "authOrder": 2
+      },
+      {
+        "authID": 62,
+        "instID": 1060,
+        "paperID": 206,
+        "authOrder": 3
+      }
+    ],
+    "Inst": [
+      {
+        "instID": 1000,
+        "name": "University of Oxford",
+        "country": "UK"
+      },
+      {
+        "instID": 1010,
+        "name": "Northeastern University",
+        "country": "USA"
+      },
+      {
+        "instID": 1020,
+        "name": "Indiana University",
+        "country": "USA"
+      },
+      {
+        "instID": 1030,
+        "name": "Google",
+        "country": "USA"
+      },
+      {
+        "instID": 1040,
+        "name": "Tohoku University",
+        "country": "Japan"
+      },
+      {
+        "instID": 1050,
+        "name": "University of Pennsylvania",
+        "country": "USA"
+      },
+      {
+        "instID": 1060,
+        "name": "Portland State University",
+        "country": "Japan"
+      },
+      {
+        "instID": 1070,
+        "name": "INRIA",
+        "country": "France"
+      }
+    ],
+    "Papers": [
+      {
+        "paperID": 200,
+        "title": "Just do it: Simple Monadic Equational Reasoning"
+      },
+      {
+        "paperID": 201,
+        "title": "Proving the Unique Fixed-Point Principle Correct: An Adventure with Category Theory"
+      },
+      {
+        "paperID": 202,
+        "title": "Functional Pearl: Modular Rollback through Control Logging"
+      },
+      {
+        "paperID": 203,
+        "title": "An Equivalence-Preserving CPS Translation via Multi-Language Semantics"
+      },
+      {
+        "paperID": 204,
+        "title": "Making Standard ML a Practical Database Programming Language"
+      },
+      {
+        "paperID": 205,
+        "title": "Nameless, Painless"
+      },
+      {
+        "paperID": 206,
+        "title": "Binders Unbound"
+      }
+    ]
+  },
+  "m1_clean": true,
+  "source": "spider_test"
+}

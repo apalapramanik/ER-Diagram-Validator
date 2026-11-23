@@ -1,0 +1,420 @@
+{
+  "name": "phone_1",
+  "entities": [
+    {
+      "name": "chip_model",
+      "attributes": [
+        {
+          "name": "Model_name",
+          "type": "text",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Launch_year",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "RAM_MiB",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "ROM_MiB",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Slots",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "WiFi",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Bluetooth",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "phone",
+      "attributes": [
+        {
+          "name": "Company_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Hardware_Model_name",
+          "type": "text",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Accreditation_type",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Accreditation_level",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "chip_model",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "screen_mode",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "screen_mode",
+      "attributes": [
+        {
+          "name": "Graphics_mode",
+          "type": "real",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Char_cells",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Pixels",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Hardware_colours",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "used_kb",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "map",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "phone.chip_model->chip_model.Model_name",
+      "from": "phone",
+      "from_attr": "chip_model",
+      "to": "chip_model",
+      "to_attr": "Model_name",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "phone.screen_mode->screen_mode.Graphics_mode",
+      "from": "phone",
+      "from_attr": "screen_mode",
+      "to": "screen_mode",
+      "to_attr": "Graphics_mode",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "chip_model": [
+      {
+        "Model_name": "X5",
+        "Launch_year": 2002.0,
+        "RAM_MiB": 32.0,
+        "ROM_MiB": 32.0,
+        "Slots": "1CFII,1SD",
+        "WiFi": "No",
+        "Bluetooth": "No"
+      },
+      {
+        "Model_name": "X5 high end",
+        "Launch_year": 2002.0,
+        "RAM_MiB": 64.0,
+        "ROM_MiB": 48.0,
+        "Slots": "1CFII,1SD",
+        "WiFi": "No",
+        "Bluetooth": "No"
+      },
+      {
+        "Model_name": "X3 Basic",
+        "Launch_year": 2003.0,
+        "RAM_MiB": 32.0,
+        "ROM_MiB": 32.0,
+        "Slots": "1SD",
+        "WiFi": "No",
+        "Bluetooth": "No"
+      },
+      {
+        "Model_name": "X3 Advanced",
+        "Launch_year": 2003.0,
+        "RAM_MiB": 64.0,
+        "ROM_MiB": 64.0,
+        "Slots": "1SD",
+        "WiFi": "No",
+        "Bluetooth": "No"
+      },
+      {
+        "Model_name": "X3i",
+        "Launch_year": 2003.0,
+        "RAM_MiB": 64.0,
+        "ROM_MiB": 64.0,
+        "Slots": "1SD",
+        "WiFi": "802.11b",
+        "Bluetooth": "No"
+      },
+      {
+        "Model_name": "X30 low-end",
+        "Launch_year": 2004.0,
+        "RAM_MiB": 32.0,
+        "ROM_MiB": 32.0,
+        "Slots": "1SD",
+        "WiFi": "No",
+        "Bluetooth": "No"
+      },
+      {
+        "Model_name": "X30 mid-range",
+        "Launch_year": 2004.0,
+        "RAM_MiB": 64.0,
+        "ROM_MiB": 64.0,
+        "Slots": "1SD",
+        "WiFi": "802.11b",
+        "Bluetooth": "1.1"
+      },
+      {
+        "Model_name": "X30 high-end",
+        "Launch_year": 2004.0,
+        "RAM_MiB": 64.0,
+        "ROM_MiB": 64.0,
+        "Slots": "1SD",
+        "WiFi": "802.11b",
+        "Bluetooth": "1.1"
+      },
+      {
+        "Model_name": "X50 Standard",
+        "Launch_year": 2004.0,
+        "RAM_MiB": 64.0,
+        "ROM_MiB": 64.0,
+        "Slots": "1CFII,1SD",
+        "WiFi": "No",
+        "Bluetooth": "Yes"
+      },
+      {
+        "Model_name": "X50 Advanced",
+        "Launch_year": 2004.0,
+        "RAM_MiB": 64.0,
+        "ROM_MiB": 128.0,
+        "Slots": "1CFII,1SD",
+        "WiFi": "802.11b",
+        "Bluetooth": "Yes"
+      },
+      {
+        "Model_name": "X50v",
+        "Launch_year": 2004.0,
+        "RAM_MiB": 64.0,
+        "ROM_MiB": 128.0,
+        "Slots": "1CFII,1SD",
+        "WiFi": "802.11b",
+        "Bluetooth": "1.2"
+      },
+      {
+        "Model_name": "X51 low-end",
+        "Launch_year": 2005.0,
+        "RAM_MiB": 64.0,
+        "ROM_MiB": 128.0,
+        "Slots": "1CFII,1SD",
+        "WiFi": "No",
+        "Bluetooth": "1.2"
+      },
+      {
+        "Model_name": "X51 mid-range",
+        "Launch_year": 2005.0,
+        "RAM_MiB": 64.0,
+        "ROM_MiB": 128.0,
+        "Slots": "1CFII,1SD",
+        "WiFi": "802.11b",
+        "Bluetooth": "1.2"
+      },
+      {
+        "Model_name": "X51v",
+        "Launch_year": 2005.0,
+        "RAM_MiB": 64.0,
+        "ROM_MiB": 256.0,
+        "Slots": "1CFII,1SD",
+        "WiFi": "802.11b",
+        "Bluetooth": "1.2"
+      }
+    ],
+    "phone": [
+      {
+        "Company_name": "Sony Mobile Communications",
+        "Hardware_Model_name": "XPERIA T, XPERIA J",
+        "Accreditation_type": "Full",
+        "Accreditation_level": "joyn Hot Fixes",
+        "Date": "Approved (awarded 15.11.12)",
+        "chip_model": "X5",
+        "screen_mode": "1"
+      },
+      {
+        "Company_name": "LG Electronics",
+        "Hardware_Model_name": "LG-P760",
+        "Accreditation_type": "Full",
+        "Accreditation_level": "joyn Hot Fixes",
+        "Date": "Approved (awarded 19.11.12)",
+        "chip_model": "X51v",
+        "screen_mode": "3"
+      },
+      {
+        "Company_name": "Nokia Corporation",
+        "Hardware_Model_name": "Lumia 920, Lumia 820, Lumia 620",
+        "Accreditation_type": "Full",
+        "Accreditation_level": "joyn Hot Fixes",
+        "Date": "Approved (awarded 05.12.12)",
+        "chip_model": "X5",
+        "screen_mode": "4"
+      },
+      {
+        "Company_name": "Samsung Electronics Co Ltd",
+        "Hardware_Model_name": "GT-I9300",
+        "Accreditation_type": "Full",
+        "Accreditation_level": "joyn",
+        "Date": "Approved (awarded 23.10.12)",
+        "chip_model": "X30 low-end",
+        "screen_mode": "5"
+      },
+      {
+        "Company_name": "HTC Corporation",
+        "Hardware_Model_name": "Z520e",
+        "Accreditation_type": "Provisional",
+        "Accreditation_level": "joyn",
+        "Date": "Approved (valid until 14.09.13)",
+        "chip_model": "X3i",
+        "screen_mode": "6"
+      },
+      {
+        "Company_name": "Samsung Electronics Co Ltd",
+        "Hardware_Model_name": "GT-I9100",
+        "Accreditation_type": "Provisional",
+        "Accreditation_level": "joyn",
+        "Date": "Approved (valid until 06.04.13)",
+        "chip_model": "X50 Advanced",
+        "screen_mode": "1"
+      },
+      {
+        "Company_name": "Nokia Corporation",
+        "Hardware_Model_name": "Nokia 700",
+        "Accreditation_type": "Provisional",
+        "Accreditation_level": "joyn",
+        "Date": "Approved (valid until 03.05.13)",
+        "chip_model": "X5",
+        "screen_mode": "2"
+      },
+      {
+        "Company_name": "Huawei Technologies Co.Ltd.",
+        "Hardware_Model_name": "U8815 Asura",
+        "Accreditation_type": "Provisional",
+        "Accreditation_level": "joyn",
+        "Date": "Approved (valid until 03.05.13)",
+        "chip_model": "X50 Standard",
+        "screen_mode": "3"
+      }
+    ],
+    "screen_mode": [
+      {
+        "Graphics_mode": 0.0,
+        "Char_cells": "80 \u00d7 32",
+        "Pixels": "640 \u00d7 256",
+        "Hardware_colours": 2.0,
+        "used_kb": 20.0,
+        "map": "3000\u20137FFF",
+        "Type": "Graphics"
+      },
+      {
+        "Graphics_mode": 1.0,
+        "Char_cells": "40 \u00d7 32",
+        "Pixels": "320 \u00d7 256",
+        "Hardware_colours": 4.0,
+        "used_kb": 20.0,
+        "map": "3000\u20137FFF",
+        "Type": "Graphics"
+      },
+      {
+        "Graphics_mode": 2.0,
+        "Char_cells": "20 \u00d7 32",
+        "Pixels": "160 \u00d7 256",
+        "Hardware_colours": 8.0,
+        "used_kb": 20.0,
+        "map": "3000\u20137FFF",
+        "Type": "Graphics"
+      },
+      {
+        "Graphics_mode": 3.0,
+        "Char_cells": "80 \u00d7 25",
+        "Pixels": "640 \u00d7 200",
+        "Hardware_colours": 2.0,
+        "used_kb": 16.0,
+        "map": "4000\u20137FFF",
+        "Type": "Text"
+      },
+      {
+        "Graphics_mode": 4.0,
+        "Char_cells": "40 \u00d7 32",
+        "Pixels": "320 \u00d7 256",
+        "Hardware_colours": 2.0,
+        "used_kb": 10.0,
+        "map": "5800\u20137FFF",
+        "Type": "Graphics"
+      },
+      {
+        "Graphics_mode": 5.0,
+        "Char_cells": "20 \u00d7 32",
+        "Pixels": "160 \u00d7 256",
+        "Hardware_colours": 4.0,
+        "used_kb": 10.0,
+        "map": "5800\u20137FFF",
+        "Type": "Graphics"
+      },
+      {
+        "Graphics_mode": 6.0,
+        "Char_cells": "40 \u00d7 25",
+        "Pixels": "320 \u00d7 200",
+        "Hardware_colours": 2.0,
+        "used_kb": 8.0,
+        "map": "6000\u20137FFF",
+        "Type": "Text"
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_test"
+}

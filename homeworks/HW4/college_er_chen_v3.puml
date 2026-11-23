@@ -1,0 +1,55 @@
+@startchen
+
+' ---------- Entities ----------
+' <<key>> = unique identifier (underlined)
+' attributes that may be null are labelled "optional"; all others are mandatory
+' (data types are written without parentheses, e.g. VARCHAR 50 = VARCHAR(50),
+'  because PlantUML's Chen syntax does not accept "(" in attribute types)
+entity COLLEGE {
+  College_Name : VARCHAR 50 <<key>>
+  Location : VARCHAR 100 optional
+  Size : INT optional
+}
+
+entity COURSE {
+  Course_No : VARCHAR 10 <<key>>
+  Course_Name : VARCHAR 100 <<key>>
+  Credit_Hours : INT
+}
+
+entity INSTRUCTOR {
+  Employee_ID : INT <<key>>
+  Instructor_Name : VARCHAR 50
+  Qualification : VARCHAR 100
+  Experience : INT optional
+}
+
+' ---------- Relationships ----------
+relationship OFFERS {
+}
+
+relationship EMPLOYS {
+}
+
+relationship CAN_TEACH {
+}
+
+' ---------- Cardinality / Participation ----------
+' (min,max) is written on the line between an entity and the relationship
+' "-" = partial participation, "=" = total participation
+
+' A college offers at least one course; a course is offered by at most one college
+COLLEGE =(1,N)= OFFERS
+OFFERS -(0,1)- COURSE
+
+' A college employs at least one instructor; every instructor works for exactly one college
+COLLEGE =(1,N)= EMPLOYS
+EMPLOYS =(1,1)= INSTRUCTOR
+
+' Every instructor teaches at least one course; a course is taught by at most one instructor.
+' This one relationship covers both "instructors teach" and
+' "instructors are capable of teaching a variety of courses".
+INSTRUCTOR =(1,N)= CAN_TEACH
+CAN_TEACH -(0,1)- COURSE
+
+@endchen

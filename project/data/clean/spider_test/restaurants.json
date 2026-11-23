@@ -1,0 +1,114 @@
+{
+  "name": "restaurants",
+  "entities": [
+    {
+      "name": "GEOGRAPHIC",
+      "attributes": [
+        {
+          "name": "CITY_NAME",
+          "type": "text",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "COUNTY",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "REGION",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "LOCATION",
+      "attributes": [
+        {
+          "name": "RESTAURANT_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "HOUSE_NUMBER",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "STREET_NAME",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "CITY_NAME",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "RESTAURANT",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "NAME",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "FOOD_TYPE",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "CITY_NAME",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "RATING",
+          "type": "real",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "LOCATION.RESTAURANT_ID->RESTAURANT.RESTAURANT_ID",
+      "from": "LOCATION",
+      "from_attr": "RESTAURANT_ID",
+      "to": "RESTAURANT",
+      "to_attr": "RESTAURANT_ID",
+      "cardinality": "1:1"
+    },
+    {
+      "name": "LOCATION.CITY_NAME->GEOGRAPHIC.CITY_NAME",
+      "from": "LOCATION",
+      "from_attr": "CITY_NAME",
+      "to": "GEOGRAPHIC",
+      "to_attr": "CITY_NAME",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "RESTAURANT.CITY_NAME->GEOGRAPHIC.CITY_NAME",
+      "from": "RESTAURANT",
+      "from_attr": "CITY_NAME",
+      "to": "GEOGRAPHIC",
+      "to_attr": "CITY_NAME",
+      "cardinality": "N:1"
+    }
+  ],
+  "m1_clean": false,
+  "source": "spider_test"
+}

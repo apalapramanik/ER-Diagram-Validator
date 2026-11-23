@@ -1,0 +1,437 @@
+{
+  "name": "book_1",
+  "entities": [
+    {
+      "name": "Author",
+      "attributes": [
+        {
+          "name": "idAuthor",
+          "type": "number",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "varchar(25)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Author_Book",
+      "attributes": [
+        {
+          "name": "ISBN",
+          "type": "char(15)",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Author",
+          "type": "number",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Book",
+      "attributes": [
+        {
+          "name": "ISBN",
+          "type": "char(15)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Title",
+          "type": "varchar(60)",
+          "nullable": false
+        },
+        {
+          "name": "Author",
+          "type": "char(4)",
+          "nullable": false
+        },
+        {
+          "name": "PurchasePrice",
+          "type": "number(6,2)",
+          "nullable": true
+        },
+        {
+          "name": "SalePrice",
+          "type": "number(6,2)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Books_Order",
+      "attributes": [
+        {
+          "name": "ISBN",
+          "type": "char(15)",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "IdOrder",
+          "type": "char(10)",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "amount",
+          "type": "number(3)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Client",
+      "attributes": [
+        {
+          "name": "IdClient",
+          "type": "char(10)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "varchar(25)",
+          "nullable": false
+        },
+        {
+          "name": "Address",
+          "type": "varchar(60)",
+          "nullable": false
+        },
+        {
+          "name": "NumCC",
+          "type": "char(16)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "attributes": [
+        {
+          "name": "IdOrder",
+          "type": "char(10)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "IdClient",
+          "type": "char(10)",
+          "nullable": false
+        },
+        {
+          "name": "DateOrder",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "DateExped",
+          "type": "date",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Author_Book.Author->Author.idAuthorA",
+      "from": "Author_Book",
+      "from_attr": "Author",
+      "to": "Author",
+      "to_attr": "idAuthorA",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Author_Book.ISBN->Book.ISBN",
+      "from": "Author_Book",
+      "from_attr": "ISBN",
+      "to": "Book",
+      "to_attr": "ISBN",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Books_Order.IdOrder->Orders.IdOrder",
+      "from": "Books_Order",
+      "from_attr": "IdOrder",
+      "to": "Orders",
+      "to_attr": "IdOrder",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Books_Order.ISBN->Book.ISBN",
+      "from": "Books_Order",
+      "from_attr": "ISBN",
+      "to": "Book",
+      "to_attr": "ISBN",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Orders.IdClient->Client.IdClient",
+      "from": "Orders",
+      "from_attr": "IdClient",
+      "to": "Client",
+      "to_attr": "IdClient",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Author": [
+      {
+        "idAuthor": 1,
+        "Name": "Jane Austin"
+      },
+      {
+        "idAuthor": 2,
+        "Name": "George Orwell"
+      },
+      {
+        "idAuthor": 3,
+        "Name": "J.R.R Tolkien"
+      },
+      {
+        "idAuthor": 4,
+        "Name": "Antoine de Saint-Exupy"
+      },
+      {
+        "idAuthor": 5,
+        "Name": "Bram Stoker"
+      },
+      {
+        "idAuthor": 6,
+        "Name": "Plato"
+      },
+      {
+        "idAuthor": 7,
+        "Name": "Vladimir Nabokov"
+      }
+    ],
+    "Author_Book": [
+      {
+        "ISBN": "8233771378567",
+        "Author": 1
+      },
+      {
+        "ISBN": "1235271378662",
+        "Author": 2
+      },
+      {
+        "ISBN": "4554672899910",
+        "Author": 3
+      },
+      {
+        "ISBN": "5463467723747",
+        "Author": 4
+      },
+      {
+        "ISBN": "0853477468299",
+        "Author": 5
+      },
+      {
+        "ISBN": "1243415243666",
+        "Author": 6
+      },
+      {
+        "ISBN": "0482174555366",
+        "Author": 7
+      }
+    ],
+    "Book": [
+      {
+        "ISBN": "8233771378567",
+        "Title": "Pride and Prejudice",
+        "Author": "2008",
+        "PurchasePrice": 9.45,
+        "SalePrice": 13.45
+      },
+      {
+        "ISBN": "1235271378662",
+        "Title": "1984",
+        "Author": "2009",
+        "PurchasePrice": 12.5,
+        "SalePrice": 19.25
+      },
+      {
+        "ISBN": "4554672899910",
+        "Title": "The Hobbit",
+        "Author": "2002",
+        "PurchasePrice": 19,
+        "SalePrice": 33.15
+      },
+      {
+        "ISBN": "5463467723747",
+        "Title": "The Little Prince",
+        "Author": "2000",
+        "PurchasePrice": 49,
+        "SalePrice": 73.45
+      },
+      {
+        "ISBN": "0853477468299",
+        "Title": "Dracula",
+        "Author": "2011",
+        "PurchasePrice": 9.45,
+        "SalePrice": 13.45
+      },
+      {
+        "ISBN": "1243415243666",
+        "Title": "The Republic",
+        "Author": "1997",
+        "PurchasePrice": 10.45,
+        "SalePrice": 15.75
+      },
+      {
+        "ISBN": "0482174555366",
+        "Title": "Lolita",
+        "Author": "1998",
+        "PurchasePrice": 4,
+        "SalePrice": 9.45
+      }
+    ],
+    "Books_Order": [
+      {
+        "ISBN": "8233771378567",
+        "IdOrder": "0000001P",
+        "amount": 1
+      },
+      {
+        "ISBN": "5463467723747",
+        "IdOrder": "0000001P",
+        "amount": 2
+      },
+      {
+        "ISBN": "0482174555366",
+        "IdOrder": "0000002P",
+        "amount": 1
+      },
+      {
+        "ISBN": "4554672899910",
+        "IdOrder": "0000003P",
+        "amount": 1
+      },
+      {
+        "ISBN": "8233771378567",
+        "IdOrder": "0000003P",
+        "amount": 1
+      },
+      {
+        "ISBN": "1243415243666",
+        "IdOrder": "0000003P",
+        "amount": 1
+      },
+      {
+        "ISBN": "8233771378567",
+        "IdOrder": "0000004P",
+        "amount": 1
+      },
+      {
+        "ISBN": "4554672899910",
+        "IdOrder": "0000005P",
+        "amount": 1
+      },
+      {
+        "ISBN": "1243415243666",
+        "IdOrder": "0000005P",
+        "amount": 1
+      },
+      {
+        "ISBN": "5463467723747",
+        "IdOrder": "0000005P",
+        "amount": 3
+      },
+      {
+        "ISBN": "8233771378567",
+        "IdOrder": "0000006P",
+        "amount": 5
+      }
+    ],
+    "Client": [
+      {
+        "IdClient": "0000001",
+        "Name": "James Smith",
+        "Address": "Picadilly 2",
+        "NumCC": "1234567890123456"
+      },
+      {
+        "IdClient": "0000002",
+        "Name": "Laura Jones",
+        "Address": "Holland Park 13",
+        "NumCC": "1234567756953456"
+      },
+      {
+        "IdClient": "0000003",
+        "Name": "Peter Doe",
+        "Address": "High Street 42",
+        "NumCC": "1237596390123456"
+      },
+      {
+        "IdClient": "0000004",
+        "Name": "Rose Johnson",
+        "Address": "Notting Hill 46",
+        "NumCC": "4896357890123456"
+      },
+      {
+        "IdClient": "0000005",
+        "Name": "Joseph Clinton",
+        "Address": "Leicester Square 1",
+        "NumCC": "1224569890123456"
+      },
+      {
+        "IdClient": "0000006",
+        "Name": "Betty Fraser",
+        "Address": "Whitehall 32",
+        "NumCC": "2444889890123456"
+      }
+    ],
+    "Orders": [
+      {
+        "IdOrder": "0000001P",
+        "IdClient": "0000001",
+        "DateOrder": null,
+        "DateExped": null
+      },
+      {
+        "IdOrder": "0000002P",
+        "IdClient": "0000001",
+        "DateOrder": null,
+        "DateExped": null
+      },
+      {
+        "IdOrder": "0000003P",
+        "IdClient": "0000002",
+        "DateOrder": null,
+        "DateExped": null
+      },
+      {
+        "IdOrder": "0000004P",
+        "IdClient": "0000004",
+        "DateOrder": null,
+        "DateExped": null
+      },
+      {
+        "IdOrder": "0000005P",
+        "IdClient": "0000005",
+        "DateOrder": null,
+        "DateExped": null
+      },
+      {
+        "IdOrder": "0000006P",
+        "IdClient": "0000003",
+        "DateOrder": null,
+        "DateExped": null
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_test"
+}

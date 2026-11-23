@@ -1,0 +1,233 @@
+{
+  "name": "spider_train_dev__spider_train_dev__workshop_paper__clean__s1v1",
+  "entities": [
+    {
+      "name": "Acceptance",
+      "attributes": [
+        {
+          "name": "Submission_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Workshop_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Result",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "submission",
+      "attributes": [
+        {
+          "name": "Submission_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Scores",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Author",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "College",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "workshop",
+      "attributes": [
+        {
+          "name": "Workshop_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Venue",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Acceptance.Workshop_ID->workshop.Workshop_ID",
+      "from": "Acceptance",
+      "from_attr": "Workshop_ID",
+      "to": "workshop",
+      "to_attr": "Workshop_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Acceptance.Submission_ID->submission.Submission_ID",
+      "from": "Acceptance",
+      "from_attr": "Submission_ID",
+      "to": "workshop",
+      "to_attr": "Workshop_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Acceptance": [
+      {
+        "Submission_ID": 2,
+        "Workshop_ID": 5,
+        "Result": "Accepted"
+      },
+      {
+        "Submission_ID": 2,
+        "Workshop_ID": 3,
+        "Result": "Rejected"
+      },
+      {
+        "Submission_ID": 3,
+        "Workshop_ID": 2,
+        "Result": "Rejected"
+      },
+      {
+        "Submission_ID": 4,
+        "Workshop_ID": 6,
+        "Result": "Rejected"
+      },
+      {
+        "Submission_ID": 5,
+        "Workshop_ID": 6,
+        "Result": "Rejected"
+      },
+      {
+        "Submission_ID": 1,
+        "Workshop_ID": 1,
+        "Result": "Accepted"
+      }
+    ],
+    "submission": [
+      {
+        "Submission_ID": 1,
+        "Scores": 72.0,
+        "Author": "Steve Niehaus",
+        "College": "Notre Dame"
+      },
+      {
+        "Submission_ID": 2,
+        "Scores": 79.0,
+        "Author": "Sammy Green",
+        "College": "Florida"
+      },
+      {
+        "Submission_ID": 3,
+        "Scores": 78.0,
+        "Author": "Sherman Smith",
+        "College": "Miami (OH)"
+      },
+      {
+        "Submission_ID": 4,
+        "Scores": 79.0,
+        "Author": "Steve Raible",
+        "College": "Georgia Tech"
+      },
+      {
+        "Submission_ID": 5,
+        "Scores": 82.0,
+        "Author": "Jeff Lloyd",
+        "College": "West Texas State"
+      },
+      {
+        "Submission_ID": 6,
+        "Scores": 89.0,
+        "Author": "Rick Engles",
+        "College": "Tulsa"
+      },
+      {
+        "Submission_ID": 7,
+        "Scores": 92.0,
+        "Author": "Don Bitterlich",
+        "College": "Temple"
+      },
+      {
+        "Submission_ID": 8,
+        "Scores": 93.0,
+        "Author": "Steve Myer",
+        "College": "New Mexico"
+      },
+      {
+        "Submission_ID": 9,
+        "Scores": 82.0,
+        "Author": "Randy Johnson",
+        "College": "Georgia"
+      },
+      {
+        "Submission_ID": 10,
+        "Scores": 83.0,
+        "Author": "Andy Bolton",
+        "College": "Fisk"
+      }
+    ],
+    "workshop": [
+      {
+        "Workshop_ID": 1,
+        "Date": "August 18, 2007",
+        "Venue": "London UK",
+        "Name": "ABC 2007"
+      },
+      {
+        "Workshop_ID": 2,
+        "Date": "August 21, 2007",
+        "Venue": "London UK",
+        "Name": "Conference 2007"
+      },
+      {
+        "Workshop_ID": 3,
+        "Date": "August 25, 2007",
+        "Venue": "New Jersey USA",
+        "Name": "Workshop 2007"
+      },
+      {
+        "Workshop_ID": 4,
+        "Date": "October 8, 2007",
+        "Venue": "New York USA",
+        "Name": "2007 qualification"
+      },
+      {
+        "Workshop_ID": 5,
+        "Date": "January 14, 2008",
+        "Venue": "New York USA",
+        "Name": "2008 qualification"
+      },
+      {
+        "Workshop_ID": 6,
+        "Date": "July 5, 2011",
+        "Venue": "Istanbul Turkey",
+        "Name": "Anual Workshop 2011"
+      }
+    ]
+  }
+}

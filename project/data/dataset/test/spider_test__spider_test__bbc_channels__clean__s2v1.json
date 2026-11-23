@@ -1,0 +1,386 @@
+{
+  "name": "spider_test__spider_test__bbc_channels__clean__s2v1",
+  "entities": [
+    {
+      "name": "channel",
+      "attributes": [
+        {
+          "name": "Channel_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Analogue_terrestrial_channel",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Digital_terrestrial_channel",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Internet",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "director",
+      "attributes": [
+        {
+          "name": "Director_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Age",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "director_admin",
+      "attributes": [
+        {
+          "name": "Director_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Channel_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Is_first_director",
+          "type": "bool",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "program",
+      "attributes": [
+        {
+          "name": "Program_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Start_Year",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Director_ID",
+          "type": "varchar",
+          "nullable": true
+        },
+        {
+          "name": "Channel_ID",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "director_admin.Channel_ID->channel.Channel_ID",
+      "from": "director_admin",
+      "from_attr": "Channel_ID",
+      "to": "channel",
+      "to_attr": "Channel_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "director_admin.Director_ID->director.Director_ID",
+      "from": "director_admin",
+      "from_attr": "Director_ID",
+      "to": "director",
+      "to_attr": "Director_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "program.Channel_ID->channel.Channel_ID",
+      "from": "channel",
+      "from_attr": "Channel_ID",
+      "to": "program",
+      "to_attr": "Channel_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "program.Director_ID->director.Director_ID",
+      "from": "program",
+      "from_attr": "Director_ID",
+      "to": "director",
+      "to_attr": "Director_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "channel": [
+      {
+        "Channel_ID": 1,
+        "Name": "BBC One",
+        "Analogue_terrestrial_channel": "1",
+        "Digital_terrestrial_channel": "HD",
+        "Internet": "bbc.co.uk"
+      },
+      {
+        "Channel_ID": 2,
+        "Name": "ITV",
+        "Analogue_terrestrial_channel": "3",
+        "Digital_terrestrial_channel": "HD",
+        "Internet": "ITV - itv.com"
+      },
+      {
+        "Channel_ID": 3,
+        "Name": "BBC Two",
+        "Analogue_terrestrial_channel": "2",
+        "Digital_terrestrial_channel": "2",
+        "Internet": "bbc.co.uk"
+      },
+      {
+        "Channel_ID": 4,
+        "Name": "Channel 4",
+        "Analogue_terrestrial_channel": "4",
+        "Digital_terrestrial_channel": "8",
+        "Internet": "channel4.com"
+      },
+      {
+        "Channel_ID": 5,
+        "Name": "Channel 5",
+        "Analogue_terrestrial_channel": "5",
+        "Digital_terrestrial_channel": "44",
+        "Internet": "unavailable"
+      },
+      {
+        "Channel_ID": 6,
+        "Name": "ITV3",
+        "Analogue_terrestrial_channel": "unavailable",
+        "Digital_terrestrial_channel": "10",
+        "Internet": "itv.com"
+      },
+      {
+        "Channel_ID": 7,
+        "Name": "ITV2",
+        "Analogue_terrestrial_channel": "unavailable",
+        "Digital_terrestrial_channel": "6",
+        "Internet": "itv.com"
+      },
+      {
+        "Channel_ID": 8,
+        "Name": "E4",
+        "Analogue_terrestrial_channel": "unavailable",
+        "Digital_terrestrial_channel": "28",
+        "Internet": "e4.com"
+      },
+      {
+        "Channel_ID": 9,
+        "Name": "Sky Sports 1",
+        "Analogue_terrestrial_channel": "unavailable",
+        "Digital_terrestrial_channel": "unavailable",
+        "Internet": "skysports.com"
+      },
+      {
+        "Channel_ID": 10,
+        "Name": "Sky1",
+        "Analogue_terrestrial_channel": "unavailable",
+        "Digital_terrestrial_channel": "unavailable",
+        "Internet": "sky.com"
+      },
+      {
+        "Channel_ID": 11,
+        "Name": "CBeebies",
+        "Analogue_terrestrial_channel": "unavailable",
+        "Digital_terrestrial_channel": "71",
+        "Internet": "bbc.co.uk"
+      },
+      {
+        "Channel_ID": 12,
+        "Name": "ITV4",
+        "Analogue_terrestrial_channel": "unavailable",
+        "Digital_terrestrial_channel": "24",
+        "Internet": "itv.com"
+      },
+      {
+        "Channel_ID": 13,
+        "Name": "BBC Three",
+        "Analogue_terrestrial_channel": "unavailable",
+        "Digital_terrestrial_channel": "7",
+        "Internet": "bbc.co.uk"
+      },
+      {
+        "Channel_ID": 14,
+        "Name": "Dave",
+        "Analogue_terrestrial_channel": "unavailable",
+        "Digital_terrestrial_channel": "12",
+        "Internet": "dave.uktv.co.uk"
+      }
+    ],
+    "director": [
+      {
+        "Director_ID": 1,
+        "Name": "DeSean Jackson",
+        "Age": 60
+      },
+      {
+        "Director_ID": 2,
+        "Name": "Hank Baskett",
+        "Age": 90
+      },
+      {
+        "Director_ID": 3,
+        "Name": "Greg Lewis",
+        "Age": 52
+      },
+      {
+        "Director_ID": 4,
+        "Name": "Brent Celek",
+        "Age": 44
+      },
+      {
+        "Director_ID": 5,
+        "Name": "Correll Buckhalter",
+        "Age": 59
+      },
+      {
+        "Director_ID": 6,
+        "Name": "Reggie Brown",
+        "Age": 40
+      },
+      {
+        "Director_ID": 7,
+        "Name": "Brian Westbrook",
+        "Age": 47
+      },
+      {
+        "Director_ID": 8,
+        "Name": "Jason Avant",
+        "Age": 31
+      },
+      {
+        "Director_ID": 9,
+        "Name": "Kevin Curtis",
+        "Age": 32
+      },
+      {
+        "Director_ID": 10,
+        "Name": "L.J. Smith",
+        "Age": 43
+      }
+    ],
+    "director_admin": [
+      {
+        "Director_ID": 1,
+        "Channel_ID": 14,
+        "Is_first_director": "T"
+      },
+      {
+        "Director_ID": 5,
+        "Channel_ID": 14,
+        "Is_first_director": "F"
+      },
+      {
+        "Director_ID": 3,
+        "Channel_ID": 14,
+        "Is_first_director": "F"
+      },
+      {
+        "Director_ID": 4,
+        "Channel_ID": 7,
+        "Is_first_director": "T"
+      },
+      {
+        "Director_ID": 6,
+        "Channel_ID": 7,
+        "Is_first_director": "F"
+      }
+    ],
+    "program": [
+      {
+        "Program_ID": 1,
+        "Start_Year": 2002.0,
+        "Title": "The Angry Brigade",
+        "Director_ID": 1,
+        "Channel_ID": 14
+      },
+      {
+        "Program_ID": 2,
+        "Start_Year": 2006.0,
+        "Title": "Dracula",
+        "Director_ID": 2,
+        "Channel_ID": 10
+      },
+      {
+        "Program_ID": 3,
+        "Start_Year": 2006.0,
+        "Title": "Another Country",
+        "Director_ID": 3,
+        "Channel_ID": 3
+      },
+      {
+        "Program_ID": 4,
+        "Start_Year": 2007.0,
+        "Title": "Caesar III: An Empire Without End",
+        "Director_ID": 5,
+        "Channel_ID": 14
+      },
+      {
+        "Program_ID": 5,
+        "Start_Year": 2008.0,
+        "Title": "Othello",
+        "Director_ID": 3,
+        "Channel_ID": 7
+      },
+      {
+        "Program_ID": 6,
+        "Start_Year": 2008.0,
+        "Title": "The Leopard",
+        "Director_ID": 6,
+        "Channel_ID": 7
+      },
+      {
+        "Program_ID": 7,
+        "Start_Year": 2008.0,
+        "Title": "Cyrano de Bergerac",
+        "Director_ID": 10,
+        "Channel_ID": 14
+      },
+      {
+        "Program_ID": 8,
+        "Start_Year": 2009.0,
+        "Title": "Carnival",
+        "Director_ID": 9,
+        "Channel_ID": 10
+      }
+    ]
+  }
+}

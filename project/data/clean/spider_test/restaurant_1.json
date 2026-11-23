@@ -1,0 +1,571 @@
+{
+  "name": "restaurant_1",
+  "entities": [
+    {
+      "name": "Restaurant",
+      "attributes": [
+        {
+          "name": "ResID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "ResName",
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        {
+          "name": "Address",
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        {
+          "name": "Rating",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Restaurant_Type",
+      "attributes": [
+        {
+          "name": "ResTypeID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "ResTypeName",
+          "type": "varchar(40)",
+          "nullable": true
+        },
+        {
+          "name": "ResTypeDescription",
+          "type": "varchar(100)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Student",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "LName",
+          "type": "varchar(12)",
+          "nullable": true
+        },
+        {
+          "name": "Fname",
+          "type": "varchar(12)",
+          "nullable": true
+        },
+        {
+          "name": "Age",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Sex",
+          "type": "varchar(1)",
+          "nullable": true
+        },
+        {
+          "name": "Major",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Advisor",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "city_code",
+          "type": "varchar(3)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Type_Of_Restaurant",
+      "attributes": [
+        {
+          "name": "ResID",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "ResTypeID",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Visits_Restaurant",
+      "attributes": [
+        {
+          "name": "StuID",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "ResID",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Time",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "Spent",
+          "type": "float",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Type_Of_Restaurant.ResTypeID->Restaurant_Type.ResTypeID",
+      "from": "Type_Of_Restaurant",
+      "from_attr": "ResTypeID",
+      "to": "Restaurant_Type",
+      "to_attr": "ResTypeID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Type_Of_Restaurant.ResID->Restaurant.ResID",
+      "from": "Type_Of_Restaurant",
+      "from_attr": "ResID",
+      "to": "Restaurant",
+      "to_attr": "ResID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Visits_Restaurant.ResID->Restaurant.ResID",
+      "from": "Visits_Restaurant",
+      "from_attr": "ResID",
+      "to": "Restaurant",
+      "to_attr": "ResID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Visits_Restaurant.StuID->Student.StuID",
+      "from": "Visits_Restaurant",
+      "from_attr": "StuID",
+      "to": "Student",
+      "to_attr": "StuID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Restaurant": [
+      {
+        "ResID": 1,
+        "ResName": "Subway",
+        "Address": "3233 St Paul St, Baltimore, MD 21218",
+        "Rating": 3
+      },
+      {
+        "ResID": 2,
+        "ResName": "Honeygrow",
+        "Address": "3212 St Paul St, Baltimore, MD 21218",
+        "Rating": 4
+      }
+    ],
+    "Restaurant_Type": [
+      {
+        "ResTypeID": 1,
+        "ResTypeName": "Sandwich",
+        "ResTypeDescription": "Simplest there is."
+      },
+      {
+        "ResTypeID": 2,
+        "ResTypeName": "Stir-fry",
+        "ResTypeDescription": "Classic Chinese cooking."
+      }
+    ],
+    "Student": [
+      {
+        "StuID": 1001,
+        "LName": "Smith",
+        "Fname": "Linda",
+        "Age": 18,
+        "Sex": "F",
+        "Major": 600,
+        "Advisor": 1121,
+        "city_code": "BAL"
+      },
+      {
+        "StuID": 1002,
+        "LName": "Kim",
+        "Fname": "Tracy",
+        "Age": 19,
+        "Sex": "F",
+        "Major": 600,
+        "Advisor": 7712,
+        "city_code": "HKG"
+      },
+      {
+        "StuID": 1003,
+        "LName": "Jones",
+        "Fname": "Shiela",
+        "Age": 21,
+        "Sex": "F",
+        "Major": 600,
+        "Advisor": 7792,
+        "city_code": "WAS"
+      },
+      {
+        "StuID": 1004,
+        "LName": "Kumar",
+        "Fname": "Dinesh",
+        "Age": 20,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 8423,
+        "city_code": "CHI"
+      },
+      {
+        "StuID": 1005,
+        "LName": "Gompers",
+        "Fname": "Paul",
+        "Age": 26,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 1121,
+        "city_code": "YYZ"
+      },
+      {
+        "StuID": 1006,
+        "LName": "Schultz",
+        "Fname": "Andy",
+        "Age": 18,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 1148,
+        "city_code": "BAL"
+      },
+      {
+        "StuID": 1007,
+        "LName": "Apap",
+        "Fname": "Lisa",
+        "Age": 18,
+        "Sex": "F",
+        "Major": 600,
+        "Advisor": 8918,
+        "city_code": "PIT"
+      },
+      {
+        "StuID": 1008,
+        "LName": "Nelson",
+        "Fname": "Jandy",
+        "Age": 20,
+        "Sex": "F",
+        "Major": 600,
+        "Advisor": 9172,
+        "city_code": "BAL"
+      },
+      {
+        "StuID": 1009,
+        "LName": "Tai",
+        "Fname": "Eric",
+        "Age": 19,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 2192,
+        "city_code": "YYZ"
+      },
+      {
+        "StuID": 1010,
+        "LName": "Lee",
+        "Fname": "Derek",
+        "Age": 17,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 2192,
+        "city_code": "HOU"
+      },
+      {
+        "StuID": 1011,
+        "LName": "Adams",
+        "Fname": "David",
+        "Age": 22,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 1148,
+        "city_code": "PHL"
+      },
+      {
+        "StuID": 1012,
+        "LName": "Davis",
+        "Fname": "Steven",
+        "Age": 20,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 7723,
+        "city_code": "PIT"
+      },
+      {
+        "StuID": 1014,
+        "LName": "Norris",
+        "Fname": "Charles",
+        "Age": 18,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 8741,
+        "city_code": "DAL"
+      },
+      {
+        "StuID": 1015,
+        "LName": "Lee",
+        "Fname": "Susan",
+        "Age": 16,
+        "Sex": "F",
+        "Major": 600,
+        "Advisor": 8721,
+        "city_code": "HKG"
+      },
+      {
+        "StuID": 1016,
+        "LName": "Schwartz",
+        "Fname": "Mark",
+        "Age": 17,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 2192,
+        "city_code": "DET"
+      },
+      {
+        "StuID": 1017,
+        "LName": "Wilson",
+        "Fname": "Bruce",
+        "Age": 27,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 1148,
+        "city_code": "LON"
+      },
+      {
+        "StuID": 1018,
+        "LName": "Leighton",
+        "Fname": "Michael",
+        "Age": 20,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 1121,
+        "city_code": "PIT"
+      },
+      {
+        "StuID": 1019,
+        "LName": "Pang",
+        "Fname": "Arthur",
+        "Age": 18,
+        "Sex": "M",
+        "Major": 600,
+        "Advisor": 2192,
+        "city_code": "WAS"
+      },
+      {
+        "StuID": 1020,
+        "LName": "Thornton",
+        "Fname": "Ian",
+        "Age": 22,
+        "Sex": "M",
+        "Major": 520,
+        "Advisor": 7271,
+        "city_code": "NYC"
+      },
+      {
+        "StuID": 1021,
+        "LName": "Andreou",
+        "Fname": "George",
+        "Age": 19,
+        "Sex": "M",
+        "Major": 520,
+        "Advisor": 8722,
+        "city_code": "NYC"
+      },
+      {
+        "StuID": 1022,
+        "LName": "Woods",
+        "Fname": "Michael",
+        "Age": 17,
+        "Sex": "M",
+        "Major": 540,
+        "Advisor": 8722,
+        "city_code": "PHL"
+      },
+      {
+        "StuID": 1023,
+        "LName": "Shieber",
+        "Fname": "David",
+        "Age": 20,
+        "Sex": "M",
+        "Major": 520,
+        "Advisor": 8722,
+        "city_code": "NYC"
+      },
+      {
+        "StuID": 1024,
+        "LName": "Prater",
+        "Fname": "Stacy",
+        "Age": 18,
+        "Sex": "F",
+        "Major": 540,
+        "Advisor": 7271,
+        "city_code": "BAL"
+      },
+      {
+        "StuID": 1025,
+        "LName": "Goldman",
+        "Fname": "Mark",
+        "Age": 18,
+        "Sex": "M",
+        "Major": 520,
+        "Advisor": 7134,
+        "city_code": "PIT"
+      },
+      {
+        "StuID": 1026,
+        "LName": "Pang",
+        "Fname": "Eric",
+        "Age": 19,
+        "Sex": "M",
+        "Major": 520,
+        "Advisor": 7134,
+        "city_code": "HKG"
+      },
+      {
+        "StuID": 1027,
+        "LName": "Brody",
+        "Fname": "Paul",
+        "Age": 18,
+        "Sex": "M",
+        "Major": 520,
+        "Advisor": 8723,
+        "city_code": "LOS"
+      },
+      {
+        "StuID": 1028,
+        "LName": "Rugh",
+        "Fname": "Eric",
+        "Age": 20,
+        "Sex": "M",
+        "Major": 550,
+        "Advisor": 2311,
+        "city_code": "ROC"
+      },
+      {
+        "StuID": 1029,
+        "LName": "Han",
+        "Fname": "Jun",
+        "Age": 17,
+        "Sex": "M",
+        "Major": 100,
+        "Advisor": 2311,
+        "city_code": "PEK"
+      },
+      {
+        "StuID": 1030,
+        "LName": "Cheng",
+        "Fname": "Lisa",
+        "Age": 21,
+        "Sex": "F",
+        "Major": 550,
+        "Advisor": 2311,
+        "city_code": "SFO"
+      },
+      {
+        "StuID": 1031,
+        "LName": "Smith",
+        "Fname": "Sarah",
+        "Age": 20,
+        "Sex": "F",
+        "Major": 550,
+        "Advisor": 8772,
+        "city_code": "PHL"
+      },
+      {
+        "StuID": 1032,
+        "LName": "Brown",
+        "Fname": "Eric",
+        "Age": 20,
+        "Sex": "M",
+        "Major": 550,
+        "Advisor": 8772,
+        "city_code": "ATL"
+      },
+      {
+        "StuID": 1033,
+        "LName": "Simms",
+        "Fname": "William",
+        "Age": 18,
+        "Sex": "M",
+        "Major": 550,
+        "Advisor": 8772,
+        "city_code": "NAR"
+      },
+      {
+        "StuID": 1034,
+        "LName": "Epp",
+        "Fname": "Eric",
+        "Age": 18,
+        "Sex": "M",
+        "Major": 50,
+        "Advisor": 5718,
+        "city_code": "BOS"
+      },
+      {
+        "StuID": 1035,
+        "LName": "Schmidt",
+        "Fname": "Sarah",
+        "Age": 26,
+        "Sex": "F",
+        "Major": 50,
+        "Advisor": 5718,
+        "city_code": "WAS"
+      }
+    ],
+    "Type_Of_Restaurant": [
+      {
+        "ResID": 1,
+        "ResTypeID": 1
+      },
+      {
+        "ResID": 2,
+        "ResTypeID": 2
+      }
+    ],
+    "Visits_Restaurant": [
+      {
+        "StuID": 1001,
+        "ResID": 1,
+        "Time": "2017-10-09 18:15:00",
+        "Spent": 6.53
+      },
+      {
+        "StuID": 1032,
+        "ResID": 2,
+        "Time": "2017-10-08 13:00:30",
+        "Spent": 13.2
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_test"
+}

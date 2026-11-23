@@ -1,0 +1,226 @@
+{
+  "name": "phone_market",
+  "entities": [
+    {
+      "name": "market",
+      "attributes": [
+        {
+          "name": "Market_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "District",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Num_of_employees",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Num_of_shops",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Ranking",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "phone",
+      "attributes": [
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Phone_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Memory_in_G",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Carrier",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Price",
+          "type": "real",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "phone_market",
+      "attributes": [
+        {
+          "name": "Market_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Phone_ID",
+          "type": "text",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Num_of_stock",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "phone_market.Phone_ID->phone.Phone_ID",
+      "from": "phone_market",
+      "from_attr": "Phone_ID",
+      "to": "phone",
+      "to_attr": "Phone_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "phone_market.Market_ID->market.Market_ID",
+      "from": "phone_market",
+      "from_attr": "Market_ID",
+      "to": "market",
+      "to_attr": "Market_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "market": [
+      {
+        "Market_ID": 1,
+        "District": "Alberta",
+        "Num_of_employees": 1966,
+        "Num_of_shops": 40.0,
+        "Ranking": 1
+      },
+      {
+        "Market_ID": 2,
+        "District": "British Columbia",
+        "Num_of_employees": 1965,
+        "Num_of_shops": 49.0,
+        "Ranking": 21
+      },
+      {
+        "Market_ID": 3,
+        "District": "New Brunswick",
+        "Num_of_employees": 1978,
+        "Num_of_shops": 10.0,
+        "Ranking": 4
+      },
+      {
+        "Market_ID": 4,
+        "District": "Nova Scotia",
+        "Num_of_employees": 1968,
+        "Num_of_shops": 32.0,
+        "Ranking": 5
+      },
+      {
+        "Market_ID": 5,
+        "District": "Ontario",
+        "Num_of_employees": 1958,
+        "Num_of_shops": 54.0,
+        "Ranking": 3
+      },
+      {
+        "Market_ID": 6,
+        "District": "Quebec",
+        "Num_of_employees": 1958,
+        "Num_of_shops": 54.0,
+        "Ranking": 8
+      }
+    ],
+    "phone": [
+      {
+        "Name": "IPhone 5s",
+        "Phone_ID": 1,
+        "Memory_in_G": 32,
+        "Carrier": "Sprint",
+        "Price": 320.0
+      },
+      {
+        "Name": "IPhone 6",
+        "Phone_ID": 5,
+        "Memory_in_G": 128,
+        "Carrier": "Sprint",
+        "Price": 480.0
+      },
+      {
+        "Name": "IPhone 6s",
+        "Phone_ID": 2,
+        "Memory_in_G": 128,
+        "Carrier": "TMobile",
+        "Price": 699.0
+      },
+      {
+        "Name": "IPhone 7",
+        "Phone_ID": 4,
+        "Memory_in_G": 16,
+        "Carrier": "TMobile",
+        "Price": 899.0
+      },
+      {
+        "Name": "IPhone X",
+        "Phone_ID": 3,
+        "Memory_in_G": 64,
+        "Carrier": "TMobile",
+        "Price": 1000.0
+      }
+    ],
+    "phone_market": [
+      {
+        "Market_ID": 1,
+        "Phone_ID": "1",
+        "Num_of_stock": 2232
+      },
+      {
+        "Market_ID": 2,
+        "Phone_ID": "2",
+        "Num_of_stock": 4324
+      },
+      {
+        "Market_ID": 1,
+        "Phone_ID": "4",
+        "Num_of_stock": 874
+      },
+      {
+        "Market_ID": 5,
+        "Phone_ID": "1",
+        "Num_of_stock": 682
+      },
+      {
+        "Market_ID": 2,
+        "Phone_ID": "3",
+        "Num_of_stock": 908
+      },
+      {
+        "Market_ID": 6,
+        "Phone_ID": "3",
+        "Num_of_stock": 1632
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_test"
+}

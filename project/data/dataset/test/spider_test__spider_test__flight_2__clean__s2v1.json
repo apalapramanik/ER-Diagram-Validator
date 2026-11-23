@@ -1,0 +1,843 @@
+{
+  "name": "spider_test__spider_test__flight_2__clean__s2v1",
+  "entities": [
+    {
+      "name": "airlines",
+      "attributes": [
+        {
+          "name": "uid",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Airline",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Abbreviation",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "airports",
+      "attributes": [
+        {
+          "name": "City",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "AirportCode",
+          "type": "text",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "AirportName",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "CountryAbbrev",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "flights",
+      "attributes": [
+        {
+          "name": "Airline",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "FlightNo",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "SourceAirport",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "DestAirport",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "flights.DestAirport->airports.AirportCode",
+      "from": "flights",
+      "from_attr": "DestAirport",
+      "to": "airports",
+      "to_attr": "AirportCode",
+      "cardinality": "1:1"
+    },
+    {
+      "name": "flights.SourceAirport->airports.AirportCode",
+      "from": "airports",
+      "from_attr": "AirportCode",
+      "to": "flights",
+      "to_attr": "SourceAirport",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "airlines": [
+      {
+        "uid": 1,
+        "Airline": "United Airlines",
+        "Abbreviation": "UAL",
+        "Country": "USA"
+      },
+      {
+        "uid": 2,
+        "Airline": "US Airways",
+        "Abbreviation": "USAir",
+        "Country": "USA"
+      },
+      {
+        "uid": 3,
+        "Airline": "Delta Airlines",
+        "Abbreviation": "Delta",
+        "Country": "USA"
+      },
+      {
+        "uid": 4,
+        "Airline": "Southwest Airlines",
+        "Abbreviation": "Southwest",
+        "Country": "USA"
+      },
+      {
+        "uid": 5,
+        "Airline": "American Airlines",
+        "Abbreviation": "American",
+        "Country": "USA"
+      },
+      {
+        "uid": 6,
+        "Airline": "Northwest Airlines",
+        "Abbreviation": "Northwest",
+        "Country": "USA"
+      },
+      {
+        "uid": 7,
+        "Airline": "Continental Airlines",
+        "Abbreviation": "Continental",
+        "Country": "USA"
+      },
+      {
+        "uid": 8,
+        "Airline": "JetBlue Airways",
+        "Abbreviation": "JetBlue",
+        "Country": "USA"
+      },
+      {
+        "uid": 9,
+        "Airline": "Frontier Airlines",
+        "Abbreviation": "Frontier",
+        "Country": "USA"
+      },
+      {
+        "uid": 10,
+        "Airline": "AirTran Airways",
+        "Abbreviation": "AirTran",
+        "Country": "USA"
+      },
+      {
+        "uid": 11,
+        "Airline": "Allegiant Air",
+        "Abbreviation": "Allegiant",
+        "Country": "USA"
+      },
+      {
+        "uid": 12,
+        "Airline": "Virgin America",
+        "Abbreviation": "Virgin",
+        "Country": "USA"
+      }
+    ],
+    "airports": [
+      {
+        "City": "Aberdeen ",
+        "AirportCode": "APG",
+        "AirportName": "Phillips AAF ",
+        "Country": "United States ",
+        "CountryAbbrev": "US "
+      },
+      {
+        "City": "Aberdeen ",
+        "AirportCode": "ABR",
+        "AirportName": "Municipal ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Abilene ",
+        "AirportCode": "DYS",
+        "AirportName": "Dyess AFB ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Abilene ",
+        "AirportCode": "ABI",
+        "AirportName": "Municipal ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Abingdon ",
+        "AirportCode": "VJI",
+        "AirportName": "Virginia Highlands ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Ada ",
+        "AirportCode": "ADT",
+        "AirportName": "Ada ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Adak Island ",
+        "AirportCode": "ADK",
+        "AirportName": "Adak Island Ns ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Adrian ",
+        "AirportCode": "ADG",
+        "AirportName": "Lenawee County ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Afton ",
+        "AirportCode": "AFO",
+        "AirportName": "Municipal ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Aiken ",
+        "AirportCode": "AIK",
+        "AirportName": "Municipal ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Ainsworth ",
+        "AirportCode": "ANW",
+        "AirportName": "Ainsworth ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Akhiok ",
+        "AirportCode": "AKK",
+        "AirportName": "Akhiok SPB ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Akiachak ",
+        "AirportCode": "KKI",
+        "AirportName": "Spb ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Akiak ",
+        "AirportCode": "AKI",
+        "AirportName": "Akiak ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Akron CO  ",
+        "AirportCode": "AKO",
+        "AirportName": "Colorado Plains Regional Airport ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Akron/Canton OH  ",
+        "AirportCode": "CAK",
+        "AirportName": "Akron/canton Regional ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Akron/Canton ",
+        "AirportCode": "AKC",
+        "AirportName": "Fulton International ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Akutan ",
+        "AirportCode": "KQA",
+        "AirportName": "Akutan ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Alakanuk ",
+        "AirportCode": "AUK",
+        "AirportName": "Alakanuk ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Alameda ",
+        "AirportCode": "NGZ",
+        "AirportName": "NAS ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Alamogordo ",
+        "AirportCode": "HMN",
+        "AirportName": "Holloman AFB ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Alamogordo ",
+        "AirportCode": "ALM",
+        "AirportName": "Municipal ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Alamosa ",
+        "AirportCode": "ALS",
+        "AirportName": "Municipal ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Albany ",
+        "AirportCode": "NAB",
+        "AirportName": "Albany NAS ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Albany ",
+        "AirportCode": "ABY",
+        "AirportName": "Dougherty County ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Albany ",
+        "AirportCode": "ALB",
+        "AirportName": "Albany International ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Albany ",
+        "AirportCode": "CVO",
+        "AirportName": "Albany ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Albert Lea ",
+        "AirportCode": "AEL",
+        "AirportName": "Albert Lea ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Albuquerque ",
+        "AirportCode": "ABQ",
+        "AirportName": "Albuquerque International ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Aleknagik ",
+        "AirportCode": "WKK",
+        "AirportName": "Aleknagik ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Aleneva ",
+        "AirportCode": "AED",
+        "AirportName": "Aleneva ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": " Alexander City AL  ",
+        "AirportCode": "ALX",
+        "AirportName": "Thomas C Russell Fld ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": " Alexandria LA  ",
+        "AirportCode": "AEX",
+        "AirportName": "Alexandria International ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Alexandria ",
+        "AirportCode": "ESF",
+        "AirportName": "Esler Field ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Alexandria ",
+        "AirportCode": "AXN",
+        "AirportName": "Alexandria ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Alexandria Bay ",
+        "AirportCode": "AXB",
+        "AirportName": "Alexandria Bay ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Algona ",
+        "AirportCode": "AXG",
+        "AirportName": "Algona ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Alice ",
+        "AirportCode": "ALI",
+        "AirportName": "International ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": " Aliceville AL  ",
+        "AirportCode": "AIV",
+        "AirportName": "George Downer ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Alitak ",
+        "AirportCode": "ALZ",
+        "AirportName": "Alitak SPB ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Allakaket ",
+        "AirportCode": "AET",
+        "AirportName": "Allakaket ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Alliance ",
+        "AirportCode": "AIA",
+        "AirportName": "Alliance ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Alma ",
+        "AirportCode": "AMN",
+        "AirportName": "Gratiot Community ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Alpena ",
+        "AirportCode": "APN",
+        "AirportName": "Alpena County Regional ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Alpine ",
+        "AirportCode": "ALE",
+        "AirportName": "Alpine ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Alton ",
+        "AirportCode": "ALN",
+        "AirportName": "Alton ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Altus ",
+        "AirportCode": "LTS",
+        "AirportName": "Altus AFB ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Altus ",
+        "AirportCode": "AXS",
+        "AirportName": "Municipal ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": "Alyeska ",
+        "AirportCode": "AQY",
+        "AirportName": "Alyeska ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      },
+      {
+        "City": " Amarillo   ",
+        "AirportCode": "AMA",
+        "AirportName": "Rick Husband Amarillo International ",
+        "Country": "United States ",
+        "CountryAbbrev": "US"
+      }
+    ],
+    "flights": [
+      {
+        "Airline": 1,
+        "FlightNo": 28,
+        "SourceAirport": " APG",
+        "DestAirport": " ASY"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 29,
+        "SourceAirport": " ASY",
+        "DestAirport": " APG"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 44,
+        "SourceAirport": " CVO",
+        "DestAirport": " ACV"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 45,
+        "SourceAirport": " ACV",
+        "DestAirport": " CVO"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 54,
+        "SourceAirport": " AHD",
+        "DestAirport": " AHT"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 55,
+        "SourceAirport": " AHT",
+        "DestAirport": " AHD"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 90,
+        "SourceAirport": " ATO",
+        "DestAirport": " ABR"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 91,
+        "SourceAirport": " ABR",
+        "DestAirport": " ATO"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 108,
+        "SourceAirport": " ANV",
+        "DestAirport": " MMI"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 109,
+        "SourceAirport": " MMI",
+        "DestAirport": " ANV"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 142,
+        "SourceAirport": " ALI",
+        "DestAirport": " AKC"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 143,
+        "SourceAirport": " AKC",
+        "DestAirport": " ALI"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 148,
+        "SourceAirport": " HMN",
+        "DestAirport": " ABL"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 149,
+        "SourceAirport": " ABL",
+        "DestAirport": " HMN"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 198,
+        "SourceAirport": " NGZ",
+        "DestAirport": " AAF"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 199,
+        "SourceAirport": " AAF",
+        "DestAirport": " NGZ"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 226,
+        "SourceAirport": " CVO",
+        "DestAirport": " KKI"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 227,
+        "SourceAirport": " KKI",
+        "DestAirport": " CVO"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 276,
+        "SourceAirport": " ARB",
+        "DestAirport": " ANV"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 277,
+        "SourceAirport": " ANV",
+        "DestAirport": " ARB"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 308,
+        "SourceAirport": " ATE",
+        "DestAirport": " AKC"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 309,
+        "SourceAirport": " AKC",
+        "DestAirport": " ATE"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 326,
+        "SourceAirport": " ALX",
+        "DestAirport": " ALI"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 327,
+        "SourceAirport": " ALI",
+        "DestAirport": " ALX"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 370,
+        "SourceAirport": " AKC",
+        "DestAirport": " WKK"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 371,
+        "SourceAirport": " WKK",
+        "DestAirport": " AKC"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 414,
+        "SourceAirport": " AAF",
+        "DestAirport": " ALB"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 415,
+        "SourceAirport": " ALB",
+        "DestAirport": " AAF"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 424,
+        "SourceAirport": " ADG",
+        "DestAirport": " AOS"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 425,
+        "SourceAirport": " AOS",
+        "DestAirport": " ADG"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 470,
+        "SourceAirport": " ABQ",
+        "DestAirport": " MMI"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 471,
+        "SourceAirport": " MMI",
+        "DestAirport": " ABQ"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 520,
+        "SourceAirport": " AIV",
+        "DestAirport": " ALS"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 521,
+        "SourceAirport": " ALS",
+        "DestAirport": " AIV"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 556,
+        "SourceAirport": " AYZ",
+        "DestAirport": " AHD"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 557,
+        "SourceAirport": " AHD",
+        "DestAirport": " AYZ"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 560,
+        "SourceAirport": " AHF",
+        "DestAirport": " ATO"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 561,
+        "SourceAirport": " ATO",
+        "DestAirport": " AHF"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 604,
+        "SourceAirport": " ADG",
+        "DestAirport": " ANN"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 605,
+        "SourceAirport": " ANN",
+        "DestAirport": " ADG"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 608,
+        "SourceAirport": " AST",
+        "DestAirport": " DYS"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 609,
+        "SourceAirport": " DYS",
+        "DestAirport": " AST"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 626,
+        "SourceAirport": " AKI",
+        "DestAirport": " AEL"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 627,
+        "SourceAirport": " AEL",
+        "DestAirport": " AKI"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 658,
+        "SourceAirport": " ARC",
+        "DestAirport": " ALM"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 659,
+        "SourceAirport": " ALM",
+        "DestAirport": " ARC"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 708,
+        "SourceAirport": " AXB",
+        "DestAirport": " AFO"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 709,
+        "SourceAirport": " AFO",
+        "DestAirport": " AXB"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 744,
+        "SourceAirport": " AED",
+        "DestAirport": " OTS"
+      },
+      {
+        "Airline": 1,
+        "FlightNo": 745,
+        "SourceAirport": " OTS",
+        "DestAirport": " AED"
+      }
+    ]
+  },
+  "data_truncated": [
+    "airports",
+    "flights"
+  ]
+}

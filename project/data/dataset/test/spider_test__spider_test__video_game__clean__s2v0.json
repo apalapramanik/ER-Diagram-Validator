@@ -1,0 +1,466 @@
+{
+  "name": "spider_test__spider_test__video_game__clean__s2v0",
+  "entities": [
+    {
+      "name": "game",
+      "attributes": [
+        {
+          "name": "Game_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Release_Date",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Franchise",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Developers",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Platform_ID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Units_sold_Millions",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "game_player",
+      "attributes": [
+        {
+          "name": "Player_ID",
+          "type": "varchar",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Game_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "If_active",
+          "type": "bool",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "platform",
+      "attributes": [
+        {
+          "name": "Platform_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Platform_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Market_district",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Download_rank",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "player",
+      "attributes": [
+        {
+          "name": "Player_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Rank_of_the_year",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Player_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Position",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "College",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "game.Platform_ID->platform.Platform_ID",
+      "from": "game",
+      "from_attr": "Platform_ID",
+      "to": "platform",
+      "to_attr": "Platform_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "game_player.Game_ID->game.Game_ID",
+      "from": "game_player",
+      "from_attr": "Game_ID",
+      "to": "platform",
+      "to_attr": "Platform_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "game_player.Player_ID->player.Player_ID",
+      "from": "game_player",
+      "from_attr": "Player_ID",
+      "to": "player",
+      "to_attr": "Player_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "game": [
+      {
+        "Game_ID": 1,
+        "Title": "Pok\u00e9mon Red / Green / Blue Version",
+        "Release_Date": "27 February 1996",
+        "Franchise": "Pok\u00e9mon",
+        "Developers": "Nintendo / GameFreak",
+        "Platform_ID": 1,
+        "Units_sold_Millions": 31.37
+      },
+      {
+        "Game_ID": 2,
+        "Title": "Pok\u00e9mon Gold / Silver Version",
+        "Release_Date": "21 November 1999",
+        "Franchise": "Pok\u00e9mon",
+        "Developers": "Nintendo/GameFreak",
+        "Platform_ID": 1,
+        "Units_sold_Millions": 23.1
+      },
+      {
+        "Game_ID": 3,
+        "Title": "Super Mario World",
+        "Release_Date": "21 November 1990",
+        "Franchise": "Super Mario Bros.",
+        "Developers": "Nintendo",
+        "Platform_ID": 2,
+        "Units_sold_Millions": 20.61
+      },
+      {
+        "Game_ID": 4,
+        "Title": "Pok\u00e9mon Yellow: Special Pikachu Edition",
+        "Release_Date": "12 September 1998",
+        "Franchise": "Pok\u00e9mon",
+        "Developers": "Nintendo/GameFreak",
+        "Platform_ID": 1,
+        "Units_sold_Millions": 14.64
+      },
+      {
+        "Game_ID": 5,
+        "Title": "Super Mario 64",
+        "Release_Date": "23 June 1996",
+        "Franchise": "Super Mario Bros.",
+        "Developers": "Nintendo",
+        "Platform_ID": 3,
+        "Units_sold_Millions": 11.89
+      },
+      {
+        "Game_ID": 6,
+        "Title": "Super Mario Land 2: 6 Golden Coins",
+        "Release_Date": "21 October 1992",
+        "Franchise": "Super Mario Bros.",
+        "Developers": "Nintendo",
+        "Platform_ID": 1,
+        "Units_sold_Millions": 11.18
+      },
+      {
+        "Game_ID": 7,
+        "Title": "Gran Turismo",
+        "Release_Date": "23 December 1997",
+        "Franchise": "Gran Turismo",
+        "Developers": "Polyphony Digital",
+        "Platform_ID": 4,
+        "Units_sold_Millions": 11.15
+      },
+      {
+        "Game_ID": 8,
+        "Title": "Super Mario All-Stars",
+        "Release_Date": "14 July 1993",
+        "Franchise": "Super Mario Bros.",
+        "Developers": "Nintendo",
+        "Platform_ID": 2,
+        "Units_sold_Millions": 10.55
+      },
+      {
+        "Game_ID": 9,
+        "Title": "Mario Kart 64",
+        "Release_Date": "14 December 1996",
+        "Franchise": "Mario Kart",
+        "Developers": "Nintendo",
+        "Platform_ID": 3,
+        "Units_sold_Millions": 9.87
+      }
+    ],
+    "game_player": [
+      {
+        "Player_ID": 1976,
+        "Game_ID": 1,
+        "If_active": "F"
+      },
+      {
+        "Player_ID": 1976,
+        "Game_ID": 2,
+        "If_active": "T"
+      },
+      {
+        "Player_ID": 2006,
+        "Game_ID": 3,
+        "If_active": "T"
+      },
+      {
+        "Player_ID": 2005,
+        "Game_ID": 4,
+        "If_active": "T"
+      },
+      {
+        "Player_ID": 1981,
+        "Game_ID": 3,
+        "If_active": "T"
+      },
+      {
+        "Player_ID": 1986,
+        "Game_ID": 1,
+        "If_active": "F"
+      },
+      {
+        "Player_ID": 1997,
+        "Game_ID": 2,
+        "If_active": "T"
+      },
+      {
+        "Player_ID": 1997,
+        "Game_ID": 3,
+        "If_active": "T"
+      },
+      {
+        "Player_ID": 1997,
+        "Game_ID": 4,
+        "If_active": "T"
+      },
+      {
+        "Player_ID": 1996,
+        "Game_ID": 3,
+        "If_active": "T"
+      }
+    ],
+    "platform": [
+      {
+        "Platform_ID": 1,
+        "Platform_name": "Game Boy",
+        "Market_district": "Asia",
+        "Download_rank": 2
+      },
+      {
+        "Platform_ID": 2,
+        "Platform_name": "SNES",
+        "Market_district": "USA",
+        "Download_rank": 3
+      },
+      {
+        "Platform_ID": 3,
+        "Platform_name": "PlayStation",
+        "Market_district": "Europe",
+        "Download_rank": 1
+      },
+      {
+        "Platform_ID": 4,
+        "Platform_name": "Nintendo 64",
+        "Market_district": "Brazil",
+        "Download_rank": 4
+      }
+    ],
+    "player": [
+      {
+        "Player_ID": 1976,
+        "Rank_of_the_year": 1,
+        "Player_name": "Lee Roy Selmon",
+        "Position": "Defensive end",
+        "College": "Oklahoma"
+      },
+      {
+        "Player_ID": 1977,
+        "Rank_of_the_year": 1,
+        "Player_name": "Ricky Bell *",
+        "Position": "Running back",
+        "College": "USC"
+      },
+      {
+        "Player_ID": 1978,
+        "Rank_of_the_year": 17,
+        "Player_name": "Doug Williams",
+        "Position": "Quarterback",
+        "College": "Grambling"
+      },
+      {
+        "Player_ID": 1980,
+        "Rank_of_the_year": 22,
+        "Player_name": "Ray Snell",
+        "Position": "Guard",
+        "College": "Wisconsin"
+      },
+      {
+        "Player_ID": 1981,
+        "Rank_of_the_year": 7,
+        "Player_name": "Hugh Green",
+        "Position": "Linebacker",
+        "College": "Pittsburgh"
+      },
+      {
+        "Player_ID": 1982,
+        "Rank_of_the_year": 18,
+        "Player_name": "Sean Farrell",
+        "Position": "Guard",
+        "College": "Penn State"
+      },
+      {
+        "Player_ID": 1985,
+        "Rank_of_the_year": 8,
+        "Player_name": "Ron Holmes",
+        "Position": "Defensive end",
+        "College": "Washington"
+      },
+      {
+        "Player_ID": 1986,
+        "Rank_of_the_year": 1,
+        "Player_name": "Bo Jackson *",
+        "Position": "Running back",
+        "College": "Auburn"
+      },
+      {
+        "Player_ID": 1987,
+        "Rank_of_the_year": 1,
+        "Player_name": "Vinny Testaverde *",
+        "Position": "Quarterback",
+        "College": "Miami"
+      },
+      {
+        "Player_ID": 1988,
+        "Rank_of_the_year": 4,
+        "Player_name": "Paul Gruber",
+        "Position": "Offensive tackle",
+        "College": "Wisconsin"
+      },
+      {
+        "Player_ID": 1989,
+        "Rank_of_the_year": 6,
+        "Player_name": "Broderick Thomas",
+        "Position": "Linebacker",
+        "College": "Nebraska"
+      },
+      {
+        "Player_ID": 1990,
+        "Rank_of_the_year": 4,
+        "Player_name": "Keith McCants",
+        "Position": "Linebacker",
+        "College": "Alabama"
+      },
+      {
+        "Player_ID": 1991,
+        "Rank_of_the_year": 7,
+        "Player_name": "Charles McRae",
+        "Position": "Offensive tackle",
+        "College": "Tennessee"
+      },
+      {
+        "Player_ID": 1993,
+        "Rank_of_the_year": 6,
+        "Player_name": "Eric Curry",
+        "Position": "Defensive end",
+        "College": "Alabama"
+      },
+      {
+        "Player_ID": 1994,
+        "Rank_of_the_year": 6,
+        "Player_name": "Trent Dilfer",
+        "Position": "Quarterback",
+        "College": "Fresno State"
+      },
+      {
+        "Player_ID": 1995,
+        "Rank_of_the_year": 12,
+        "Player_name": "Warren Sapp \u2020",
+        "Position": "Defensive tackle",
+        "College": "Miami"
+      },
+      {
+        "Player_ID": 1996,
+        "Rank_of_the_year": 12,
+        "Player_name": "Regan Upshaw",
+        "Position": "Defensive end",
+        "College": "California"
+      },
+      {
+        "Player_ID": 1997,
+        "Rank_of_the_year": 12,
+        "Player_name": "Warrick Dunn",
+        "Position": "Running back",
+        "College": "Florida State"
+      },
+      {
+        "Player_ID": 2004,
+        "Rank_of_the_year": 15,
+        "Player_name": "Michael Clayton",
+        "Position": "Wide receiver",
+        "College": "LSU"
+      },
+      {
+        "Player_ID": 2005,
+        "Rank_of_the_year": 5,
+        "Player_name": "Carnell Williams",
+        "Position": "Running Back",
+        "College": "Auburn"
+      },
+      {
+        "Player_ID": 2006,
+        "Rank_of_the_year": 23,
+        "Player_name": "Davin Joseph",
+        "Position": "Guard",
+        "College": "Oklahoma"
+      }
+    ]
+  }
+}

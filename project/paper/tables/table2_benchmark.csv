@@ -1,0 +1,4 @@
+Split,Base databases,Diagrams,Clean,1 error,2 errors,3 errors,Erroneous relationships
+train,73,431,73,146,141,71,725
+test,96,569,96,192,186,95,956
+Total,169,1000,169,338,327,166,1681

@@ -1,0 +1,229 @@
+@startuml
+' Lab Equipment System - Class Diagram
+' Association list (multiplicities shown at each end):
+'
+' Notification [0..*] --recipient-- [1] User (association)
+' LabManager -- User (generalization)
+' PrincipalInvestigator -- User (generalization)
+' StudentResearcher -- User (generalization)
+' SafetyOfficer -- User (generalization)
+' PrincipalInvestigator [1] --authorizes use-- [0..*] StudentResearcher (association)
+' PrincipalInvestigator [1] --manages-- [0..*] FundingSource (association)
+' PrincipalInvestigator [1] --confirms-- [0..*] UsageRecord (association)
+' LabManager [0..1] --reviews-- [0..*] Booking (association)
+' StudentResearcher [1] --affiliated with-- [0..*] FundingSource (association)
+' StudentResearcher [1] --creates-- [0..*] Booking (association)
+' StudentResearcher [1] --holds-- [0..*] Certification (association)
+' StudentResearcher [1] --requests-- [0..*] Training (association)
+' SafetyOfficer [1] --manages-- [0..*] Training (association)
+' Certification [0..*] --valid for-- [1] Equipment (association)
+' Certification [0..*] --earned through-- [1] Training (association)
+' Equipment [1] --availability-- [0..*] TimeSlot (association)
+' Equipment [1] --requires training-- [0..*] Training (association)
+' Equipment [1] --reserved by-- [0..*] Booking (association)
+' FundingSource [1] --funds-- [0..*] Booking (association)
+' Booking [1] --generates-- [0..*] UsageRecord (association)
+' UsageRecord [1] --billed through-- [0..1] Payment (association)
+' Training [1] *--contains-- [0..*] TrainingAttempt (composition)
+
+title Lab Equipment System - Class Diagram
+
+enum CertificationStatus {
+Active
+Expired
+Revoked
+}
+
+enum BookingStatus {
+Pending
+Confirmed
+Declined
+Cancelled
+}
+
+enum UsageStatus {
+Pending
+Finalized
+Confirmed
+Declined
+}
+
+class Notification {
+-notificationId: String
+-message: String
+-sentAt: DateTime
++sendNotification(): void
++sendSessionSummary(): void
+}
+
+class LabEquipmentSystem {
++validateResearcher(sr: StudentResearcher): Boolean
++requestTraining(sr: StudentResearcher, equipment: Equipment): void
++issueCertification(sr: StudentResearcher, training: Training): Certification
++recordFailedAttempt(attempt: TrainingAttempt): void
++searchAvailability(equipment: Equipment): List<TimeSlot>
++checkEligibility(sr: StudentResearcher, equipment: Equipment): Boolean
++submitBooking(booking: Booking): void
++approveBooking(booking: Booking): void
++rejectBooking(booking: Booking, reason: String): void
++validateBooking(booking: Booking): Boolean
++checkIn(booking: Booking): void
++finalizeUsage(booking: Booking): UsageRecord
++sendPaymentRequest(usage: UsageRecord): Payment
++confirmUsage(usage: UsageRecord): void
++declineUsage(usage: UsageRecord): void
++checkOut(equipment: Equipment): void
+}
+
+class User {
+-userId: String
+-name: String
+-email: String
+-accountStatus: String
+}
+
+class LabManager {
+-managerId: String
++requestApproval(booking: Booking): void
++approve(booking: Booking): void
++reject(booking: Booking, reason: String): void
+}
+
+class PrincipalInvestigator {
+-piId: String
++confirm(usage: UsageRecord): void
++decline(usage: UsageRecord): void
+}
+
+class StudentResearcher {
+-studentId: String
++requestTraining(equipment: Equipment): void
++searchAvailability(equipment: Equipment): List<TimeSlot>
++submitBooking(booking: Booking): void
++checkIn(booking: Booking): void
++checkOut(equipment: Equipment): void
+}
+
+class SafetyOfficer {
+-officerId: String
++scheduleTraining(training: Training): void
++recordCompletion(attempt: TrainingAttempt): void
+}
+
+class Certification {
+-certificationId: String
+-issueDate: Date
+-expirationDate: Date
+-status: CertificationStatus
++isValid(): Boolean
++issue(): void
+}
+
+class FundingSource {
+-fundingId: String
+-fundingName: String
+-balance: Decimal
+-isActive: Boolean
++validateFunding(): Boolean
+}
+
+class Equipment {
+-equipmentId: String
+-equipmentName: String
+-isRestricted: Boolean
+-availabilityStatus: String
++checkAvailability(start: DateTime, end: DateTime): List<TimeSlot>
++isRestrictedDevice(): Boolean
+}
+
+class Booking {
+-bookingId: String
+-start: DateTime
+-end: DateTime
+-purpose: String
+-status: BookingStatus
+-declineReason: String
++create(): void
++approve(): void
++reject(reason: String): void
++autoApprove(): void
++confirmBooking(): void
++cancel(): void
++releaseSlot(): void
+}
+
+class TimeSlot {
+-start: DateTime
+-end: DateTime
+}
+
+class Training {
+-trainingId: String
+-trainingType: String
+-scheduledDate: DateTime
+-completionStatus: String
++schedule(): void
++reschedule(): void
+}
+
+class TrainingAttempt {
+-attemptId: String
+-attemptDate: DateTime
+-result: String
++recordAttempt(): void
+}
+
+class UsageRecord {
+-usageId: String
+-checkInTime: DateTime
+-checkOutTime: DateTime
+-fees: Decimal
+-overrun: Decimal
+-status: UsageStatus
++finalizeUsage(): void
++computeFees(): Decimal
+}
+
+class Payment {
+-paymentId: String
+-amount: Decimal
+-status: String
++createPaymentRequest(): void
+}
+
+Notification "0..*" -- "1" User : recipient
+
+User <|-- LabManager
+User <|-- PrincipalInvestigator
+User <|-- StudentResearcher
+User <|-- SafetyOfficer
+
+PrincipalInvestigator "1" -- "0..*" StudentResearcher : authorizes use
+PrincipalInvestigator "1" -- "0..*" FundingSource : manages
+PrincipalInvestigator "1" -- "0..*" UsageRecord : confirms
+
+LabManager "0..1" -- "0..*" Booking : reviews
+
+StudentResearcher "1" -- "0..*" FundingSource : affiliated with
+StudentResearcher "1" -- "0..*" Booking : creates
+StudentResearcher "1" -- "0..*" Certification : holds
+StudentResearcher "1" -- "0..*" Training : requests
+
+SafetyOfficer "1" -- "0..*" Training : manages
+
+Certification "0..*" -- "1" Equipment : valid for
+Certification "0..*" -- "1" Training : earned through
+
+Equipment "1" -- "0..*" TimeSlot : availability
+Equipment "1" -- "0..*" Training : requires training
+Equipment "1" -- "0..*" Booking : reserved by
+
+FundingSource "1" -- "0..*" Booking : funds
+
+Booking "1" -- "0..*" UsageRecord : generates
+
+UsageRecord "1" -- "0..1" Payment : billed through
+
+Training "1" *-- "0..*" TrainingAttempt : contains
+
+@enduml

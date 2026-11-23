@@ -1,0 +1,53 @@
+@startchen
+
+left to right direction
+
+entity applicant {
+  id : INT <<key>>
+  first_name : VARCHAR 100
+  last_name : VARCHAR 100
+  email : NVARCHAR 100
+  phone : NVARCHAR 100
+  summary : NVARCHAR MAX
+}
+
+entity application {
+  id : INT <<key>>
+  date_of_application : DATETIME
+  education : NVARCHAR MAX
+  experience : NVARCHAR MAX
+  other_info : NVARCHAR MAX
+  job_id : INT
+}
+
+entity document {
+  id : INT <<key>>
+  name : NVARCHAR 100
+  document : BINARY 1000
+  url : NVARCHAR 200
+  last_update : DATETIME
+}
+
+entity application_document {
+  id : INT <<key>>
+}
+
+relationship SUBMITS {
+}
+
+relationship INCLUDES {
+}
+
+relationship REFERS_TO {
+}
+
+applicant -(0,N)- SUBMITS
+application =(1,1)= SUBMITS
+
+application -(0,N)- INCLUDES
+application_document =(1,1)= INCLUDES
+
+document -(0,N)- REFERS_TO
+application_document =(1,1)= REFERS_TO
+
+@endchen

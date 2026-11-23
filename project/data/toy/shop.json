@@ -1,0 +1,24 @@
+{
+  "name": "shop",
+  "entities": [
+    {"name": "Customer", "attributes": [
+      {"name": "id", "type": "int", "pk": true}, {"name": "name", "type": "varchar"}, {"name": "email", "type": "varchar", "unique": true}]},
+    {"name": "Order", "attributes": [
+      {"name": "id", "type": "int", "pk": true}, {"name": "customer_id", "type": "int"}, {"name": "placed_on", "type": "date"}]},
+    {"name": "Product", "attributes": [
+      {"name": "id", "type": "int", "pk": true}, {"name": "title", "type": "varchar"}]},
+    {"name": "OrderLine", "attributes": [
+      {"name": "order_id", "type": "int", "pk": true}, {"name": "product_id", "type": "int", "pk": true}, {"name": "qty", "type": "int"}]}
+  ],
+  "relationships": [
+    {"name": "places", "from": "Order", "from_attr": "customer_id", "to": "Customer", "to_attr": "id", "cardinality": "N:1"},
+    {"name": "line_order", "from": "OrderLine", "from_attr": "order_id", "to": "Order", "to_attr": "id", "cardinality": "N:1"},
+    {"name": "line_product", "from": "OrderLine", "from_attr": "product_id", "to": "Product", "to_attr": "id", "cardinality": "N:1"}
+  ],
+  "data": {
+    "Customer": [{"id": 1, "name": "Ann", "email": "a@x"}, {"id": 2, "name": "Bo", "email": "b@x"}],
+    "Order": [{"id": 10, "customer_id": 1}, {"id": 11, "customer_id": 1}, {"id": 12, "customer_id": 2}],
+    "Product": [{"id": 5, "title": "pen"}, {"id": 6, "title": "ink"}],
+    "OrderLine": [{"order_id": 10, "product_id": 5, "qty": 1}, {"order_id": 11, "product_id": 6, "qty": 2}]
+  }
+}

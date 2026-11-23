@@ -1,0 +1,234 @@
+{
+  "name": "museum_visit",
+  "entities": [
+    {
+      "name": "museum",
+      "attributes": [
+        {
+          "name": "Museum_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Num_of_Staff",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Open_Year",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "visit",
+      "attributes": [
+        {
+          "name": "Museum_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "visitor_ID",
+          "type": "text",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Num_of_Ticket",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Total_spent",
+          "type": "real",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "visitor",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Level_of_membership",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Age",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "visit.visitor_ID->visitor.ID",
+      "from": "visit",
+      "from_attr": "visitor_ID",
+      "to": "visitor",
+      "to_attr": "ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "visit.Museum_ID->museum.Museum_ID",
+      "from": "visit",
+      "from_attr": "Museum_ID",
+      "to": "museum",
+      "to_attr": "Museum_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "museum": [
+      {
+        "Museum_ID": 1,
+        "Name": "Plaza Museum",
+        "Num_of_Staff": 62,
+        "Open_Year": "2000"
+      },
+      {
+        "Museum_ID": 2,
+        "Name": "Capital Plaza Museum",
+        "Num_of_Staff": 25,
+        "Open_Year": "2012"
+      },
+      {
+        "Museum_ID": 3,
+        "Name": "Jefferson Development Museum",
+        "Num_of_Staff": 18,
+        "Open_Year": "2010"
+      },
+      {
+        "Museum_ID": 4,
+        "Name": "Willow Grande Museum",
+        "Num_of_Staff": 17,
+        "Open_Year": "2011"
+      },
+      {
+        "Museum_ID": 5,
+        "Name": "RiverPark Museum",
+        "Num_of_Staff": 16,
+        "Open_Year": "2008"
+      },
+      {
+        "Museum_ID": 6,
+        "Name": "Place Tower Museum",
+        "Num_of_Staff": 16,
+        "Open_Year": "2008"
+      },
+      {
+        "Museum_ID": 7,
+        "Name": "Central City District Residential Museum",
+        "Num_of_Staff": 15,
+        "Open_Year": "2010"
+      },
+      {
+        "Museum_ID": 8,
+        "Name": "ZirMed Gateway Museum",
+        "Num_of_Staff": 12,
+        "Open_Year": "2009"
+      }
+    ],
+    "visit": [
+      {
+        "Museum_ID": 1,
+        "visitor_ID": "5",
+        "Num_of_Ticket": 20,
+        "Total_spent": 320.14
+      },
+      {
+        "Museum_ID": 2,
+        "visitor_ID": "5",
+        "Num_of_Ticket": 4,
+        "Total_spent": 89.98
+      },
+      {
+        "Museum_ID": 4,
+        "visitor_ID": "3",
+        "Num_of_Ticket": 10,
+        "Total_spent": 320.44
+      },
+      {
+        "Museum_ID": 2,
+        "visitor_ID": "3",
+        "Num_of_Ticket": 24,
+        "Total_spent": 209.98
+      },
+      {
+        "Museum_ID": 4,
+        "visitor_ID": "6",
+        "Num_of_Ticket": 3,
+        "Total_spent": 20.44
+      },
+      {
+        "Museum_ID": 8,
+        "visitor_ID": "6",
+        "Num_of_Ticket": 2,
+        "Total_spent": 19.98
+      }
+    ],
+    "visitor": [
+      {
+        "ID": 1,
+        "Name": "Gonzalo Higua\u00edn ",
+        "Level_of_membership": 8,
+        "Age": 35
+      },
+      {
+        "ID": 2,
+        "Name": "Guti Midfielder",
+        "Level_of_membership": 5,
+        "Age": 28
+      },
+      {
+        "ID": 3,
+        "Name": "Arjen Robben",
+        "Level_of_membership": 1,
+        "Age": 27
+      },
+      {
+        "ID": 4,
+        "Name": "Ra\u00fal Brown",
+        "Level_of_membership": 2,
+        "Age": 56
+      },
+      {
+        "ID": 5,
+        "Name": "Fernando Gago",
+        "Level_of_membership": 6,
+        "Age": 36
+      },
+      {
+        "ID": 6,
+        "Name": "Rafael van der Vaart",
+        "Level_of_membership": 1,
+        "Age": 25
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_test"
+}

@@ -1,0 +1,293 @@
+{
+  "name": "spider_test__district_spokesman__clean",
+  "entities": [
+    {
+      "name": "district",
+      "attributes": [
+        {
+          "name": "District_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Area_km",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Population",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Density_km",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Government_website",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "spokesman",
+      "attributes": [
+        {
+          "name": "Spokesman_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Age",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Speach_title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Rank_position",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Points",
+          "type": "real",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "spokesman_district",
+      "attributes": [
+        {
+          "name": "Spokesman_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "District_ID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Start_year",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "spokesman_district.District_ID->district.District_ID",
+      "from": "spokesman_district",
+      "from_attr": "District_ID",
+      "to": "district",
+      "to_attr": "District_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "spokesman_district.Spokesman_ID->spokesman.Spokesman_ID",
+      "from": "spokesman_district",
+      "from_attr": "Spokesman_ID",
+      "to": "spokesman",
+      "to_attr": "Spokesman_ID",
+      "cardinality": "1:1"
+    }
+  ],
+  "data": {
+    "district": [
+      {
+        "District_ID": 1,
+        "Name": "Pozo Almonte",
+        "Area_km": 13765.8,
+        "Population": 10830.0,
+        "Density_km": 0.8,
+        "Government_website": "linke.gov"
+      },
+      {
+        "District_ID": 2,
+        "Name": "Pica",
+        "Area_km": 8934.3,
+        "Population": 6178.0,
+        "Density_km": 0.7,
+        "Government_website": "linkd.gov"
+      },
+      {
+        "District_ID": 3,
+        "Name": "Huara",
+        "Area_km": 10474.6,
+        "Population": 2599.0,
+        "Density_km": 0.2,
+        "Government_website": "linka.gov"
+      },
+      {
+        "District_ID": 4,
+        "Name": "Colchane",
+        "Area_km": 4015.6,
+        "Population": 1649.0,
+        "Density_km": 0.4,
+        "Government_website": "linkg.gov"
+      },
+      {
+        "District_ID": 5,
+        "Name": "Cami\u00f1a",
+        "Area_km": 2200.2,
+        "Population": 1275.0,
+        "Density_km": 0.6,
+        "Government_website": "abc.com"
+      }
+    ],
+    "spokesman": [
+      {
+        "Spokesman_ID": 1,
+        "Name": "Rocco Granata",
+        "Age": 45,
+        "Speach_title": "Life and Freedom",
+        "Rank_position": 1.0,
+        "Points": 498.0
+      },
+      {
+        "Spokesman_ID": 3,
+        "Name": "Elvis Presley",
+        "Age": 29,
+        "Speach_title": "Now or Never",
+        "Rank_position": 1.0,
+        "Points": 438.0
+      },
+      {
+        "Spokesman_ID": 4,
+        "Name": "Lolita",
+        "Age": 32,
+        "Speach_title": "Happiness",
+        "Rank_position": 1.0,
+        "Points": 402.0
+      },
+      {
+        "Spokesman_ID": 5,
+        "Name": "Connie Francis",
+        "Age": 47,
+        "Speach_title": "Everybody's Somebody's Fool",
+        "Rank_position": 1.0,
+        "Points": 365.0
+      },
+      {
+        "Spokesman_ID": 6,
+        "Name": "Don Gibson",
+        "Age": 46,
+        "Speach_title": "I Can't Stop Loving my People",
+        "Rank_position": 2.0,
+        "Points": 358.0
+      },
+      {
+        "Spokesman_ID": 7,
+        "Name": "Jack Scott",
+        "Age": 38,
+        "Speach_title": " What in the World's Come Over You",
+        "Rank_position": 2.0,
+        "Points": 354.0
+      },
+      {
+        "Spokesman_ID": 8,
+        "Name": "Billy Vaughn Orchestra",
+        "Age": 48,
+        "Speach_title": "Be with the People",
+        "Rank_position": 1.0,
+        "Points": 350.0
+      },
+      {
+        "Spokesman_ID": 9,
+        "Name": "Nora Brockstedt",
+        "Age": 36,
+        "Speach_title": "People",
+        "Rank_position": 1.0,
+        "Points": 304.0
+      },
+      {
+        "Spokesman_ID": 10,
+        "Name": "Inger Jacobsen",
+        "Age": 38,
+        "Speach_title": "Public Health",
+        "Rank_position": 1.0,
+        "Points": 287.0
+      },
+      {
+        "Spokesman_ID": 11,
+        "Name": "Bob Luman",
+        "Age": 43,
+        "Speach_title": "Let's Think About Living",
+        "Rank_position": 3.0,
+        "Points": 240.0
+      },
+      {
+        "Spokesman_ID": 12,
+        "Name": "Elvis Presley",
+        "Age": 39,
+        "Speach_title": "Public Health",
+        "Rank_position": 2.0,
+        "Points": 227.0
+      },
+      {
+        "Spokesman_ID": 13,
+        "Name": "Roy Orbison",
+        "Age": 34,
+        "Speach_title": "Freedom",
+        "Rank_position": 4.0,
+        "Points": 223.0
+      }
+    ],
+    "spokesman_district": [
+      {
+        "Spokesman_ID": 1,
+        "District_ID": 1,
+        "Start_year": "2003"
+      },
+      {
+        "Spokesman_ID": 10,
+        "District_ID": 5,
+        "Start_year": "2004"
+      },
+      {
+        "Spokesman_ID": 3,
+        "District_ID": 1,
+        "Start_year": "2005"
+      },
+      {
+        "Spokesman_ID": 4,
+        "District_ID": 2,
+        "Start_year": "2006"
+      },
+      {
+        "Spokesman_ID": 5,
+        "District_ID": 4,
+        "Start_year": "2007"
+      },
+      {
+        "Spokesman_ID": 6,
+        "District_ID": 1,
+        "Start_year": "2012"
+      }
+    ]
+  }
+}

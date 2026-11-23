@@ -1,0 +1,761 @@
+{
+  "name": "cre_Doc_Workflow",
+  "entities": [
+    {
+      "name": "Authors",
+      "attributes": [
+        {
+          "name": "author_name",
+          "type": "varchar(255)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "other_details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Business_Processes",
+      "attributes": [
+        {
+          "name": "process_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "next_process_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "process_name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "process_description",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "other_details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "attributes": [
+        {
+          "name": "document_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "author_name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "document_name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "document_description",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "other_details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Documents_Processes",
+      "attributes": [
+        {
+          "name": "document_id",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "process_id",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "process_outcome_code",
+          "type": "char(15)",
+          "nullable": false
+        },
+        {
+          "name": "process_status_code",
+          "type": "char(15)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Process_Outcomes",
+      "attributes": [
+        {
+          "name": "process_outcome_code",
+          "type": "char(15)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "process_outcome_description",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Process_Status",
+      "attributes": [
+        {
+          "name": "process_status_code",
+          "type": "char(15)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "process_status_description",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Ref_Staff_Roles",
+      "attributes": [
+        {
+          "name": "staff_role_code",
+          "type": "char(15)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "staff_role_description",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Staff",
+      "attributes": [
+        {
+          "name": "staff_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "staff_details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Staff_in_Processes",
+      "attributes": [
+        {
+          "name": "document_id",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "process_id",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "staff_id",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "staff_role_code",
+          "type": "char(15)",
+          "nullable": false
+        },
+        {
+          "name": "date_from",
+          "type": "datetime",
+          "nullable": true
+        },
+        {
+          "name": "date_to",
+          "type": "datetime",
+          "nullable": true
+        },
+        {
+          "name": "other_details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Documents.author_name->Authors.author_name",
+      "from": "Documents",
+      "from_attr": "author_name",
+      "to": "Authors",
+      "to_attr": "author_name",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Documents_Processes.process_status_code->Process_Status.process_status_code",
+      "from": "Documents_Processes",
+      "from_attr": "process_status_code",
+      "to": "Process_Status",
+      "to_attr": "process_status_code",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Documents_Processes.process_outcome_code->Process_Outcomes.process_outcome_code",
+      "from": "Documents_Processes",
+      "from_attr": "process_outcome_code",
+      "to": "Process_Outcomes",
+      "to_attr": "process_outcome_code",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Documents_Processes.process_id->Business_Processes.process_id",
+      "from": "Documents_Processes",
+      "from_attr": "process_id",
+      "to": "Business_Processes",
+      "to_attr": "process_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Documents_Processes.document_id->Documents.document_id",
+      "from": "Documents_Processes",
+      "from_attr": "document_id",
+      "to": "Documents",
+      "to_attr": "document_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Staff_in_Processes.staff_role_code->Ref_Staff_Roles.staff_role_code",
+      "from": "Staff_in_Processes",
+      "from_attr": "staff_role_code",
+      "to": "Ref_Staff_Roles",
+      "to_attr": "staff_role_code",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Staff_in_Processes.document_id->Documents_Processes.document_id",
+      "from": "Staff_in_Processes",
+      "from_attr": "document_id",
+      "to": "Documents_Processes",
+      "to_attr": "document_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Staff_in_Processes.process_id->Documents_Processes.process_id",
+      "from": "Staff_in_Processes",
+      "from_attr": "process_id",
+      "to": "Documents_Processes",
+      "to_attr": "process_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Staff_in_Processes.staff_id->Staff.staff_id",
+      "from": "Staff_in_Processes",
+      "from_attr": "staff_id",
+      "to": "Staff",
+      "to_attr": "staff_id",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Authors": [
+      {
+        "author_name": "Addison Denesik",
+        "other_details": ""
+      },
+      {
+        "author_name": "Adeline Wolff",
+        "other_details": ""
+      },
+      {
+        "author_name": "Antwon Krajcik V",
+        "other_details": ""
+      },
+      {
+        "author_name": "Beverly Bergnaum MD",
+        "other_details": ""
+      },
+      {
+        "author_name": "Bianka Cummings",
+        "other_details": ""
+      },
+      {
+        "author_name": "Dr. Dario Hermiston",
+        "other_details": ""
+      },
+      {
+        "author_name": "Dr. Shad Lowe",
+        "other_details": ""
+      },
+      {
+        "author_name": "Era Kerluke",
+        "other_details": ""
+      },
+      {
+        "author_name": "Eveline Bahringer",
+        "other_details": ""
+      },
+      {
+        "author_name": "Fiona Sipes DVM",
+        "other_details": ""
+      },
+      {
+        "author_name": "Jameson Konopelski",
+        "other_details": ""
+      },
+      {
+        "author_name": "Katharina Koepp",
+        "other_details": ""
+      },
+      {
+        "author_name": "Malvina Metz",
+        "other_details": ""
+      },
+      {
+        "author_name": "Marjolaine Paucek",
+        "other_details": ""
+      },
+      {
+        "author_name": "Mr. Joaquin Sanford",
+        "other_details": ""
+      },
+      {
+        "author_name": "Prof. Baron Heller II",
+        "other_details": ""
+      },
+      {
+        "author_name": "Shanie Skiles",
+        "other_details": ""
+      },
+      {
+        "author_name": "Telly Pfannerstill",
+        "other_details": ""
+      },
+      {
+        "author_name": "Tevin Weber",
+        "other_details": ""
+      },
+      {
+        "author_name": "Vidal Sanford",
+        "other_details": ""
+      }
+    ],
+    "Business_Processes": [
+      {
+        "process_id": 9,
+        "next_process_id": 9,
+        "process_name": "process",
+        "process_description": "normal",
+        "other_details": null
+      }
+    ],
+    "Documents": [
+      {
+        "document_id": 0,
+        "author_name": "Malvina Metz",
+        "document_name": "Travel to Brazil",
+        "document_description": "Nulla molestiae voluptas recusandae dolores explicabo et. Consequuntur ut autem velit eos aut.",
+        "other_details": null
+      },
+      {
+        "document_id": 4,
+        "author_name": "Telly Pfannerstill",
+        "document_name": "Travel to China",
+        "document_description": "Maiores suscipit earum sed iure. Quis voluptatem facilis doloremque nisi corrupti. Sed est repellendus et aut id. Nisi quis ex eligendi possimus ut ut unde.",
+        "other_details": null
+      },
+      {
+        "document_id": 7,
+        "author_name": "Malvina Metz",
+        "document_name": "Travel to England",
+        "document_description": "Dolores beatae omnis dolorem laudantium quaerat ut. Perspiciatis explicabo est ut vel porro omnis. Aut non occaecati aut quia ut non omnis. Quia quam ea consequuntur quo aliquam.",
+        "other_details": null
+      },
+      {
+        "document_id": 24,
+        "author_name": "Bianka Cummings",
+        "document_name": "Travel to Egypt",
+        "document_description": "Culpa voluptatibus alias quo amet dolore eum possimus. Qui placeat cumque non aperiam. Cupiditate pariatur dolorum sed ut.",
+        "other_details": null
+      },
+      {
+        "document_id": 29,
+        "author_name": "Bianka Cummings",
+        "document_name": "Travel to Ireland",
+        "document_description": "Cumque a ducimus perferendis sint. Quidem tempora recusandae accusamus possimus aut vitae quo. Omnis earum sint doloribus velit.",
+        "other_details": null
+      },
+      {
+        "document_id": 52,
+        "author_name": "Eveline Bahringer",
+        "document_name": "How to cook chicken",
+        "document_description": "Soluta vitae sed soluta. Aut eos omnis dolorem qui non recusandae neque. Atque enim inventore sint dolor sit.",
+        "other_details": null
+      },
+      {
+        "document_id": 77,
+        "author_name": "Marjolaine Paucek",
+        "document_name": "How to cook pasta",
+        "document_description": "Occaecati id consectetur amet. Fuga vel voluptate qui autem quisquam quis. Eos rerum et iste impedit vel facere.",
+        "other_details": null
+      },
+      {
+        "document_id": 79,
+        "author_name": "Tevin Weber",
+        "document_name": "How to cook steak",
+        "document_description": "Eius rerum rerum architecto optio reprehenderit rerum id. Voluptatem et atque expedita. Voluptatem sint qui aut nostrum voluptas.",
+        "other_details": null
+      },
+      {
+        "document_id": 262,
+        "author_name": "Addison Denesik",
+        "document_name": "How to cook rice",
+        "document_description": "Quo alias nam consectetur nostrum voluptatibus omnis occaecati. Perspiciatis assumenda sed ullam veritatis modi id. Animi praesentium tenetur hic reiciendis nihil hic aut.",
+        "other_details": null
+      },
+      {
+        "document_id": 462,
+        "author_name": "Adeline Wolff",
+        "document_name": "Learning about flowers",
+        "document_description": "Dolor ipsum sed cum aliquid eius enim exercitationem. Eius cupiditate magni sed et. Ex qui debitis sint aliquam illo eligendi magni praesentium. Et reiciendis sed in nostrum eius asperiores. Repellat et odio non qui mollitia.",
+        "other_details": null
+      },
+      {
+        "document_id": 927,
+        "author_name": "Tevin Weber",
+        "document_name": "Learning about palm reading",
+        "document_description": "Omnis perferendis voluptas ea animi ad eum voluptatibus. Tempora natus deleniti consequatur rerum id nisi fugit nihil. Labore repellendus porro consequatur qui.",
+        "other_details": null
+      },
+      {
+        "document_id": 435463,
+        "author_name": "Antwon Krajcik V",
+        "document_name": "Learning about chess",
+        "document_description": "Qui dolor et porro ut commodi error sed. Qui deserunt et est provident ut. Et quos libero iusto qui enim.",
+        "other_details": null
+      },
+      {
+        "document_id": 461893,
+        "author_name": "Era Kerluke",
+        "document_name": "Learning about society",
+        "document_description": "Magnam quos voluptatibus sit qui. Recusandae dignissimos repellendus et dolor sequi provident. Consectetur occaecati illum laboriosam id.",
+        "other_details": null
+      },
+      {
+        "document_id": 782065904,
+        "author_name": "Beverly Bergnaum MD",
+        "document_name": "Learning about arts",
+        "document_description": "Qui omnis sint eligendi adipisci perferendis. Quis id voluptatum nobis sed magnam animi quos. Consequatur voluptates voluptatum iure recusandae.",
+        "other_details": null
+      },
+      {
+        "document_id": 948678383,
+        "author_name": "Beverly Bergnaum MD",
+        "document_name": "Learning about history",
+        "document_description": "Corrupti porro nemo voluptas voluptatibus ipsam minus sed. Alias dolores voluptatibus reprehenderit sunt architecto mollitia incidunt molestiae.",
+        "other_details": null
+      }
+    ],
+    "Documents_Processes": [
+      {
+        "document_id": 0,
+        "process_id": 9,
+        "process_outcome_code": "finish",
+        "process_status_code": "ct"
+      },
+      {
+        "document_id": 4,
+        "process_id": 9,
+        "process_outcome_code": "start",
+        "process_status_code": "ct"
+      },
+      {
+        "document_id": 7,
+        "process_id": 9,
+        "process_outcome_code": "start",
+        "process_status_code": "pp"
+      },
+      {
+        "document_id": 24,
+        "process_id": 9,
+        "process_outcome_code": "start",
+        "process_status_code": "ct"
+      },
+      {
+        "document_id": 52,
+        "process_id": 9,
+        "process_outcome_code": "finish",
+        "process_status_code": "pp"
+      },
+      {
+        "document_id": 462,
+        "process_id": 9,
+        "process_outcome_code": "working",
+        "process_status_code": "ct"
+      },
+      {
+        "document_id": 927,
+        "process_id": 9,
+        "process_outcome_code": "working",
+        "process_status_code": "pp"
+      },
+      {
+        "document_id": 435463,
+        "process_id": 9,
+        "process_outcome_code": "start",
+        "process_status_code": "ct"
+      },
+      {
+        "document_id": 461893,
+        "process_id": 9,
+        "process_outcome_code": "finish",
+        "process_status_code": "pp"
+      },
+      {
+        "document_id": 782065904,
+        "process_id": 9,
+        "process_outcome_code": "working",
+        "process_status_code": "ct"
+      }
+    ],
+    "Process_Outcomes": [
+      {
+        "process_outcome_code": "working",
+        "process_outcome_description": "working on"
+      },
+      {
+        "process_outcome_code": "finish",
+        "process_outcome_description": "finish"
+      },
+      {
+        "process_outcome_code": "start",
+        "process_outcome_description": "starting soon"
+      }
+    ],
+    "Process_Status": [
+      {
+        "process_status_code": "ct",
+        "process_status_description": "continue"
+      },
+      {
+        "process_status_code": "pp",
+        "process_status_description": "postpone"
+      }
+    ],
+    "Ref_Staff_Roles": [
+      {
+        "staff_role_code": "MG",
+        "staff_role_description": "Manager"
+      },
+      {
+        "staff_role_code": "ED",
+        "staff_role_description": "Editor"
+      },
+      {
+        "staff_role_code": "PT",
+        "staff_role_description": "Photo"
+      },
+      {
+        "staff_role_code": "PR",
+        "staff_role_description": "Proof Reader"
+      },
+      {
+        "staff_role_code": "HR",
+        "staff_role_description": "Human Resource"
+      }
+    ],
+    "Staff": [
+      {
+        "staff_id": 3,
+        "staff_details": "Mrs. Aniya Klocko Sr."
+      },
+      {
+        "staff_id": 26,
+        "staff_details": "Prof. Pietro Hudson"
+      },
+      {
+        "staff_id": 52,
+        "staff_details": "Mr. Sid Hessel"
+      },
+      {
+        "staff_id": 66,
+        "staff_details": "Rosie Conn"
+      },
+      {
+        "staff_id": 67,
+        "staff_details": "Jade O'Connell III"
+      },
+      {
+        "staff_id": 76,
+        "staff_details": "Santina Cronin"
+      },
+      {
+        "staff_id": 93,
+        "staff_details": "Bella Hilll DDS"
+      },
+      {
+        "staff_id": 100,
+        "staff_details": "Prof. Porter Dickinson Sr."
+      }
+    ],
+    "Staff_in_Processes": [
+      {
+        "document_id": 0,
+        "process_id": 9,
+        "staff_id": 3,
+        "staff_role_code": "MG",
+        "date_from": "1989-02-06 18:30:52",
+        "date_to": "2001-08-10 20:58:06",
+        "other_details": null
+      },
+      {
+        "document_id": 0,
+        "process_id": 9,
+        "staff_id": 67,
+        "staff_role_code": "ED",
+        "date_from": "2015-01-01 06:43:57",
+        "date_to": "1982-01-11 19:27:20",
+        "other_details": null
+      },
+      {
+        "document_id": 4,
+        "process_id": 9,
+        "staff_id": 3,
+        "staff_role_code": "HR",
+        "date_from": "1979-10-19 18:36:39",
+        "date_to": "1993-12-13 11:55:33",
+        "other_details": null
+      },
+      {
+        "document_id": 7,
+        "process_id": 9,
+        "staff_id": 100,
+        "staff_role_code": "PT",
+        "date_from": "1988-06-20 01:13:16",
+        "date_to": "2000-06-15 03:03:57",
+        "other_details": null
+      },
+      {
+        "document_id": 24,
+        "process_id": 9,
+        "staff_id": 26,
+        "staff_role_code": "PR",
+        "date_from": "1973-02-04 06:53:33",
+        "date_to": "2005-10-19 08:53:29",
+        "other_details": null
+      },
+      {
+        "document_id": 462,
+        "process_id": 9,
+        "staff_id": 26,
+        "staff_role_code": "ED",
+        "date_from": "1988-08-05 21:55:02",
+        "date_to": "1995-03-09 06:54:14",
+        "other_details": null
+      },
+      {
+        "document_id": 462,
+        "process_id": 9,
+        "staff_id": 76,
+        "staff_role_code": "ED",
+        "date_from": "2009-08-07 08:26:16",
+        "date_to": "1973-09-18 07:39:56",
+        "other_details": null
+      },
+      {
+        "document_id": 927,
+        "process_id": 9,
+        "staff_id": 3,
+        "staff_role_code": "ED",
+        "date_from": "1998-09-05 17:52:04",
+        "date_to": "2014-05-24 01:12:43",
+        "other_details": null
+      },
+      {
+        "document_id": 435463,
+        "process_id": 9,
+        "staff_id": 52,
+        "staff_role_code": "PT",
+        "date_from": "1972-04-24 05:45:56",
+        "date_to": "1974-08-02 01:37:15",
+        "other_details": null
+      },
+      {
+        "document_id": 461893,
+        "process_id": 9,
+        "staff_id": 67,
+        "staff_role_code": "HR",
+        "date_from": "2000-06-10 21:41:38",
+        "date_to": "2007-02-12 17:11:51",
+        "other_details": null
+      },
+      {
+        "document_id": 461893,
+        "process_id": 9,
+        "staff_id": 93,
+        "staff_role_code": "MG",
+        "date_from": "2010-05-08 11:30:36",
+        "date_to": "1973-02-25 01:08:20",
+        "other_details": null
+      },
+      {
+        "document_id": 782065904,
+        "process_id": 9,
+        "staff_id": 52,
+        "staff_role_code": "ED",
+        "date_from": "2007-07-21 13:51:39",
+        "date_to": "1970-03-14 11:36:29",
+        "other_details": null
+      },
+      {
+        "document_id": 782065904,
+        "process_id": 9,
+        "staff_id": 66,
+        "staff_role_code": "MG",
+        "date_from": "1983-04-04 06:50:24",
+        "date_to": "1996-03-15 15:12:08",
+        "other_details": null
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_test"
+}

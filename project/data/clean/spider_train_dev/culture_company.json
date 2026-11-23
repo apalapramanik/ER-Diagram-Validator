@@ -1,0 +1,385 @@
+{
+  "name": "culture_company",
+  "entities": [
+    {
+      "name": "book_club",
+      "attributes": [
+        {
+          "name": "book_club_id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Year",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Author_or_Editor",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Book_Title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Publisher",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Category",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Result",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "culture_company",
+      "attributes": [
+        {
+          "name": "Company_name",
+          "type": "text",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Incorporated_in",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Group_Equity_Shareholding",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "book_club_id",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "movie_id",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "movie",
+      "attributes": [
+        {
+          "name": "movie_id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Year",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Director",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Budget_million",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Gross_worldwide",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "culture_company.movie_id->movie.movie_id",
+      "from": "culture_company",
+      "from_attr": "movie_id",
+      "to": "movie",
+      "to_attr": "movie_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "culture_company.book_club_id->book_club.book_club_id",
+      "from": "culture_company",
+      "from_attr": "book_club_id",
+      "to": "book_club",
+      "to_attr": "book_club_id",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "book_club": [
+      {
+        "book_club_id": 1,
+        "Year": 1989,
+        "Author_or_Editor": "Michael Nava",
+        "Book_Title": "Goldenboy",
+        "Publisher": "Alyson",
+        "Category": "Gay M/SF",
+        "Result": "Won [A ]"
+      },
+      {
+        "book_club_id": 2,
+        "Year": 1989,
+        "Author_or_Editor": "Donald Ward",
+        "Book_Title": "Death Takes the Stage",
+        "Publisher": "St. Martin's Press",
+        "Category": "Gay M/SF",
+        "Result": "Nom"
+      },
+      {
+        "book_club_id": 3,
+        "Year": 1989,
+        "Author_or_Editor": "Michael Bishop",
+        "Book_Title": "Unicorn Mountain",
+        "Publisher": "William Morrow",
+        "Category": "Gay M/SF",
+        "Result": "Nom"
+      },
+      {
+        "book_club_id": 4,
+        "Year": 1989,
+        "Author_or_Editor": "Joseph Hansen",
+        "Book_Title": "Obedience",
+        "Publisher": "Mysterious Press",
+        "Category": "Gay M/SF",
+        "Result": "Nom"
+      },
+      {
+        "book_club_id": 5,
+        "Year": 1989,
+        "Author_or_Editor": "George Baxt",
+        "Book_Title": "Who\u04f3 Next",
+        "Publisher": "International Polygonics",
+        "Category": "Gay M/SF",
+        "Result": "Nom"
+      },
+      {
+        "book_club_id": 6,
+        "Year": 1989,
+        "Author_or_Editor": "Antoinette Azolakov",
+        "Book_Title": "Skiptrace",
+        "Publisher": "Banned Books",
+        "Category": "Lesb. M/SF",
+        "Result": "Won"
+      },
+      {
+        "book_club_id": 7,
+        "Year": 1989,
+        "Author_or_Editor": "Claire McNab",
+        "Book_Title": "Lessons In Murder",
+        "Publisher": "Naiad Press",
+        "Category": "Lesb. M/SF",
+        "Result": "Nom"
+      },
+      {
+        "book_club_id": 8,
+        "Year": 1989,
+        "Author_or_Editor": "Judy Grahn",
+        "Book_Title": "Mundane\u04f3 World",
+        "Publisher": "Crossing Press",
+        "Category": "Lesb. M/SF",
+        "Result": "Nom"
+      },
+      {
+        "book_club_id": 9,
+        "Year": 1989,
+        "Author_or_Editor": "Dolores Klaich",
+        "Book_Title": "Heavy Gilt",
+        "Publisher": "Naiad Press",
+        "Category": "Lesb. M/SF",
+        "Result": "Nom"
+      },
+      {
+        "book_club_id": 10,
+        "Year": 1989,
+        "Author_or_Editor": "Sandy Bayer",
+        "Book_Title": "The Crystal Curtain",
+        "Publisher": "Alyson",
+        "Category": "Lesb. M/SF",
+        "Result": "Nom"
+      },
+      {
+        "book_club_id": 11,
+        "Year": 1990,
+        "Author_or_Editor": "Jeffrey N. McMahan",
+        "Book_Title": "Somewhere in the Night",
+        "Publisher": "Alyson",
+        "Category": "Gay SF/F",
+        "Result": "Won [B ]"
+      },
+      {
+        "book_club_id": 12,
+        "Year": 1990,
+        "Author_or_Editor": "Thom Nickels",
+        "Book_Title": "Walking Water / After All This",
+        "Publisher": "Banned Books",
+        "Category": "Gay SF/F",
+        "Result": "Nom"
+      }
+    ],
+    "culture_company": [
+      {
+        "Company_name": "Culture China",
+        "Type": "Corporate",
+        "Incorporated_in": "China",
+        "Group_Equity_Shareholding": 18.77,
+        "book_club_id": "1",
+        "movie_id": "2"
+      },
+      {
+        "Company_name": "Culture China Cargo",
+        "Type": "Joint Venture",
+        "Incorporated_in": "China",
+        "Group_Equity_Shareholding": 49.0,
+        "book_club_id": "2",
+        "movie_id": "3"
+      },
+      {
+        "Company_name": "Culture Hong Kong",
+        "Type": "Joint Venture",
+        "Incorporated_in": "Hong Kong",
+        "Group_Equity_Shareholding": 60.0,
+        "book_club_id": "3",
+        "movie_id": "4"
+      },
+      {
+        "Company_name": "Dragonair",
+        "Type": "Subsidiary",
+        "Incorporated_in": "Hong Kong",
+        "Group_Equity_Shareholding": 100.0,
+        "book_club_id": "5",
+        "movie_id": "7"
+      },
+      {
+        "Company_name": "Cathay Pacific Culture",
+        "Type": "Subsidiary",
+        "Incorporated_in": "Hong Kong",
+        "Group_Equity_Shareholding": 100.0,
+        "book_club_id": "5",
+        "movie_id": "5"
+      },
+      {
+        "Company_name": "Cathay Pacific Culture Services (HK) Limited",
+        "Type": "Subsidiary",
+        "Incorporated_in": "Hong Kong",
+        "Group_Equity_Shareholding": 100.0,
+        "book_club_id": "6",
+        "movie_id": "6"
+      }
+    ],
+    "movie": [
+      {
+        "movie_id": 1,
+        "Title": "The Boondock Saints",
+        "Year": 1999,
+        "Director": "Troy Duffy",
+        "Budget_million": 6.0,
+        "Gross_worldwide": 30471
+      },
+      {
+        "movie_id": 2,
+        "Title": "The Big Kahuna",
+        "Year": 1999,
+        "Director": "John Swanbeck",
+        "Budget_million": 7.0,
+        "Gross_worldwide": 3728888
+      },
+      {
+        "movie_id": 3,
+        "Title": "Storm Catcher",
+        "Year": 1999,
+        "Director": "Anthony Hickox",
+        "Budget_million": 5.0,
+        "Gross_worldwide": 40500
+      },
+      {
+        "movie_id": 4,
+        "Title": "Jill Rips",
+        "Year": 2000,
+        "Director": "Anthony Hickox",
+        "Budget_million": 4.0,
+        "Gross_worldwide": 456774
+      },
+      {
+        "movie_id": 5,
+        "Title": "The Whole Nine Yards",
+        "Year": 2000,
+        "Director": "Jonathan Lynn",
+        "Budget_million": 41.3,
+        "Gross_worldwide": 106371651
+      },
+      {
+        "movie_id": 6,
+        "Title": "Battlefield Earth",
+        "Year": 2000,
+        "Director": "Roger Christian",
+        "Budget_million": 44.0,
+        "Gross_worldwide": 29725663
+      },
+      {
+        "movie_id": 7,
+        "Title": "Get Carter",
+        "Year": 2000,
+        "Director": "Stephen Kay",
+        "Budget_million": 63.6,
+        "Gross_worldwide": 19412993
+      },
+      {
+        "movie_id": 8,
+        "Title": "The Art of War",
+        "Year": 2000,
+        "Director": "Christian Duguay",
+        "Budget_million": 60.0,
+        "Gross_worldwide": 40400425
+      },
+      {
+        "movie_id": 9,
+        "Title": "Agent Red",
+        "Year": 2000,
+        "Director": "Damian Lee",
+        "Budget_million": 47.0,
+        "Gross_worldwide": 543356
+      },
+      {
+        "movie_id": 10,
+        "Title": "3000 Miles to Graceland",
+        "Year": 2001,
+        "Director": "Demian Lichtenstein",
+        "Budget_million": 62.0,
+        "Gross_worldwide": 18720175
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_train_dev"
+}

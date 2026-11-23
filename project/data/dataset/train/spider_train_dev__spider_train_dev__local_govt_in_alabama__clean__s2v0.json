@@ -1,0 +1,355 @@
+{
+  "name": "spider_train_dev__spider_train_dev__local_govt_in_alabama__clean__s2v0",
+  "entities": [
+    {
+      "name": "Events",
+      "attributes": [
+        {
+          "name": "Event_ID",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "Service_ID",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "Event_Details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Participants",
+      "attributes": [
+        {
+          "name": "Participant_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Participant_Type_Code",
+          "type": "char(15)",
+          "nullable": false
+        },
+        {
+          "name": "Participant_Details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Participants_in_Events",
+      "attributes": [
+        {
+          "name": "Event_ID",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Participant_ID",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "attributes": [
+        {
+          "name": "Service_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Service_Type_Code",
+          "type": "char(15)",
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Events.Service_ID->Services.Service_ID",
+      "from": "Events",
+      "from_attr": "Service_ID",
+      "to": "Services",
+      "to_attr": "Service_ID",
+      "cardinality": "1:1"
+    },
+    {
+      "name": "Participants_in_Events.Event_ID->Events.Event_ID",
+      "from": "Participants_in_Events",
+      "from_attr": "Event_ID",
+      "to": "Events",
+      "to_attr": "Event_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Participants_in_Events.Participant_ID->Participants.Participant_ID",
+      "from": "Participants_in_Events",
+      "from_attr": "Participant_ID",
+      "to": "Participants",
+      "to_attr": "Participant_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Events": [
+      {
+        "Event_ID": 3,
+        "Service_ID": 5,
+        "Event_Details": "Success"
+      },
+      {
+        "Event_ID": 8,
+        "Service_ID": 8,
+        "Event_Details": "Success"
+      },
+      {
+        "Event_ID": 13,
+        "Service_ID": 8,
+        "Event_Details": "Fail"
+      },
+      {
+        "Event_ID": 16,
+        "Service_ID": 2,
+        "Event_Details": "Fail"
+      },
+      {
+        "Event_ID": 17,
+        "Service_ID": 5,
+        "Event_Details": "Fail"
+      },
+      {
+        "Event_ID": 38,
+        "Service_ID": 6,
+        "Event_Details": "Fail"
+      },
+      {
+        "Event_ID": 40,
+        "Service_ID": 6,
+        "Event_Details": "Fail"
+      },
+      {
+        "Event_ID": 43,
+        "Service_ID": 8,
+        "Event_Details": "Fail"
+      },
+      {
+        "Event_ID": 48,
+        "Service_ID": 8,
+        "Event_Details": "Fail"
+      },
+      {
+        "Event_ID": 57,
+        "Service_ID": 5,
+        "Event_Details": "Success"
+      },
+      {
+        "Event_ID": 60,
+        "Service_ID": 2,
+        "Event_Details": "Fail"
+      },
+      {
+        "Event_ID": 74,
+        "Service_ID": 2,
+        "Event_Details": "Success"
+      },
+      {
+        "Event_ID": 80,
+        "Service_ID": 5,
+        "Event_Details": "Success"
+      },
+      {
+        "Event_ID": 95,
+        "Service_ID": 2,
+        "Event_Details": "Fail"
+      },
+      {
+        "Event_ID": 96,
+        "Service_ID": 2,
+        "Event_Details": "Success"
+      }
+    ],
+    "Participants": [
+      {
+        "Participant_ID": 9,
+        "Participant_Type_Code": "Organizer",
+        "Participant_Details": "Karlee Batz"
+      },
+      {
+        "Participant_ID": 26,
+        "Participant_Type_Code": "Organizer",
+        "Participant_Details": "Vilma Schinner"
+      },
+      {
+        "Participant_ID": 28,
+        "Participant_Type_Code": "Organizer",
+        "Participant_Details": "Lupe Deckow"
+      },
+      {
+        "Participant_ID": 36,
+        "Participant_Type_Code": "Organizer",
+        "Participant_Details": "Kenyatta Kuhn"
+      },
+      {
+        "Participant_ID": 37,
+        "Participant_Type_Code": "Participant",
+        "Participant_Details": "Miss Kaci Lebsack"
+      },
+      {
+        "Participant_ID": 38,
+        "Participant_Type_Code": "Organizer",
+        "Participant_Details": "Macy Mayer DDS"
+      },
+      {
+        "Participant_ID": 60,
+        "Participant_Type_Code": "Participant",
+        "Participant_Details": "Dewitt Walter"
+      },
+      {
+        "Participant_ID": 63,
+        "Participant_Type_Code": "Participant",
+        "Participant_Details": "Prof. Michelle Maggio Jr."
+      },
+      {
+        "Participant_ID": 64,
+        "Participant_Type_Code": "Participant",
+        "Participant_Details": "Dr. Jaydon Renner"
+      },
+      {
+        "Participant_ID": 66,
+        "Participant_Type_Code": "Participant",
+        "Participant_Details": "Justyn Lebsack"
+      },
+      {
+        "Participant_ID": 75,
+        "Participant_Type_Code": "Participant",
+        "Participant_Details": "Berniece Weimann"
+      },
+      {
+        "Participant_ID": 86,
+        "Participant_Type_Code": "Organizer",
+        "Participant_Details": "Neil Blick"
+      },
+      {
+        "Participant_ID": 90,
+        "Participant_Type_Code": "Participant",
+        "Participant_Details": "Dedrick Ebert"
+      },
+      {
+        "Participant_ID": 96,
+        "Participant_Type_Code": "Organizer",
+        "Participant_Details": "Miss Joyce Cremin"
+      },
+      {
+        "Participant_ID": 98,
+        "Participant_Type_Code": "Participant",
+        "Participant_Details": "Dr. Kris Deckow"
+      }
+    ],
+    "Participants_in_Events": [
+      {
+        "Event_ID": 3,
+        "Participant_ID": 26
+      },
+      {
+        "Event_ID": 3,
+        "Participant_ID": 66
+      },
+      {
+        "Event_ID": 8,
+        "Participant_ID": 86
+      },
+      {
+        "Event_ID": 13,
+        "Participant_ID": 64
+      },
+      {
+        "Event_ID": 13,
+        "Participant_ID": 90
+      },
+      {
+        "Event_ID": 16,
+        "Participant_ID": 60
+      },
+      {
+        "Event_ID": 17,
+        "Participant_ID": 37
+      },
+      {
+        "Event_ID": 17,
+        "Participant_ID": 66
+      },
+      {
+        "Event_ID": 38,
+        "Participant_ID": 66
+      },
+      {
+        "Event_ID": 40,
+        "Participant_ID": 37
+      },
+      {
+        "Event_ID": 40,
+        "Participant_ID": 86
+      },
+      {
+        "Event_ID": 57,
+        "Participant_ID": 90
+      },
+      {
+        "Event_ID": 60,
+        "Participant_ID": 26
+      },
+      {
+        "Event_ID": 80,
+        "Participant_ID": 36
+      },
+      {
+        "Event_ID": 80,
+        "Participant_ID": 66
+      },
+      {
+        "Event_ID": 80,
+        "Participant_ID": 96
+      },
+      {
+        "Event_ID": 95,
+        "Participant_ID": 63
+      },
+      {
+        "Event_ID": 96,
+        "Participant_ID": 90
+      }
+    ],
+    "Services": [
+      {
+        "Service_ID": 2,
+        "Service_Type_Code": "Marriage"
+      },
+      {
+        "Service_ID": 5,
+        "Service_Type_Code": "Death Proof"
+      },
+      {
+        "Service_ID": 6,
+        "Service_Type_Code": "Birth Proof"
+      },
+      {
+        "Service_ID": 8,
+        "Service_Type_Code": "Property Change"
+      }
+    ]
+  }
+}

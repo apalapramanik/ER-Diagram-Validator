@@ -1,0 +1,319 @@
+{
+  "name": "spider_test__book_press__clean",
+  "entities": [
+    {
+      "name": "author",
+      "attributes": [
+        {
+          "name": "Author_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Age",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Gender",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "book",
+      "attributes": [
+        {
+          "name": "Book_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Book_Series",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Author_ID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Press_ID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Sale_Amount",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Release_date",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "press",
+      "attributes": [
+        {
+          "name": "Press_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Month_Profits_billion",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Year_Profits_billion",
+          "type": "real",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "book.Press_ID->press.Press_ID",
+      "from": "book",
+      "from_attr": "Press_ID",
+      "to": "press",
+      "to_attr": "Press_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "book.Author_ID->author.Author_ID",
+      "from": "book",
+      "from_attr": "Author_ID",
+      "to": "author",
+      "to_attr": "Author_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "author": [
+      {
+        "Author_ID": 1,
+        "Name": "Derrick Kosinski",
+        "Age": 45,
+        "Gender": "Male"
+      },
+      {
+        "Author_ID": 2,
+        "Name": "Evelyn Smith",
+        "Age": 32,
+        "Gender": "Female"
+      },
+      {
+        "Author_ID": 3,
+        "Name": "Johnny Devenanzio",
+        "Age": 54,
+        "Gender": "Male"
+      },
+      {
+        "Author_ID": 4,
+        "Name": "Kenny Santucci",
+        "Age": 21,
+        "Gender": "Male"
+      },
+      {
+        "Author_ID": 5,
+        "Name": "Jenn Grijalva",
+        "Age": 19,
+        "Gender": "Female"
+      },
+      {
+        "Author_ID": 6,
+        "Name": "Paula Meronek",
+        "Age": 23,
+        "Gender": "Female"
+      },
+      {
+        "Author_ID": 7,
+        "Name": "Robin Hibbard",
+        "Age": 52,
+        "Gender": "Female"
+      }
+    ],
+    "book": [
+      {
+        "Book_ID": 1,
+        "Title": "Book Revue",
+        "Book_Series": "LT",
+        "Author_ID": 1,
+        "Press_ID": 1,
+        "Sale_Amount": "1234",
+        "Release_date": "2016-01-05"
+      },
+      {
+        "Book_ID": 2,
+        "Title": "Baseball Bugs",
+        "Book_Series": "LT",
+        "Author_ID": 2,
+        "Press_ID": 2,
+        "Sale_Amount": "1214",
+        "Release_date": "2016-02-02"
+      },
+      {
+        "Book_ID": 3,
+        "Title": "Holiday for Shoestrings",
+        "Book_Series": "MM",
+        "Author_ID": 3,
+        "Press_ID": 3,
+        "Sale_Amount": "714",
+        "Release_date": "2016-02-23"
+      },
+      {
+        "Book_ID": 4,
+        "Title": "Quentin Quail",
+        "Book_Series": "MM",
+        "Author_ID": 4,
+        "Press_ID": 4,
+        "Sale_Amount": "615",
+        "Release_date": "2016-03-02"
+      },
+      {
+        "Book_ID": 5,
+        "Title": "Baby Bottleneck",
+        "Book_Series": "LT",
+        "Author_ID": 5,
+        "Press_ID": 5,
+        "Sale_Amount": "1256",
+        "Release_date": "2016-03-16"
+      },
+      {
+        "Book_ID": 6,
+        "Title": "Hare Remover",
+        "Book_Series": "MM",
+        "Author_ID": 5,
+        "Press_ID": 4,
+        "Sale_Amount": "1014",
+        "Release_date": "2016-03-23"
+      },
+      {
+        "Book_ID": 7,
+        "Title": "Daffy Doodles",
+        "Book_Series": "MM",
+        "Author_ID": 1,
+        "Press_ID": 9,
+        "Sale_Amount": "1307",
+        "Release_date": "2016-04-06"
+      },
+      {
+        "Book_ID": 8,
+        "Title": "Hollywood Canine Canteen",
+        "Book_Series": "MM",
+        "Author_ID": 1,
+        "Press_ID": 2,
+        "Sale_Amount": "1114",
+        "Release_date": "2016-04-20"
+      },
+      {
+        "Book_ID": 9,
+        "Title": "Hush My Mouse",
+        "Book_Series": "LT",
+        "Author_ID": 2,
+        "Press_ID": 3,
+        "Sale_Amount": "1258",
+        "Release_date": "2016-05-04"
+      },
+      {
+        "Book_ID": 10,
+        "Title": "Hair-Raising Hare",
+        "Book_Series": "MM",
+        "Author_ID": 5,
+        "Press_ID": 2,
+        "Sale_Amount": "115",
+        "Release_date": "2016-05-25"
+      }
+    ],
+    "press": [
+      {
+        "Press_ID": 1,
+        "Name": "Accor",
+        "Month_Profits_billion": 0.65,
+        "Year_Profits_billion": 6.02
+      },
+      {
+        "Press_ID": 2,
+        "Name": "Air Liquide",
+        "Month_Profits_billion": 4.08,
+        "Year_Profits_billion": 29.49
+      },
+      {
+        "Press_ID": 3,
+        "Name": "Alstom",
+        "Month_Profits_billion": 0.96,
+        "Year_Profits_billion": 9.4
+      },
+      {
+        "Press_ID": 4,
+        "Name": "ArcelorMittal",
+        "Month_Profits_billion": 1.69,
+        "Year_Profits_billion": 15.4
+      },
+      {
+        "Press_ID": 5,
+        "Name": "STMicroelectronics",
+        "Month_Profits_billion": 0.54,
+        "Year_Profits_billion": 5.25
+      },
+      {
+        "Press_ID": 6,
+        "Name": "Technip",
+        "Month_Profits_billion": 1.18,
+        "Year_Profits_billion": 9.24
+      },
+      {
+        "Press_ID": 7,
+        "Name": "Total",
+        "Month_Profits_billion": 11.96,
+        "Year_Profits_billion": 86.94
+      },
+      {
+        "Press_ID": 8,
+        "Name": "Unibail-Rodamco",
+        "Month_Profits_billion": 2.31,
+        "Year_Profits_billion": 16.8
+      },
+      {
+        "Press_ID": 9,
+        "Name": "Vallourec",
+        "Month_Profits_billion": 0.58,
+        "Year_Profits_billion": 4.56
+      },
+      {
+        "Press_ID": 10,
+        "Name": "Veolia Environnement",
+        "Month_Profits_billion": 0.44,
+        "Year_Profits_billion": 5.01
+      }
+    ]
+  }
+}

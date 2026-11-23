@@ -1,0 +1,463 @@
+{
+  "name": "spider_test__mountain_photos__clean",
+  "entities": [
+    {
+      "name": "camera_lens",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "brand",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "focal_length_mm",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "max_aperture",
+          "type": "real",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "mountain",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Height",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Prominence",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Range",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "photos",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "camera_lens_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "mountain_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "color",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "photos.mountain_id->mountain.id",
+      "from": "photos",
+      "from_attr": "mountain_id",
+      "to": "mountain",
+      "to_attr": "id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "photos.camera_lens_id->camera_lens.id",
+      "from": "photos",
+      "from_attr": "camera_lens_id",
+      "to": "camera_lens",
+      "to_attr": "id",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "camera_lens": [
+      {
+        "id": 1,
+        "brand": "Olympus",
+        "name": "Olympus 15mm f/8.0 Body Cap",
+        "focal_length_mm": 15.0,
+        "max_aperture": 8.0
+      },
+      {
+        "id": 2,
+        "brand": "Olympus",
+        "name": "Olympus M.Zuiko Digital ED 45mm f/1.8",
+        "focal_length_mm": 45.0,
+        "max_aperture": 1.8
+      },
+      {
+        "id": 3,
+        "brand": "Olympus",
+        "name": "Olympus M.Zuiko Digital ED 75mm f/1.8",
+        "focal_length_mm": 75.0,
+        "max_aperture": 1.8
+      },
+      {
+        "id": 4,
+        "brand": "Panasonic",
+        "name": "Panasonic Leica DG Summilux 25mm f /1.4 Asph.",
+        "focal_length_mm": 25.0,
+        "max_aperture": 1.4
+      },
+      {
+        "id": 5,
+        "brand": "Panasonic",
+        "name": "Panasonic Leica DG Nocticron 42.5mm f /1.2",
+        "focal_length_mm": 42.5,
+        "max_aperture": 1.2
+      },
+      {
+        "id": 6,
+        "brand": "Panasonic",
+        "name": "Panasonic Lumix G 150mm f /2.8",
+        "focal_length_mm": 150.0,
+        "max_aperture": 2.8
+      },
+      {
+        "id": 7,
+        "brand": "Schneider Kreuznach",
+        "name": "Schneider Kreuznach Super Angulon 14mm f /2.0",
+        "focal_length_mm": 14.0,
+        "max_aperture": 2.0
+      },
+      {
+        "id": 8,
+        "brand": "Schneider Kreuznach",
+        "name": "Schneider Kreuznach Xenon 30mm f /1.4",
+        "focal_length_mm": 30.0,
+        "max_aperture": 1.4
+      },
+      {
+        "id": 9,
+        "brand": "Sigma",
+        "name": "Sigma 19mm f2.8 DN",
+        "focal_length_mm": 19.0,
+        "max_aperture": 2.8
+      },
+      {
+        "id": 10,
+        "brand": "Sigma",
+        "name": "Sigma 19mm f2.8 EX DN",
+        "focal_length_mm": 19.0,
+        "max_aperture": 2.8
+      },
+      {
+        "id": 11,
+        "brand": "Sigma",
+        "name": "Sigma 30mm f2.8 DN",
+        "focal_length_mm": 30.0,
+        "max_aperture": 2.8
+      }
+    ],
+    "mountain": [
+      {
+        "id": 1,
+        "name": "Abune Yosef / Guliba Amba",
+        "Height": 4260.0,
+        "Prominence": 1909.0,
+        "Range": "Lasta Massif",
+        "Country": "Ethiopia"
+      },
+      {
+        "id": 2,
+        "name": "Ioll / Yoll",
+        "Height": 4220.0,
+        "Prominence": 350.0,
+        "Range": "Kollo Massif",
+        "Country": "Ethiopia"
+      },
+      {
+        "id": 3,
+        "name": "Bada",
+        "Height": 4195.0,
+        "Prominence": 1605.0,
+        "Range": "Arsi Mountains",
+        "Country": "Ethiopia"
+      },
+      {
+        "id": 4,
+        "name": "Kaka / Kecha / Chiqe",
+        "Height": 4193.0,
+        "Prominence": 1215.0,
+        "Range": "Arsi Mountains",
+        "Country": "Ethiopia"
+      },
+      {
+        "id": 5,
+        "name": "Jbel Toubkal",
+        "Height": 4167.0,
+        "Prominence": 3755.0,
+        "Range": "Toubkal Atlas",
+        "Country": "Morocco"
+      },
+      {
+        "id": 6,
+        "name": "Muhavura",
+        "Height": 4127.0,
+        "Prominence": 1530.0,
+        "Range": "Virunga Mountains",
+        "Country": "Rwanda Uganda"
+      },
+      {
+        "id": 7,
+        "name": "Hey / Hay",
+        "Height": 4125.0,
+        "Prominence": 660.0,
+        "Range": "Semien Mountains",
+        "Country": "Ethiopia"
+      },
+      {
+        "id": 8,
+        "name": "Guna",
+        "Height": 4120.0,
+        "Prominence": 1510.0,
+        "Range": "Guna Massif",
+        "Country": "Ethiopia"
+      },
+      {
+        "id": 9,
+        "name": "Choqa / Choke / Birhan",
+        "Height": 4100.0,
+        "Prominence": 2225.0,
+        "Range": "Choqa Mountains",
+        "Country": "Ethiopia"
+      },
+      {
+        "id": 10,
+        "name": "Ouanoukrim",
+        "Height": 4088.0,
+        "Prominence": 420.0,
+        "Range": "Toubkal Atlas",
+        "Country": "Morocco"
+      },
+      {
+        "id": 11,
+        "name": "Chilalo",
+        "Height": 4071.0,
+        "Prominence": 610.0,
+        "Range": "Arsi Mountains",
+        "Country": "Ethiopia"
+      },
+      {
+        "id": 12,
+        "name": "Mount Cameroon",
+        "Height": 4070.0,
+        "Prominence": 3931.0,
+        "Range": "Cameroon line",
+        "Country": "Cameroon"
+      },
+      {
+        "id": 13,
+        "name": "Inatye",
+        "Height": 4070.0,
+        "Prominence": 500.0,
+        "Range": "Semien Mountains",
+        "Country": "Ethiopia"
+      },
+      {
+        "id": 14,
+        "name": "Ighil Mgoun",
+        "Height": 4068.0,
+        "Prominence": 1904.0,
+        "Range": "Central High Atlas",
+        "Country": "Morocco"
+      },
+      {
+        "id": 15,
+        "name": "Weshema / Wasema?",
+        "Height": 4030.0,
+        "Prominence": 420.0,
+        "Range": "Bale Mountains",
+        "Country": "Ethiopia"
+      },
+      {
+        "id": 16,
+        "name": "Oldoinyo Lesatima",
+        "Height": 4001.0,
+        "Prominence": 2081.0,
+        "Range": "Aberdare Range",
+        "Country": "Kenya"
+      },
+      {
+        "id": 17,
+        "name": "Jebel n'Tarourt / Tifnout / Iferouane",
+        "Height": 3996.0,
+        "Prominence": 910.0,
+        "Range": "Toubkal Atlas",
+        "Country": "Morocco"
+      },
+      {
+        "id": 18,
+        "name": "Muggia",
+        "Height": 3950.0,
+        "Prominence": 500.0,
+        "Range": "Lasta Massif",
+        "Country": "Ethiopia"
+      },
+      {
+        "id": 19,
+        "name": "Dubbai",
+        "Height": 3941.0,
+        "Prominence": 1540.0,
+        "Range": "Tigray Mountains",
+        "Country": "Ethiopia"
+      },
+      {
+        "id": 20,
+        "name": "Taska n\u2019Zat",
+        "Height": 3912.0,
+        "Prominence": 460.0,
+        "Range": "Toubkal Atlas",
+        "Country": "Morocco"
+      },
+      {
+        "id": 21,
+        "name": "Aksou\u00e2l",
+        "Height": 3903.0,
+        "Prominence": 450.0,
+        "Range": "Toubkal Atlas",
+        "Country": "Morocco"
+      },
+      {
+        "id": 22,
+        "name": "Mount Kinangop",
+        "Height": 3902.0,
+        "Prominence": 530.0,
+        "Range": "Aberdare Range",
+        "Country": "Kenya"
+      },
+      {
+        "id": 23,
+        "name": "Cimbia",
+        "Height": 3900.0,
+        "Prominence": 590.0,
+        "Range": "Kollo Massif",
+        "Country": "Ethiopia"
+      }
+    ],
+    "photos": [
+      {
+        "id": 1,
+        "camera_lens_id": 1,
+        "mountain_id": 20,
+        "color": "RBG",
+        "name": "monkey"
+      },
+      {
+        "id": 2,
+        "camera_lens_id": 10,
+        "mountain_id": 2,
+        "color": "RBG",
+        "name": "rabbits"
+      },
+      {
+        "id": 3,
+        "camera_lens_id": 10,
+        "mountain_id": 1,
+        "color": "Black/White",
+        "name": "deers"
+      },
+      {
+        "id": 4,
+        "camera_lens_id": 1,
+        "mountain_id": 10,
+        "color": "RBG",
+        "name": "grass"
+      },
+      {
+        "id": 5,
+        "camera_lens_id": 5,
+        "mountain_id": 14,
+        "color": "RBG",
+        "name": "cloud"
+      },
+      {
+        "id": 6,
+        "camera_lens_id": 6,
+        "mountain_id": 12,
+        "color": "RBG",
+        "name": "sunset"
+      },
+      {
+        "id": 7,
+        "camera_lens_id": 7,
+        "mountain_id": 12,
+        "color": "RBG",
+        "name": "river"
+      },
+      {
+        "id": 8,
+        "camera_lens_id": 7,
+        "mountain_id": 12,
+        "color": "Black/White",
+        "name": "wolfs"
+      },
+      {
+        "id": 9,
+        "camera_lens_id": 10,
+        "mountain_id": 14,
+        "color": "RBG",
+        "name": "the mountain"
+      },
+      {
+        "id": 10,
+        "camera_lens_id": 10,
+        "mountain_id": 20,
+        "color": "RBG",
+        "name": "life"
+      }
+    ]
+  }
+}

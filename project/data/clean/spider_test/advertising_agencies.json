@@ -1,0 +1,868 @@
+{
+  "name": "advertising_agencies",
+  "entities": [
+    {
+      "name": "Agencies",
+      "attributes": [
+        {
+          "name": "agency_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "agency_details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Clients",
+      "attributes": [
+        {
+          "name": "client_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "agency_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "sic_code",
+          "type": "varchar(10)",
+          "nullable": false
+        },
+        {
+          "name": "client_details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Invoices",
+      "attributes": [
+        {
+          "name": "invoice_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "client_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "invoice_status",
+          "type": "varchar(10)",
+          "nullable": false
+        },
+        {
+          "name": "invoice_details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Meetings",
+      "attributes": [
+        {
+          "name": "meeting_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "client_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "meeting_outcome",
+          "type": "varchar(10)",
+          "nullable": false
+        },
+        {
+          "name": "meeting_type",
+          "type": "varchar(10)",
+          "nullable": false
+        },
+        {
+          "name": "billable_yn",
+          "type": "varchar(1)",
+          "nullable": true
+        },
+        {
+          "name": "start_date_time",
+          "type": "datetime",
+          "nullable": true
+        },
+        {
+          "name": "end_date_time",
+          "type": "datetime",
+          "nullable": true
+        },
+        {
+          "name": "purpose_of_meeting",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "other_details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "attributes": [
+        {
+          "name": "payment_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "invoice_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "payment_details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Staff",
+      "attributes": [
+        {
+          "name": "staff_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "agency_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "staff_details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Staff_in_Meetings",
+      "attributes": [
+        {
+          "name": "meeting_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "staff_id",
+          "type": "integer",
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Clients.agency_id->Agencies.agency_id",
+      "from": "Clients",
+      "from_attr": "agency_id",
+      "to": "Agencies",
+      "to_attr": "agency_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Invoices.client_id->Clients.client_id",
+      "from": "Invoices",
+      "from_attr": "client_id",
+      "to": "Clients",
+      "to_attr": "client_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Meetings.client_id->Clients.client_id",
+      "from": "Meetings",
+      "from_attr": "client_id",
+      "to": "Clients",
+      "to_attr": "client_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Payments.invoice_id->Invoices.invoice_id",
+      "from": "Payments",
+      "from_attr": "invoice_id",
+      "to": "Invoices",
+      "to_attr": "invoice_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Staff_in_Meetings.staff_id->Staff.staff_id",
+      "from": "Staff_in_Meetings",
+      "from_attr": "staff_id",
+      "to": "Staff",
+      "to_attr": "staff_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Staff_in_Meetings.meeting_id->Meetings.meeting_id",
+      "from": "Staff_in_Meetings",
+      "from_attr": "meeting_id",
+      "to": "Meetings",
+      "to_attr": "meeting_id",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Agencies": [
+      {
+        "agency_id": 1,
+        "agency_details": "Heller-Muller"
+      },
+      {
+        "agency_id": 2,
+        "agency_details": "Bergstrom, Koss and Ebert"
+      },
+      {
+        "agency_id": 3,
+        "agency_details": "Douglas-Langworth"
+      },
+      {
+        "agency_id": 4,
+        "agency_details": "Fadel Group"
+      },
+      {
+        "agency_id": 5,
+        "agency_details": "White, Corwin and Rath"
+      },
+      {
+        "agency_id": 6,
+        "agency_details": "Beatty-Sipes"
+      },
+      {
+        "agency_id": 7,
+        "agency_details": "West, Grady and Durgan"
+      },
+      {
+        "agency_id": 8,
+        "agency_details": "Hickle-Durgan"
+      },
+      {
+        "agency_id": 9,
+        "agency_details": "Grant, Jaskolski and Brekke"
+      },
+      {
+        "agency_id": 10,
+        "agency_details": "Muller, Klein and Kunde"
+      },
+      {
+        "agency_id": 11,
+        "agency_details": "Bins-Strosin"
+      },
+      {
+        "agency_id": 12,
+        "agency_details": "Emard-Fisher"
+      },
+      {
+        "agency_id": 13,
+        "agency_details": "Upton, Hayes and Schumm"
+      },
+      {
+        "agency_id": 14,
+        "agency_details": "Renner LLC"
+      },
+      {
+        "agency_id": 15,
+        "agency_details": "Cartwright, Ullrich and Gulgowski"
+      }
+    ],
+    "Clients": [
+      {
+        "client_id": 1,
+        "agency_id": 8,
+        "sic_code": "Mutual",
+        "client_details": "Alta"
+      },
+      {
+        "client_id": 2,
+        "agency_id": 5,
+        "sic_code": "Bad",
+        "client_details": "Mac"
+      },
+      {
+        "client_id": 3,
+        "agency_id": 3,
+        "sic_code": "Bad",
+        "client_details": "Johnpaul"
+      },
+      {
+        "client_id": 4,
+        "agency_id": 5,
+        "sic_code": "Bad",
+        "client_details": "Taurean"
+      },
+      {
+        "client_id": 5,
+        "agency_id": 14,
+        "sic_code": "Bad",
+        "client_details": "Lucie"
+      },
+      {
+        "client_id": 6,
+        "agency_id": 8,
+        "sic_code": "Mutual",
+        "client_details": "Rosa"
+      },
+      {
+        "client_id": 7,
+        "agency_id": 9,
+        "sic_code": "Mutual",
+        "client_details": "Kirsten"
+      },
+      {
+        "client_id": 8,
+        "agency_id": 1,
+        "sic_code": "Mutual",
+        "client_details": "Vincent"
+      },
+      {
+        "client_id": 9,
+        "agency_id": 9,
+        "sic_code": "Mutual",
+        "client_details": "Heber"
+      },
+      {
+        "client_id": 10,
+        "agency_id": 9,
+        "sic_code": "Mutual",
+        "client_details": "Callie"
+      },
+      {
+        "client_id": 11,
+        "agency_id": 14,
+        "sic_code": "Bad",
+        "client_details": "Vaughn"
+      },
+      {
+        "client_id": 12,
+        "agency_id": 7,
+        "sic_code": "Mutual",
+        "client_details": "Rae"
+      },
+      {
+        "client_id": 13,
+        "agency_id": 9,
+        "sic_code": "Mutual",
+        "client_details": "Eloise"
+      },
+      {
+        "client_id": 14,
+        "agency_id": 11,
+        "sic_code": "Bad",
+        "client_details": "Philip"
+      },
+      {
+        "client_id": 15,
+        "agency_id": 1,
+        "sic_code": "Bad",
+        "client_details": "Maximo"
+      }
+    ],
+    "Invoices": [
+      {
+        "invoice_id": 1,
+        "client_id": 5,
+        "invoice_status": "Working",
+        "invoice_details": "excellent"
+      },
+      {
+        "invoice_id": 2,
+        "client_id": 9,
+        "invoice_status": "Starting",
+        "invoice_details": "good"
+      },
+      {
+        "invoice_id": 3,
+        "client_id": 15,
+        "invoice_status": "Starting",
+        "invoice_details": "excellent"
+      },
+      {
+        "invoice_id": 4,
+        "client_id": 8,
+        "invoice_status": "Starting",
+        "invoice_details": "ok"
+      },
+      {
+        "invoice_id": 5,
+        "client_id": 7,
+        "invoice_status": "Finish",
+        "invoice_details": "excellent"
+      },
+      {
+        "invoice_id": 6,
+        "client_id": 8,
+        "invoice_status": "Working",
+        "invoice_details": "excellent"
+      },
+      {
+        "invoice_id": 7,
+        "client_id": 7,
+        "invoice_status": "Finish",
+        "invoice_details": "excellent"
+      },
+      {
+        "invoice_id": 8,
+        "client_id": 14,
+        "invoice_status": "Finish",
+        "invoice_details": "excellent"
+      },
+      {
+        "invoice_id": 9,
+        "client_id": 12,
+        "invoice_status": "Starting",
+        "invoice_details": "good"
+      },
+      {
+        "invoice_id": 10,
+        "client_id": 2,
+        "invoice_status": "Finish",
+        "invoice_details": "excellent"
+      },
+      {
+        "invoice_id": 11,
+        "client_id": 11,
+        "invoice_status": "Working",
+        "invoice_details": "excellent"
+      },
+      {
+        "invoice_id": 12,
+        "client_id": 9,
+        "invoice_status": "Starting",
+        "invoice_details": "good"
+      },
+      {
+        "invoice_id": 13,
+        "client_id": 4,
+        "invoice_status": "Starting",
+        "invoice_details": "excellent"
+      },
+      {
+        "invoice_id": 14,
+        "client_id": 14,
+        "invoice_status": "Working",
+        "invoice_details": "excellent"
+      },
+      {
+        "invoice_id": 15,
+        "client_id": 14,
+        "invoice_status": "Working",
+        "invoice_details": "excellent"
+      }
+    ],
+    "Meetings": [
+      {
+        "meeting_id": 1,
+        "client_id": 15,
+        "meeting_outcome": "Report",
+        "meeting_type": "Team",
+        "billable_yn": "0",
+        "start_date_time": "2018-03-06 05:07:33",
+        "end_date_time": "2018-03-21 09:26:41",
+        "purpose_of_meeting": "get proposal done",
+        "other_details": "0"
+      },
+      {
+        "meeting_id": 2,
+        "client_id": 3,
+        "meeting_outcome": "Summary",
+        "meeting_type": "Group",
+        "billable_yn": "0",
+        "start_date_time": "2018-03-16 02:24:10",
+        "end_date_time": "2018-03-21 17:57:59",
+        "purpose_of_meeting": "vote for solutions",
+        "other_details": "0"
+      },
+      {
+        "meeting_id": 3,
+        "client_id": 4,
+        "meeting_outcome": "Summary",
+        "meeting_type": "Team",
+        "billable_yn": "1",
+        "start_date_time": "2018-03-06 21:02:06",
+        "end_date_time": "2018-03-01 05:10:01",
+        "purpose_of_meeting": "get proposal done",
+        "other_details": "0"
+      },
+      {
+        "meeting_id": 4,
+        "client_id": 5,
+        "meeting_outcome": "Vote results",
+        "meeting_type": "Company",
+        "billable_yn": "1",
+        "start_date_time": "2018-03-10 05:03:46",
+        "end_date_time": "2018-02-25 23:20:12",
+        "purpose_of_meeting": "weekly report",
+        "other_details": "0"
+      },
+      {
+        "meeting_id": 5,
+        "client_id": 14,
+        "meeting_outcome": "Summary",
+        "meeting_type": "Company",
+        "billable_yn": "1",
+        "start_date_time": "2018-02-26 18:35:24",
+        "end_date_time": "2018-03-12 18:48:55",
+        "purpose_of_meeting": "weekly report",
+        "other_details": "0"
+      },
+      {
+        "meeting_id": 6,
+        "client_id": 8,
+        "meeting_outcome": "Vote results",
+        "meeting_type": "Team",
+        "billable_yn": "0",
+        "start_date_time": "2018-03-20 08:56:47",
+        "end_date_time": "2018-02-24 22:36:35",
+        "purpose_of_meeting": "weekly report",
+        "other_details": "absent staff"
+      },
+      {
+        "meeting_id": 7,
+        "client_id": 13,
+        "meeting_outcome": "Vote results",
+        "meeting_type": "Group",
+        "billable_yn": "1",
+        "start_date_time": "2018-03-01 22:20:09",
+        "end_date_time": "2018-03-21 04:24:57",
+        "purpose_of_meeting": "vote for solutions",
+        "other_details": "0"
+      },
+      {
+        "meeting_id": 8,
+        "client_id": 8,
+        "meeting_outcome": "Report",
+        "meeting_type": "Company",
+        "billable_yn": "0",
+        "start_date_time": "2018-03-16 06:38:16",
+        "end_date_time": "2018-03-20 12:24:04",
+        "purpose_of_meeting": "weekly report",
+        "other_details": "0"
+      },
+      {
+        "meeting_id": 9,
+        "client_id": 4,
+        "meeting_outcome": "Report",
+        "meeting_type": "Group",
+        "billable_yn": "1",
+        "start_date_time": "2018-03-18 15:35:54",
+        "end_date_time": "2018-03-05 13:33:21",
+        "purpose_of_meeting": "weekly report",
+        "other_details": "0"
+      },
+      {
+        "meeting_id": 10,
+        "client_id": 7,
+        "meeting_outcome": "Summary",
+        "meeting_type": "Team",
+        "billable_yn": "0",
+        "start_date_time": "2018-02-27 07:43:53",
+        "end_date_time": "2018-02-27 02:40:21",
+        "purpose_of_meeting": "vote for solutions",
+        "other_details": "0"
+      },
+      {
+        "meeting_id": 11,
+        "client_id": 6,
+        "meeting_outcome": "Summary",
+        "meeting_type": "Team",
+        "billable_yn": "1",
+        "start_date_time": "2018-03-21 19:18:39",
+        "end_date_time": "2018-03-17 15:38:01",
+        "purpose_of_meeting": "get proposal done",
+        "other_details": "0"
+      },
+      {
+        "meeting_id": 12,
+        "client_id": 10,
+        "meeting_outcome": "Summary",
+        "meeting_type": "Company",
+        "billable_yn": "0",
+        "start_date_time": "2018-03-17 09:56:49",
+        "end_date_time": "2018-03-03 21:51:07",
+        "purpose_of_meeting": "monthly report",
+        "other_details": "absent staff"
+      },
+      {
+        "meeting_id": 13,
+        "client_id": 2,
+        "meeting_outcome": "Report",
+        "meeting_type": "Team",
+        "billable_yn": "1",
+        "start_date_time": "2018-02-28 15:39:03",
+        "end_date_time": "2018-03-17 13:09:45",
+        "purpose_of_meeting": "weekly report",
+        "other_details": "0"
+      },
+      {
+        "meeting_id": 14,
+        "client_id": 2,
+        "meeting_outcome": "Vote results",
+        "meeting_type": "Group",
+        "billable_yn": "1",
+        "start_date_time": "2018-03-02 19:04:27",
+        "end_date_time": "2018-03-15 04:21:40",
+        "purpose_of_meeting": "weekly report",
+        "other_details": "0"
+      },
+      {
+        "meeting_id": 15,
+        "client_id": 2,
+        "meeting_outcome": "Vote results",
+        "meeting_type": "Company",
+        "billable_yn": "0",
+        "start_date_time": "2018-02-25 07:06:48",
+        "end_date_time": "2018-02-25 09:39:29",
+        "purpose_of_meeting": "weekly report",
+        "other_details": ""
+      }
+    ],
+    "Payments": [
+      {
+        "payment_id": 1,
+        "invoice_id": 3,
+        "payment_details": "MasterCard"
+      },
+      {
+        "payment_id": 2,
+        "invoice_id": 5,
+        "payment_details": "Visa"
+      },
+      {
+        "payment_id": 3,
+        "invoice_id": 8,
+        "payment_details": "Discover Card"
+      },
+      {
+        "payment_id": 4,
+        "invoice_id": 11,
+        "payment_details": "MasterCard"
+      },
+      {
+        "payment_id": 5,
+        "invoice_id": 12,
+        "payment_details": "Visa"
+      },
+      {
+        "payment_id": 6,
+        "invoice_id": 9,
+        "payment_details": "Visa"
+      },
+      {
+        "payment_id": 7,
+        "invoice_id": 14,
+        "payment_details": "Visa"
+      },
+      {
+        "payment_id": 8,
+        "invoice_id": 2,
+        "payment_details": "American Express"
+      },
+      {
+        "payment_id": 9,
+        "invoice_id": 8,
+        "payment_details": "Visa"
+      },
+      {
+        "payment_id": 10,
+        "invoice_id": 8,
+        "payment_details": "Visa"
+      },
+      {
+        "payment_id": 11,
+        "invoice_id": 12,
+        "payment_details": "Visa"
+      },
+      {
+        "payment_id": 12,
+        "invoice_id": 11,
+        "payment_details": "Visa"
+      },
+      {
+        "payment_id": 13,
+        "invoice_id": 2,
+        "payment_details": "MasterCard"
+      },
+      {
+        "payment_id": 14,
+        "invoice_id": 6,
+        "payment_details": "Visa"
+      },
+      {
+        "payment_id": 15,
+        "invoice_id": 3,
+        "payment_details": "Visa"
+      }
+    ],
+    "Staff": [
+      {
+        "staff_id": 1,
+        "agency_id": 6,
+        "staff_details": "Rubie"
+      },
+      {
+        "staff_id": 2,
+        "agency_id": 7,
+        "staff_details": "Sheridan"
+      },
+      {
+        "staff_id": 3,
+        "agency_id": 10,
+        "staff_details": "Annabell"
+      },
+      {
+        "staff_id": 4,
+        "agency_id": 2,
+        "staff_details": "Kendra"
+      },
+      {
+        "staff_id": 5,
+        "agency_id": 7,
+        "staff_details": "Amara"
+      },
+      {
+        "staff_id": 6,
+        "agency_id": 15,
+        "staff_details": "Lolita"
+      },
+      {
+        "staff_id": 7,
+        "agency_id": 2,
+        "staff_details": "Hailie"
+      },
+      {
+        "staff_id": 8,
+        "agency_id": 14,
+        "staff_details": "Armando"
+      },
+      {
+        "staff_id": 9,
+        "agency_id": 10,
+        "staff_details": "Elroy"
+      },
+      {
+        "staff_id": 10,
+        "agency_id": 8,
+        "staff_details": "Parker"
+      },
+      {
+        "staff_id": 11,
+        "agency_id": 11,
+        "staff_details": "Clarissa"
+      },
+      {
+        "staff_id": 12,
+        "agency_id": 5,
+        "staff_details": "Joaquin"
+      },
+      {
+        "staff_id": 13,
+        "agency_id": 14,
+        "staff_details": "Antone"
+      },
+      {
+        "staff_id": 14,
+        "agency_id": 14,
+        "staff_details": "Marques"
+      },
+      {
+        "staff_id": 15,
+        "agency_id": 15,
+        "staff_details": "Margaret"
+      }
+    ],
+    "Staff_in_Meetings": [
+      {
+        "meeting_id": 6,
+        "staff_id": 7
+      },
+      {
+        "meeting_id": 14,
+        "staff_id": 3
+      },
+      {
+        "meeting_id": 4,
+        "staff_id": 5
+      },
+      {
+        "meeting_id": 1,
+        "staff_id": 11
+      },
+      {
+        "meeting_id": 2,
+        "staff_id": 10
+      },
+      {
+        "meeting_id": 9,
+        "staff_id": 1
+      },
+      {
+        "meeting_id": 8,
+        "staff_id": 3
+      },
+      {
+        "meeting_id": 8,
+        "staff_id": 7
+      },
+      {
+        "meeting_id": 8,
+        "staff_id": 6
+      },
+      {
+        "meeting_id": 3,
+        "staff_id": 5
+      },
+      {
+        "meeting_id": 11,
+        "staff_id": 2
+      },
+      {
+        "meeting_id": 10,
+        "staff_id": 12
+      },
+      {
+        "meeting_id": 2,
+        "staff_id": 8
+      },
+      {
+        "meeting_id": 6,
+        "staff_id": 4
+      },
+      {
+        "meeting_id": 14,
+        "staff_id": 3
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_test"
+}

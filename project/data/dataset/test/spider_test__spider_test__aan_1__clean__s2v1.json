@@ -1,0 +1,1424 @@
+{
+  "name": "spider_test__spider_test__aan_1__clean__s2v1",
+  "entities": [
+    {
+      "name": "Affiliation",
+      "attributes": [
+        {
+          "name": "affiliation_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "address",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Author",
+      "attributes": [
+        {
+          "name": "author_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "email",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Author_list",
+      "attributes": [
+        {
+          "name": "paper_id",
+          "type": "varchar(25)",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "author_id",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "affiliation_id",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Citation",
+      "attributes": [
+        {
+          "name": "paper_id",
+          "type": "varchar(25)",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "cited_paper_id",
+          "type": "varchar(25)",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Paper",
+      "attributes": [
+        {
+          "name": "paper_id",
+          "type": "varchar(25)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "venue",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Author_list.affiliation_id->Affiliation.affiliation_id",
+      "from": "Author_list",
+      "from_attr": "affiliation_id",
+      "to": "Affiliation",
+      "to_attr": "affiliation_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Author_list.author_id->Author.author_id",
+      "from": "Author_list",
+      "from_attr": "author_id",
+      "to": "Author",
+      "to_attr": "author_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Author_list.paper_id->Paper.paper_id",
+      "from": "Author_list",
+      "from_attr": "paper_id",
+      "to": "Paper",
+      "to_attr": "paper_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Citation.cited_paper_id->Paper.paper_id",
+      "from": "Citation",
+      "from_attr": "cited_paper_id",
+      "to": "Paper",
+      "to_attr": "paper_id",
+      "cardinality": "1:1"
+    },
+    {
+      "name": "Citation.paper_id->Paper.paper_id",
+      "from": "Citation",
+      "from_attr": "paper_id",
+      "to": "Paper",
+      "to_attr": "paper_id",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Affiliation": [
+      {
+        "affiliation_id": 0,
+        "name": "20/20 Speech Ltd.",
+        "address": "Malvern UK"
+      },
+      {
+        "affiliation_id": 1,
+        "name": "3SOFT GmbH",
+        "address": "Erlangen Germany"
+      },
+      {
+        "affiliation_id": 2,
+        "name": "A-Life Medical, Inc.",
+        "address": "San Diego CA"
+      },
+      {
+        "affiliation_id": 3,
+        "name": "A.I. DuPont Hospital for Children",
+        "address": "Wilmington DE"
+      },
+      {
+        "affiliation_id": 4,
+        "name": "ABP Pvt. Ltd.",
+        "address": "Calcutta India"
+      },
+      {
+        "affiliation_id": 5,
+        "name": "AE Solutions",
+        "address": "Worcestershire UK"
+      },
+      {
+        "affiliation_id": 6,
+        "name": "AETHRA",
+        "address": "Ancona Italy"
+      },
+      {
+        "affiliation_id": 7,
+        "name": "AIA Information Technology Co., Ltd.",
+        "address": "Beijing China"
+      },
+      {
+        "affiliation_id": 8,
+        "name": "AOL India R&D",
+        "address": "Bangalore India"
+      },
+      {
+        "affiliation_id": 9,
+        "name": "AT&T Bell Labs",
+        "address": "Columbus OH"
+      },
+      {
+        "affiliation_id": 10,
+        "name": "AT&T Bell Labs",
+        "address": "Murray Hill NJ"
+      },
+      {
+        "affiliation_id": 11,
+        "name": "AT&T Bell Labs, Murray Hill NJ; Carleton University",
+        "address": "Ottawa ON"
+      },
+      {
+        "affiliation_id": 12,
+        "name": "AT&T Bell Labs, Murray Hill NJ; Columbia University",
+        "address": "New York NY"
+      },
+      {
+        "affiliation_id": 13,
+        "name": "AT&T Bell Labs, Murray Hill NJ; University of Toronto",
+        "address": "Toronto ON"
+      },
+      {
+        "affiliation_id": 14,
+        "name": "AT&T Bell Labs, Murray Hill NJ; University of Umea",
+        "address": "Umea Sweden"
+      },
+      {
+        "affiliation_id": 15,
+        "name": "AT&T Interactive Research",
+        "address": "Glendale CA"
+      },
+      {
+        "affiliation_id": 16,
+        "name": "AT&T Labs-Research",
+        "address": "Florham Park NJ"
+      },
+      {
+        "affiliation_id": 17,
+        "name": "AT&T Labs-Research, Florham Park NJ; University of Groningen",
+        "address": "Groningen The Netherlands"
+      },
+      {
+        "affiliation_id": 18,
+        "name": "ATG, Inc.",
+        "address": "Washington D.C."
+      },
+      {
+        "affiliation_id": 19,
+        "name": "ATP",
+        "address": "Washington D.C."
+      },
+      {
+        "affiliation_id": 20,
+        "name": "ATR Human Information Processing Research Laboratories",
+        "address": "Kyoto Japan"
+      },
+      {
+        "affiliation_id": 21,
+        "name": "ATR Intelligent Robotics and Communcations Labs",
+        "address": "Kyoto Japan"
+      },
+      {
+        "affiliation_id": 22,
+        "name": "ATR Interpreting Telecommunications Research Laboratories",
+        "address": "Kyoto Japan"
+      },
+      {
+        "affiliation_id": 23,
+        "name": "ATR Interpreting Telephony Research Laboratories",
+        "address": "Osaka Japan"
+      },
+      {
+        "affiliation_id": 24,
+        "name": "ATR Knowledge Science Laboratories",
+        "address": "Kyoto Japan"
+      },
+      {
+        "affiliation_id": 25,
+        "name": "ATR Media Information Science Labs",
+        "address": "Japan"
+      },
+      {
+        "affiliation_id": 26,
+        "name": "ATR Spoken Language Communication Research Laboratories",
+        "address": "Kyoto Japan"
+      },
+      {
+        "affiliation_id": 27,
+        "name": "ATR Spoken Language Translation Research Laboratories",
+        "address": "Kyoto Japan"
+      },
+      {
+        "affiliation_id": 28,
+        "name": "ATR Spoken Language Translation Research Laboratories, Kyoto Japan; Doshisha University",
+        "address": "Kyoto Japan"
+      },
+      {
+        "affiliation_id": 29,
+        "name": "ATR Spoken Language Translation Research Laboratories, Kyoto Japan; Kobe University",
+        "address": "Kobe Japan"
+      },
+      {
+        "affiliation_id": 30,
+        "name": "ATR Spoken Language Translation Research Laboratories, Kyoto Japan; Kyoto University",
+        "address": "Kyoto Japan"
+      },
+      {
+        "affiliation_id": 31,
+        "name": "ATR Spoken Language Translation Research Laboratories, Kyoto Japan; Waseda University",
+        "address": "Tokyo Japan"
+      },
+      {
+        "affiliation_id": 32,
+        "name": "AU-KBC Research Center",
+        "address": "Chennai India"
+      },
+      {
+        "affiliation_id": 33,
+        "name": "AWZAR Co.",
+        "address": "Yangon Myanmar"
+      },
+      {
+        "affiliation_id": 34,
+        "name": "Aalborg University",
+        "address": "Aalborg Denmark"
+      },
+      {
+        "affiliation_id": 35,
+        "name": "Abdou Moumouni University",
+        "address": "Niamey Niger"
+      },
+      {
+        "affiliation_id": 36,
+        "name": "Academia Sinica",
+        "address": "Taiwan"
+      },
+      {
+        "affiliation_id": 37,
+        "name": "Academia Sinica, Taiwan; Hong Kong Polytechnic University",
+        "address": "Hung Hom Hong Kong"
+      },
+      {
+        "affiliation_id": 38,
+        "name": "Academia Sinica, Taiwan; National Taiwan University",
+        "address": "Taipei Taiwan"
+      },
+      {
+        "affiliation_id": 39,
+        "name": "Academia Sinica, Taiwan; National Tsinghua University",
+        "address": "Hsinchu Taiwan"
+      },
+      {
+        "affiliation_id": 40,
+        "name": "Academy of Sciences of the Czech Republic",
+        "address": "Czech Republic"
+      },
+      {
+        "affiliation_id": 41,
+        "name": "Academy of Sciences of the DDR",
+        "address": "Berlin Germany"
+      },
+      {
+        "affiliation_id": 42,
+        "name": "Acadia University",
+        "address": "Wolfville NS"
+      },
+      {
+        "affiliation_id": 43,
+        "name": "Accenture Technology Labs",
+        "address": "Chicago IL"
+      },
+      {
+        "affiliation_id": 44,
+        "name": "Acheuron Hungary Ltd.",
+        "address": "Szeged Hungary"
+      },
+      {
+        "affiliation_id": 45,
+        "name": "Acorn Computers Ltd.",
+        "address": "Cambridge UK"
+      },
+      {
+        "affiliation_id": 46,
+        "name": "Adam Mickiewicz University",
+        "address": "Poznan Poland"
+      },
+      {
+        "affiliation_id": 47,
+        "name": "Addis Ababa University",
+        "address": "Ethiopia"
+      },
+      {
+        "affiliation_id": 48,
+        "name": "Addis Abada University",
+        "address": "Ethiopia"
+      },
+      {
+        "affiliation_id": 49,
+        "name": "Advanced Decision Systems",
+        "address": "Mountain View CA"
+      }
+    ],
+    "Author": [
+      {
+        "author_id": 0,
+        "name": "",
+        "email": null
+      },
+      {
+        "author_id": 1,
+        "name": "&#269",
+        "email": null
+      },
+      {
+        "author_id": 2,
+        "name": "&#353",
+        "email": null
+      },
+      {
+        "author_id": 3,
+        "name": "&#x106",
+        "email": null
+      },
+      {
+        "author_id": 4,
+        "name": "&#x107",
+        "email": null
+      },
+      {
+        "author_id": 5,
+        "name": "&#x10D",
+        "email": null
+      },
+      {
+        "author_id": 6,
+        "name": "&#x110",
+        "email": null
+      },
+      {
+        "author_id": 7,
+        "name": "&#x130",
+        "email": null
+      },
+      {
+        "author_id": 8,
+        "name": "&#x131",
+        "email": null
+      },
+      {
+        "author_id": 9,
+        "name": "&#x141",
+        "email": null
+      },
+      {
+        "author_id": 10,
+        "name": "&#x159",
+        "email": null
+      },
+      {
+        "author_id": 11,
+        "name": "&#x17D",
+        "email": null
+      },
+      {
+        "author_id": 12,
+        "name": "&#x1A1",
+        "email": null
+      },
+      {
+        "author_id": 13,
+        "name": "&#x8D",
+        "email": null
+      },
+      {
+        "author_id": 14,
+        "name": "&Aacute",
+        "email": null
+      },
+      {
+        "author_id": 15,
+        "name": "&Aring",
+        "email": null
+      },
+      {
+        "author_id": 16,
+        "name": "&Atilde",
+        "email": null
+      },
+      {
+        "author_id": 17,
+        "name": "&Auml",
+        "email": null
+      },
+      {
+        "author_id": 18,
+        "name": "&Ccaron",
+        "email": null
+      },
+      {
+        "author_id": 19,
+        "name": "&Ccedil",
+        "email": null
+      },
+      {
+        "author_id": 20,
+        "name": "&Oacute",
+        "email": null
+      },
+      {
+        "author_id": 21,
+        "name": "&Oslash",
+        "email": null
+      },
+      {
+        "author_id": 22,
+        "name": "&Otilde",
+        "email": null
+      },
+      {
+        "author_id": 23,
+        "name": "&Ouml",
+        "email": null
+      },
+      {
+        "author_id": 24,
+        "name": "&Sacute",
+        "email": null
+      },
+      {
+        "author_id": 25,
+        "name": "&Scaron",
+        "email": null
+      },
+      {
+        "author_id": 26,
+        "name": "&Scedil",
+        "email": null
+      },
+      {
+        "author_id": 27,
+        "name": "&aacute",
+        "email": null
+      },
+      {
+        "author_id": 28,
+        "name": "&auml",
+        "email": null
+      },
+      {
+        "author_id": 29,
+        "name": "&ccaron",
+        "email": null
+      },
+      {
+        "author_id": 30,
+        "name": "&cedil",
+        "email": null
+      },
+      {
+        "author_id": 31,
+        "name": "&copy",
+        "email": null
+      },
+      {
+        "author_id": 32,
+        "name": "&curren",
+        "email": null
+      },
+      {
+        "author_id": 33,
+        "name": "&frac12",
+        "email": null
+      },
+      {
+        "author_id": 34,
+        "name": "&frac14",
+        "email": null
+      },
+      {
+        "author_id": 35,
+        "name": "&frac34",
+        "email": null
+      },
+      {
+        "author_id": 36,
+        "name": "&iacute",
+        "email": null
+      },
+      {
+        "author_id": 37,
+        "name": "&iexcl",
+        "email": null
+      },
+      {
+        "author_id": 38,
+        "name": "&laquo",
+        "email": null
+      },
+      {
+        "author_id": 39,
+        "name": "&micro",
+        "email": null
+      },
+      {
+        "author_id": 40,
+        "name": "&nbsp",
+        "email": null
+      },
+      {
+        "author_id": 41,
+        "name": "&not",
+        "email": null
+      },
+      {
+        "author_id": 42,
+        "name": "&ntilde",
+        "email": null
+      },
+      {
+        "author_id": 43,
+        "name": "&ordm",
+        "email": null
+      },
+      {
+        "author_id": 44,
+        "name": "&para",
+        "email": null
+      },
+      {
+        "author_id": 45,
+        "name": "&plusmn",
+        "email": null
+      },
+      {
+        "author_id": 46,
+        "name": "&quot",
+        "email": null
+      },
+      {
+        "author_id": 47,
+        "name": "&scaron",
+        "email": null
+      },
+      {
+        "author_id": 48,
+        "name": "&sect",
+        "email": null
+      },
+      {
+        "author_id": 49,
+        "name": "&shy",
+        "email": null
+      }
+    ],
+    "Author_list": [
+      {
+        "paper_id": "D15-1001",
+        "author_id": 1233,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1001",
+        "author_id": 9573,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1001",
+        "author_id": 12785,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1002",
+        "author_id": 1194,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1002",
+        "author_id": 1824,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1002",
+        "author_id": 6512,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1002",
+        "author_id": 13588,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1003",
+        "author_id": 7131,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1003",
+        "author_id": 18526,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1004",
+        "author_id": 10343,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1004",
+        "author_id": 10720,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1004",
+        "author_id": 19147,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1005",
+        "author_id": 16550,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1005",
+        "author_id": 16999,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1006",
+        "author_id": 1985,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1006",
+        "author_id": 3845,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1006",
+        "author_id": 6363,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1006",
+        "author_id": 6996,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1006",
+        "author_id": 12427,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1007",
+        "author_id": 1973,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1007",
+        "author_id": 2663,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1007",
+        "author_id": 5823,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1007",
+        "author_id": 6853,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1007",
+        "author_id": 17865,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1007",
+        "author_id": 19912,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1007",
+        "author_id": 20152,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1008",
+        "author_id": 1105,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1008",
+        "author_id": 16730,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1009",
+        "author_id": 11221,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1009",
+        "author_id": 13654,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1009",
+        "author_id": 16954,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1009",
+        "author_id": 19899,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1009",
+        "author_id": 19918,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1010",
+        "author_id": 8407,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1010",
+        "author_id": 17700,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1010",
+        "author_id": 18043,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1010",
+        "author_id": 18046,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1011",
+        "author_id": 7384,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1011",
+        "author_id": 11425,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1011",
+        "author_id": 12885,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1012",
+        "author_id": 18863,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1012",
+        "author_id": 19655,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1012",
+        "author_id": 19989,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1013",
+        "author_id": 6263,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1014",
+        "author_id": 3025,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1014",
+        "author_id": 16488,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1015",
+        "author_id": 3261,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1015",
+        "author_id": 8882,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1015",
+        "author_id": 18769,
+        "affiliation_id": null
+      },
+      {
+        "paper_id": "D15-1016",
+        "author_id": 1266,
+        "affiliation_id": null
+      }
+    ],
+    "Citation": [
+      {
+        "paper_id": "C08-3004",
+        "cited_paper_id": "A00-1002"
+      },
+      {
+        "paper_id": "D09-1141",
+        "cited_paper_id": "A00-1002"
+      },
+      {
+        "paper_id": "D12-1027",
+        "cited_paper_id": "A00-1002"
+      },
+      {
+        "paper_id": "E06-1047",
+        "cited_paper_id": "A00-1002"
+      },
+      {
+        "paper_id": "H05-1110",
+        "cited_paper_id": "A00-1002"
+      },
+      {
+        "paper_id": "N01-1020",
+        "cited_paper_id": "A00-1002"
+      },
+      {
+        "paper_id": "N13-1036",
+        "cited_paper_id": "A00-1002"
+      },
+      {
+        "paper_id": "P13-2001",
+        "cited_paper_id": "A00-1002"
+      },
+      {
+        "paper_id": "P13-2073",
+        "cited_paper_id": "A00-1002"
+      },
+      {
+        "paper_id": "W11-2602",
+        "cited_paper_id": "A00-1002"
+      },
+      {
+        "paper_id": "W13-2702",
+        "cited_paper_id": "A00-1002"
+      },
+      {
+        "paper_id": "C10-1054",
+        "cited_paper_id": "A00-1004"
+      },
+      {
+        "paper_id": "P15-1001",
+        "cited_paper_id": "A00-1004"
+      },
+      {
+        "paper_id": "W06-1008",
+        "cited_paper_id": "A00-1004"
+      },
+      {
+        "paper_id": "W03-0704",
+        "cited_paper_id": "A00-1005"
+      },
+      {
+        "paper_id": "W03-1206",
+        "cited_paper_id": "A00-1005"
+      },
+      {
+        "paper_id": "P00-1054",
+        "cited_paper_id": "A00-1006"
+      },
+      {
+        "paper_id": "W02-0208",
+        "cited_paper_id": "A00-1007"
+      },
+      {
+        "paper_id": "W03-2128",
+        "cited_paper_id": "A00-1007"
+      },
+      {
+        "paper_id": "W08-0123",
+        "cited_paper_id": "A00-1008"
+      },
+      {
+        "paper_id": "W08-1114",
+        "cited_paper_id": "A00-1008"
+      },
+      {
+        "paper_id": "I05-5004",
+        "cited_paper_id": "A00-1009"
+      },
+      {
+        "paper_id": "W00-0505",
+        "cited_paper_id": "A00-1009"
+      },
+      {
+        "paper_id": "W01-0807",
+        "cited_paper_id": "A00-1009"
+      },
+      {
+        "paper_id": "W02-1610",
+        "cited_paper_id": "A00-1009"
+      },
+      {
+        "paper_id": "W03-1602",
+        "cited_paper_id": "A00-1009"
+      },
+      {
+        "paper_id": "H05-1078",
+        "cited_paper_id": "A00-1010"
+      },
+      {
+        "paper_id": "J02-3001",
+        "cited_paper_id": "A00-1010"
+      },
+      {
+        "paper_id": "P12-2040",
+        "cited_paper_id": "A00-1010"
+      },
+      {
+        "paper_id": "W02-0209",
+        "cited_paper_id": "A00-1010"
+      },
+      {
+        "paper_id": "C10-2133",
+        "cited_paper_id": "A00-1011"
+      },
+      {
+        "paper_id": "I05-2023",
+        "cited_paper_id": "A00-1011"
+      },
+      {
+        "paper_id": "N07-2043",
+        "cited_paper_id": "A00-1011"
+      },
+      {
+        "paper_id": "P06-2022",
+        "cited_paper_id": "A00-1011"
+      },
+      {
+        "paper_id": "P06-2094",
+        "cited_paper_id": "A00-1011"
+      },
+      {
+        "paper_id": "W02-1010",
+        "cited_paper_id": "A00-1011"
+      },
+      {
+        "paper_id": "W03-0808",
+        "cited_paper_id": "A00-1011"
+      },
+      {
+        "paper_id": "W04-0704",
+        "cited_paper_id": "A00-1011"
+      },
+      {
+        "paper_id": "N03-1029",
+        "cited_paper_id": "A00-1012"
+      },
+      {
+        "paper_id": "W02-0703",
+        "cited_paper_id": "A00-1012"
+      },
+      {
+        "paper_id": "W03-1703",
+        "cited_paper_id": "A00-1012"
+      },
+      {
+        "paper_id": "W04-3210",
+        "cited_paper_id": "A00-1012"
+      },
+      {
+        "paper_id": "A00-2027",
+        "cited_paper_id": "A00-1014"
+      },
+      {
+        "paper_id": "P03-1031",
+        "cited_paper_id": "A00-1014"
+      },
+      {
+        "paper_id": "P03-1033",
+        "cited_paper_id": "A00-1014"
+      },
+      {
+        "paper_id": "P04-1012",
+        "cited_paper_id": "A00-1014"
+      },
+      {
+        "paper_id": "W00-0310",
+        "cited_paper_id": "A00-1014"
+      },
+      {
+        "paper_id": "W00-1017",
+        "cited_paper_id": "A00-1014"
+      },
+      {
+        "paper_id": "W02-0209",
+        "cited_paper_id": "A00-1014"
+      },
+      {
+        "paper_id": "W03-2107",
+        "cited_paper_id": "A00-1014"
+      }
+    ],
+    "Paper": [
+      {
+        "paper_id": "A00-1001",
+        "title": "BusTUC - A Natural Language Bus Route Oracle",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1002",
+        "title": "Machine Translation Of Very Close Languages",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1003",
+        "title": "Cross-Language Multimedia Information Retrieval",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1004",
+        "title": "Automatic Construction Of Parallel English-Chinese Corpus For Cross-Language Information Retrieval",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1005",
+        "title": "PartsID: A Dialogue-Based System For Identifying Parts For Medical Systems",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1006",
+        "title": "Translation Using Information On Dialogue Participants",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1007",
+        "title": "Distilling Dialogues - A Method Using Natural Dialogue Corpora For Dialogue Systems Development",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1008",
+        "title": "Plan-Based Dialogue Management In A Physics Tutor",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1009",
+        "title": "A Framework For MT And Multilingual NLG Systems Based On Uniform Lexico-Structural Processing",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1010",
+        "title": "Talk'n'Travel: A Conversational System For Air Travel Planning",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1011",
+        "title": "REES: A Large-Scale Relation And Event Extraction System",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1012",
+        "title": "Experiments On Sentence Boundary Detection",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1013",
+        "title": "DP: A Detector For Presuppositions In Survey Questions",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1014",
+        "title": "MIMIC: An Adaptive Mixed Initiative Spoken Dialogue System For Information Queries",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1015",
+        "title": "Javox: A Toolkit For Building Speech-Enabled Applications",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1016",
+        "title": "A Compact Architecture For Dialogue Management Based On Scripts And Meta-Outputs",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1017",
+        "title": "A Representation For Complex And Evolving Data Dependencies In Generation",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1018",
+        "title": "An Automatic Reviser: The TransCheck System",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1019",
+        "title": "Unit Completion For A Computer-Aided Translation Typing System",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1020",
+        "title": "Multilingual Coreference Resolution",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1021",
+        "title": "Ranking Suspected Answers To Natural Language Questions Using Predictive Annotation",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1022",
+        "title": "Message Classification In The Call Center",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1023",
+        "title": "A Question Answering System Supported By Information Extraction",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1024",
+        "title": "Categorizing Unknown Words: Using Decision Trees To Identify Names And Misspellings",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1025",
+        "title": "Examining The Role Of Statistical And Linguistic Knowledge Sources In A General-Knowledge Question-Answering System",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1026",
+        "title": "Extracting Molecular Binding Relationships From Biomedical Text",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1027",
+        "title": "Compound Noun Segmentation Based On Lexical Data Extracted From Corpus",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1028",
+        "title": "Experiments With Corpus-Based LFG Specialization",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1029",
+        "title": "A Tool For Automated Revision Of Grammars For NLP Systems",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1030",
+        "title": "Aggressive Morphology For Robust Lexical Coverage",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1031",
+        "title": "TnT - A Statistical Part-Of-Speech Tagger",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1032",
+        "title": "Language Independent Morphological Analysis",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1033",
+        "title": "A Divide-And-Conquer Strategy For Shallow Parsing Of German Free Texts",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1034",
+        "title": "A Hybrid Approach For Named Entity And Sub-Type Tagging",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1035",
+        "title": "Spelling And Grammar Correction For Danish In SCARRIE",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1036",
+        "title": "Linguistic Knowledge Can Improve Information Retrieval",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1037",
+        "title": "Domain-Specific Knowledge Acquisition From Text",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1038",
+        "title": "Large-Scale Controlled Vocabulary Indexing For Named Entities",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1039",
+        "title": "Unsupervised Discovery Of Scenario-Level Patterns For Information Extraction",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1040",
+        "title": "Using Corpus-Derived Name Lists For Named Entity Recognition",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1041",
+        "title": "Answer Extraction",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1042",
+        "title": "Evaluation Of Automatically Identified Index Terms For Browsing Electronic Documents",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1043",
+        "title": "Sentence Reduction For Automatic Text Summarization",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1044",
+        "title": "Named Entity Extraction From Noisy Input: Speech And OCR",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1045",
+        "title": "Improving Testsuites Via Instrumentation",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-1046",
+        "title": "The Efficiency Of Multimodal Interaction For A Map-Based Task",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-2001",
+        "title": "Modelling Grounding And Discourse Obligations Using Update Rules",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-2002",
+        "title": "The Automatic Translation Of Discourse Structures",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-2003",
+        "title": "A Probabilistic Genre-Independent Model Of Pronominalization",
+        "venue": "NAACL",
+        "year": 2000
+      },
+      {
+        "paper_id": "A00-2004",
+        "title": "Advances In Domain Independent Linear Text Segmentation",
+        "venue": "NAACL",
+        "year": 2000
+      }
+    ]
+  },
+  "data_truncated": [
+    "Affiliation",
+    "Author",
+    "Author_list",
+    "Citation",
+    "Paper"
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "name": "spider_train_dev__spider_train_dev__music_2__clean__s1v0",
+  "entities": [
+    {
+      "name": "Albums",
+      "attributes": [
+        {
+          "name": "AId",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Year",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Label",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Band",
+      "attributes": [
+        {
+          "name": "Id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "Firstname",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Lastname",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Instruments",
+      "attributes": [
+        {
+          "name": "SongId",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "BandmateId",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Instrument",
+          "type": "text",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Performance",
+      "attributes": [
+        {
+          "name": "SongId",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Bandmate",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "StagePosition",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Songs",
+      "attributes": [
+        {
+          "name": "SongId",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Title",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Tracklists",
+      "attributes": [
+        {
+          "name": "AlbumId",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Position",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "SongId",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Vocals",
+      "attributes": [
+        {
+          "name": "SongId",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Bandmate",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Instruments.BandmateId->Band.Id",
+      "from": "Instruments",
+      "from_attr": "BandmateId",
+      "to": "Band",
+      "to_attr": "Id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Instruments.SongId->Songs.SongId",
+      "from": "Instruments",
+      "from_attr": "SongId",
+      "to": "Songs",
+      "to_attr": "SongId",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Performance.Bandmate->Band.Id",
+      "from": "Performance",
+      "from_attr": "Bandmate",
+      "to": "Band",
+      "to_attr": "Id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Performance.SongId->Songs.SongId",
+      "from": "Performance",
+      "from_attr": "SongId",
+      "to": "Songs",
+      "to_attr": "SongId",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Tracklists.AlbumId->Albums.AId",
+      "from": "Tracklists",
+      "from_attr": "AlbumId",
+      "to": "Albums",
+      "to_attr": "AId",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Tracklists.SongId->Songs.SongId",
+      "from": "Tracklists",
+      "from_attr": "SongId",
+      "to": "Songs",
+      "to_attr": "SongId",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Vocals.Bandmate->Band.Id",
+      "from": "Vocals",
+      "from_attr": "Bandmate",
+      "to": "Band",
+      "to_attr": "Id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Vocals.SongId->Songs.SongId",
+      "from": "Vocals",
+      "from_attr": "SongId",
+      "to": "Songs",
+      "to_attr": "SongId",
+      "cardinality": "N:1"
+    }
+  ]
+}

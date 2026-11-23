@@ -1,0 +1,469 @@
+{
+  "name": "car_racing",
+  "entities": [
+    {
+      "name": "country",
+      "attributes": [
+        {
+          "name": "Country_Id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Capital",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Official_native_language",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Regoin",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "driver",
+      "attributes": [
+        {
+          "name": "Driver_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Driver",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Country",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Age",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Car_#",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Make",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Points",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Laps",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Winnings",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "team",
+      "attributes": [
+        {
+          "name": "Team_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Team",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Make",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Manager",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Sponsor",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Car_Owner",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "team_driver",
+      "attributes": [
+        {
+          "name": "Team_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Driver_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "driver.Country->country.Country_ID",
+      "from": "driver",
+      "from_attr": "Country",
+      "to": "country",
+      "to_attr": "Country_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "team_driver.Driver_ID->driver.Driver_ID",
+      "from": "team_driver",
+      "from_attr": "Driver_ID",
+      "to": "driver",
+      "to_attr": "Driver_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "team_driver.Team_ID->team.Team_ID",
+      "from": "team_driver",
+      "from_attr": "Team_ID",
+      "to": "team",
+      "to_attr": "Team_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "country": [
+      {
+        "Country_Id": 1,
+        "Country": "Japan",
+        "Capital": "Tokyo",
+        "Official_native_language": "Japanese",
+        "Regoin": "Asia"
+      },
+      {
+        "Country_Id": 2,
+        "Country": "USA",
+        "Capital": "Washington",
+        "Official_native_language": "English",
+        "Regoin": "North America"
+      },
+      {
+        "Country_Id": 6,
+        "Country": "Britain",
+        "Capital": "London",
+        "Official_native_language": "British English",
+        "Regoin": "Europe"
+      },
+      {
+        "Country_Id": 3,
+        "Country": "China",
+        "Capital": "Beijing",
+        "Official_native_language": "Chinese",
+        "Regoin": "Asia"
+      },
+      {
+        "Country_Id": 4,
+        "Country": "Ireland",
+        "Capital": "Dublin",
+        "Official_native_language": "Irish English",
+        "Regoin": "Europe"
+      },
+      {
+        "Country_Id": 5,
+        "Country": "Isle of Man",
+        "Capital": "Douglas",
+        "Official_native_language": "English Manx",
+        "Regoin": "Europe"
+      }
+    ],
+    "driver": [
+      {
+        "Driver_ID": 1,
+        "Driver": "Kasey Kahne",
+        "Country": 2,
+        "Age": 23,
+        "Car_#": 9.0,
+        "Make": "Dodge",
+        "Points": "185",
+        "Laps": 334.0,
+        "Winnings": "$530,164"
+      },
+      {
+        "Driver_ID": 2,
+        "Driver": "Matt Kenseth",
+        "Country": 2,
+        "Age": 21,
+        "Car_#": 17.0,
+        "Make": "Ford",
+        "Points": "175",
+        "Laps": 334.0,
+        "Winnings": "$362,491"
+      },
+      {
+        "Driver_ID": 3,
+        "Driver": "Tony Stewart",
+        "Country": 2,
+        "Age": 19,
+        "Car_#": 20.0,
+        "Make": "Chevrolet",
+        "Points": "175",
+        "Laps": 334.0,
+        "Winnings": "$286,386"
+      },
+      {
+        "Driver_ID": 4,
+        "Driver": "Denny Hamlin *",
+        "Country": 2,
+        "Age": 25,
+        "Car_#": 11.0,
+        "Make": "Chevrolet",
+        "Points": "165",
+        "Laps": 334.0,
+        "Winnings": "$208,500"
+      },
+      {
+        "Driver_ID": 5,
+        "Driver": "Kevin Li",
+        "Country": 3,
+        "Age": 23,
+        "Car_#": 29.0,
+        "Make": "Chevrolet",
+        "Points": "160",
+        "Laps": 334.0,
+        "Winnings": "$204,511"
+      },
+      {
+        "Driver_ID": 6,
+        "Driver": "Jeff Chen",
+        "Country": 3,
+        "Age": 25,
+        "Car_#": 31.0,
+        "Make": "Chevrolet",
+        "Points": "150",
+        "Laps": 334.0,
+        "Winnings": "$172,220"
+      },
+      {
+        "Driver_ID": 7,
+        "Driver": "Scott Riggs",
+        "Country": 1,
+        "Age": 22,
+        "Car_#": 10.0,
+        "Make": "Dodge",
+        "Points": "146",
+        "Laps": 334.0,
+        "Winnings": "$133,850"
+      },
+      {
+        "Driver_ID": 8,
+        "Driver": "Mali Lu Jr. *",
+        "Country": 3,
+        "Age": 29,
+        "Car_#": 1.0,
+        "Make": "Chevrolet",
+        "Points": "147",
+        "Laps": 334.0,
+        "Winnings": "$156,608"
+      },
+      {
+        "Driver_ID": 9,
+        "Driver": "Mark Martin",
+        "Country": 5,
+        "Age": 21,
+        "Car_#": 6.0,
+        "Make": "Ford",
+        "Points": "143",
+        "Laps": 334.0,
+        "Winnings": "$151,850"
+      },
+      {
+        "Driver_ID": 10,
+        "Driver": "Bobby Labonte",
+        "Country": 4,
+        "Age": 25,
+        "Car_#": 43.0,
+        "Make": "Dodge",
+        "Points": "134",
+        "Laps": 334.0,
+        "Winnings": "$164,211"
+      }
+    ],
+    "team": [
+      {
+        "Team_ID": 1,
+        "Team": "Arrington Racing",
+        "Make": "Chrysler Imperial",
+        "Manager": "Buddy Arrington",
+        "Sponsor": "Arrington Racing",
+        "Car_Owner": "Buddy Arrington"
+      },
+      {
+        "Team_ID": 2,
+        "Team": "Benfield Racing",
+        "Make": "Buick Regal",
+        "Manager": "Joe Ruttman",
+        "Sponsor": "Levi Garrett",
+        "Car_Owner": "Ron Benfield"
+      },
+      {
+        "Team_ID": 3,
+        "Team": "Blue Max Racing",
+        "Make": "Pontiac Grand Prix",
+        "Manager": "Tim Richmond",
+        "Sponsor": "Old Milwaukee",
+        "Car_Owner": "Raymond Beadle"
+      },
+      {
+        "Team_ID": 4,
+        "Team": "Bobby Hawkins Racing",
+        "Make": "Chevrolet Monte Carlo",
+        "Manager": "David Pearson",
+        "Sponsor": "Chattanooga Chew",
+        "Car_Owner": "Bobby Hawkins"
+      },
+      {
+        "Team_ID": 5,
+        "Team": "Bud Moore Engineering",
+        "Make": "Ford Thunderbird",
+        "Manager": "Dale Earnhardt",
+        "Sponsor": "Wrangler Jeans",
+        "Car_Owner": "Bud Moore"
+      },
+      {
+        "Team_ID": 6,
+        "Team": "Cliff Stewart Racing",
+        "Make": "Pontiac Grand Prix",
+        "Manager": "Geoff Bodine",
+        "Sponsor": "Gatorade",
+        "Car_Owner": "Cliff Stewart"
+      },
+      {
+        "Team_ID": 7,
+        "Team": "DiGard Motorsports",
+        "Make": "Buick Regal",
+        "Manager": "Bobby Allison",
+        "Sponsor": "Miller American",
+        "Car_Owner": "Bill Gardner"
+      },
+      {
+        "Team_ID": 8,
+        "Team": "Donlavey Racing",
+        "Make": "Ford Thunderbird",
+        "Manager": "Dick Brooks",
+        "Sponsor": "Chameleon Sunglasses",
+        "Car_Owner": "Junie Donlavey"
+      },
+      {
+        "Team_ID": 9,
+        "Team": "Ellington Racing",
+        "Make": "Chevrolet Monte Carlo",
+        "Manager": "Lake Speed",
+        "Sponsor": "UNO / Bull Frog Knits",
+        "Car_Owner": "Hoss Ellington"
+      },
+      {
+        "Team_ID": 10,
+        "Team": "Hagan Racing",
+        "Make": "Chevrolet Monte Carlo",
+        "Manager": "Terry Labonte",
+        "Sponsor": "Budweiser",
+        "Car_Owner": "Billy Hagan"
+      },
+      {
+        "Team_ID": 11,
+        "Team": "Hamby Motorsports",
+        "Make": "Pontiac Grand Prix",
+        "Manager": "Sterling Marlin (R)",
+        "Sponsor": "Hesco Exhaust Systems",
+        "Car_Owner": "Roger Hamby"
+      },
+      {
+        "Team_ID": 12,
+        "Team": "Henderson Motorsports",
+        "Make": "Chevrolet Monte Carlo Buick Regal",
+        "Manager": "Ronnie Hopkins (R)",
+        "Sponsor": "Food Country USA",
+        "Car_Owner": "Charlie Henderson"
+      }
+    ],
+    "team_driver": [
+      {
+        "Team_ID": 1,
+        "Driver_ID": 1
+      },
+      {
+        "Team_ID": 2,
+        "Driver_ID": 3
+      },
+      {
+        "Team_ID": 1,
+        "Driver_ID": 5
+      },
+      {
+        "Team_ID": 5,
+        "Driver_ID": 4
+      },
+      {
+        "Team_ID": 1,
+        "Driver_ID": 9
+      },
+      {
+        "Team_ID": 1,
+        "Driver_ID": 10
+      },
+      {
+        "Team_ID": 10,
+        "Driver_ID": 7
+      },
+      {
+        "Team_ID": 9,
+        "Driver_ID": 6
+      },
+      {
+        "Team_ID": 1,
+        "Driver_ID": 2
+      },
+      {
+        "Team_ID": 1,
+        "Driver_ID": 8
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_test"
+}

@@ -1,0 +1,266 @@
+{
+  "name": "spider_test__spider_test__scholar__clean__s2v1",
+  "entities": [
+    {
+      "name": "author",
+      "attributes": [
+        {
+          "name": "authorId",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "authorName",
+          "type": "varchar(50)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "cite",
+      "attributes": [
+        {
+          "name": "citingPaperId",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "citedPaperId",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "dataset",
+      "attributes": [
+        {
+          "name": "datasetId",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "datasetName",
+          "type": "varchar(50)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "journal",
+      "attributes": [
+        {
+          "name": "journalId",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "journalName",
+          "type": "varchar(100)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "keyphrase",
+      "attributes": [
+        {
+          "name": "keyphraseId",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "keyphraseName",
+          "type": "varchar(50)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "paper",
+      "attributes": [
+        {
+          "name": "paperId",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "varchar(300)",
+          "nullable": true
+        },
+        {
+          "name": "venueId",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "numCiting",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "numCitedBy",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "journalId",
+          "type": "varchar",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "paperDataset",
+      "attributes": [
+        {
+          "name": "paperId",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "datasetId",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "paperKeyphrase",
+      "attributes": [
+        {
+          "name": "paperId",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "keyphraseId",
+          "type": "varchar",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "venue",
+      "attributes": [
+        {
+          "name": "venueId",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "venueName",
+          "type": "varchar(100)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "writes",
+      "attributes": [
+        {
+          "name": "paperId",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "authorId",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "cite.citingPaperId->paper.paperId",
+      "from": "cite",
+      "from_attr": "citingPaperId",
+      "to": "paper",
+      "to_attr": "paperId",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "cite.citedPaperId->paper.paperId",
+      "from": "cite",
+      "from_attr": "citedPaperId",
+      "to": "paper",
+      "to_attr": "paperId",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "paper.venueId->venue.venueId",
+      "from": "paper",
+      "from_attr": "venueId",
+      "to": "venue",
+      "to_attr": "venueId",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "paper.journalId->journal.journalId",
+      "from": "paper",
+      "from_attr": "journalId",
+      "to": "journal",
+      "to_attr": "journalId",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "paperKeyphrase.keyphraseId->keyphrase.keyphraseId",
+      "from": "paperKeyphrase",
+      "from_attr": "keyphraseId",
+      "to": "keyphrase",
+      "to_attr": "keyphraseId",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "paperKeyphrase.paperId->paper.paperId",
+      "from": "paperKeyphrase",
+      "from_attr": "paperId",
+      "to": "paper",
+      "to_attr": "paperId",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "writes.authorId->author.authorId",
+      "from": "writes",
+      "from_attr": "authorId",
+      "to": "author",
+      "to_attr": "authorId",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "writes.paperId->paper.paperId",
+      "from": "writes",
+      "from_attr": "paperId",
+      "to": "paper",
+      "to_attr": "paperId",
+      "cardinality": "N:1"
+    }
+  ]
+}

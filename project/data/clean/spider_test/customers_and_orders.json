@@ -1,0 +1,668 @@
+{
+  "name": "customers_and_orders",
+  "entities": [
+    {
+      "name": "Addresses",
+      "attributes": [
+        {
+          "name": "address_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "address_details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Customer_Orders",
+      "attributes": [
+        {
+          "name": "order_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "order_date",
+          "type": "datetime",
+          "nullable": false
+        },
+        {
+          "name": "order_status_code",
+          "type": "varchar(15)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "address_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "payment_method_code",
+          "type": "varchar(15)",
+          "nullable": true
+        },
+        {
+          "name": "customer_number",
+          "type": "varchar(20)",
+          "nullable": true
+        },
+        {
+          "name": "customer_name",
+          "type": "varchar(80)",
+          "nullable": true
+        },
+        {
+          "name": "customer_address",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "customer_phone",
+          "type": "varchar(80)",
+          "nullable": true
+        },
+        {
+          "name": "customer_email",
+          "type": "varchar(80)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Order_Items",
+      "attributes": [
+        {
+          "name": "order_item_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "order_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "product_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "order_quantity",
+          "type": "varchar(80)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "product_type_code",
+          "type": "varchar(15)",
+          "nullable": true
+        },
+        {
+          "name": "product_name",
+          "type": "varchar(80)",
+          "nullable": true
+        },
+        {
+          "name": "product_price",
+          "type": "double",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Customer_Orders.customer_id->Customers.customer_id",
+      "from": "Customer_Orders",
+      "from_attr": "customer_id",
+      "to": "Customers",
+      "to_attr": "customer_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Order_Items.product_id->Products.product_id",
+      "from": "Order_Items",
+      "from_attr": "product_id",
+      "to": "Products",
+      "to_attr": "product_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Order_Items.order_id->Customer_Orders.order_id",
+      "from": "Order_Items",
+      "from_attr": "order_id",
+      "to": "Customer_Orders",
+      "to_attr": "order_id",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Addresses": [
+      {
+        "address_id": 1,
+        "address_details": "2632 Ofelia Stream Apt. 537\nRueckerborough, NV 78430-4096"
+      },
+      {
+        "address_id": 2,
+        "address_details": "481 Tyrique Junction\nWest Kali, UT 16070-1379"
+      },
+      {
+        "address_id": 3,
+        "address_details": "4363 Otilia Hill\nLandenshire, ND 45637"
+      },
+      {
+        "address_id": 4,
+        "address_details": "1734 Klocko Views Suite 840\nSchusterfort, WY 34067-3366"
+      },
+      {
+        "address_id": 5,
+        "address_details": "001 Eliza Ferry Suite 929\nSchillerfurt, WI 60335-2125"
+      },
+      {
+        "address_id": 6,
+        "address_details": "8013 O'Keefe Harbors\nNew Baronview, AR 57984"
+      },
+      {
+        "address_id": 7,
+        "address_details": "50445 Gerhold Springs\nJaleelstad, IL 16333-3222"
+      },
+      {
+        "address_id": 8,
+        "address_details": "13460 Rylee Green\nSouth Domenicamouth, NM 36408-2902"
+      },
+      {
+        "address_id": 9,
+        "address_details": "59479 Eladio Cliff\nWymanside, PA 69696-5826"
+      },
+      {
+        "address_id": 10,
+        "address_details": "4959 Dixie Oval\nNorth Timothyberg, OK 88659"
+      },
+      {
+        "address_id": 11,
+        "address_details": "80770 Borer Square\nLillianaborough, NE 46012-9033"
+      },
+      {
+        "address_id": 12,
+        "address_details": "83114 Vanessa Mountains Suite 788\nNorth Kara, CA 25470-9357"
+      },
+      {
+        "address_id": 13,
+        "address_details": "078 Jameson Avenue\nCyrusberg, MN 88459-2009"
+      },
+      {
+        "address_id": 14,
+        "address_details": "0335 Ferne Dale\nEast Lura, AZ 62151-8685"
+      },
+      {
+        "address_id": 15,
+        "address_details": "140 Norene Ford\nPort Buddymouth, MA 08157-7414"
+      }
+    ],
+    "Customer_Orders": [
+      {
+        "order_id": 1,
+        "customer_id": 12,
+        "order_date": "2016-05-14 22:08:41",
+        "order_status_code": "Part"
+      },
+      {
+        "order_id": 2,
+        "customer_id": 3,
+        "order_date": "1991-02-26 11:32:39",
+        "order_status_code": "Part"
+      },
+      {
+        "order_id": 3,
+        "customer_id": 3,
+        "order_date": "2000-06-26 05:17:11",
+        "order_status_code": "Part"
+      },
+      {
+        "order_id": 4,
+        "customer_id": 1,
+        "order_date": "1987-06-28 09:12:32",
+        "order_status_code": "Completed"
+      },
+      {
+        "order_id": 5,
+        "customer_id": 15,
+        "order_date": "1994-12-17 22:49:09",
+        "order_status_code": "Completed"
+      },
+      {
+        "order_id": 6,
+        "customer_id": 13,
+        "order_date": "1978-09-08 23:31:23",
+        "order_status_code": "Part"
+      },
+      {
+        "order_id": 7,
+        "customer_id": 15,
+        "order_date": "2009-11-20 18:18:29",
+        "order_status_code": "Completed"
+      },
+      {
+        "order_id": 8,
+        "customer_id": 9,
+        "order_date": "1994-02-07 07:27:57",
+        "order_status_code": "Part"
+      },
+      {
+        "order_id": 9,
+        "customer_id": 5,
+        "order_date": "2007-11-23 04:32:19",
+        "order_status_code": "Completed"
+      },
+      {
+        "order_id": 10,
+        "customer_id": 14,
+        "order_date": "1986-01-30 15:27:58",
+        "order_status_code": "Part"
+      },
+      {
+        "order_id": 11,
+        "customer_id": 8,
+        "order_date": "2005-11-10 16:19:29",
+        "order_status_code": "Part"
+      },
+      {
+        "order_id": 12,
+        "customer_id": 13,
+        "order_date": "2016-03-01 07:51:02",
+        "order_status_code": "Part"
+      },
+      {
+        "order_id": 13,
+        "customer_id": 4,
+        "order_date": "2016-02-19 18:07:06",
+        "order_status_code": "Completed"
+      },
+      {
+        "order_id": 14,
+        "customer_id": 12,
+        "order_date": "2013-08-10 03:01:33",
+        "order_status_code": "Completed"
+      },
+      {
+        "order_id": 15,
+        "customer_id": 14,
+        "order_date": "1993-11-03 13:47:02",
+        "order_status_code": "Part"
+      }
+    ],
+    "Customers": [
+      {
+        "customer_id": 1,
+        "address_id": 9,
+        "payment_method_code": "Credit Card",
+        "customer_number": "601",
+        "customer_name": "Jeromy",
+        "customer_address": "422 Bode Mount Apt. 688",
+        "customer_phone": "1-968-453-3485",
+        "customer_email": "everett.kautzer@example.com"
+      },
+      {
+        "customer_id": 2,
+        "address_id": 8,
+        "payment_method_code": "Credit Card",
+        "customer_number": "920",
+        "customer_name": "Edmond",
+        "customer_address": "0965 Dickens Springs",
+        "customer_phone": "+92(8)6677749570",
+        "customer_email": "maegan54@example.net"
+      },
+      {
+        "customer_id": 3,
+        "address_id": 3,
+        "payment_method_code": "Credit Card",
+        "customer_number": "990",
+        "customer_name": "Twila",
+        "customer_address": "878 Joy Fields Apt. 366",
+        "customer_phone": "(291)441-3432",
+        "customer_email": "dedric.bailey@example.org"
+      },
+      {
+        "customer_id": 4,
+        "address_id": 11,
+        "payment_method_code": "Credit Card",
+        "customer_number": "037",
+        "customer_name": "Madelynn",
+        "customer_address": "9128 Berry Mountains Suite 608",
+        "customer_phone": "1-909-419-5704x7658",
+        "customer_email": "white.barney@example.net"
+      },
+      {
+        "customer_id": 5,
+        "address_id": 7,
+        "payment_method_code": "Credit Card",
+        "customer_number": "949",
+        "customer_name": "Nya",
+        "customer_address": "689 Wilkinson Coves Apt. 107",
+        "customer_phone": "739-333-7916",
+        "customer_email": "eldred44@example.net"
+      },
+      {
+        "customer_id": 6,
+        "address_id": 1,
+        "payment_method_code": "Credit Card",
+        "customer_number": "892",
+        "customer_name": "Kenna",
+        "customer_address": "5425 Vern Rue Suite 490",
+        "customer_phone": "804-701-9307",
+        "customer_email": "thomas67@example.org"
+      },
+      {
+        "customer_id": 7,
+        "address_id": 10,
+        "payment_method_code": "Credit Card",
+        "customer_number": "707",
+        "customer_name": "Katrina",
+        "customer_address": "73546 Gaylord Harbors Suite 881",
+        "customer_phone": "239.351.4998x35742",
+        "customer_email": "hoyt80@example.org"
+      },
+      {
+        "customer_id": 8,
+        "address_id": 9,
+        "payment_method_code": "Credit Card",
+        "customer_number": "979",
+        "customer_name": "Jaylan",
+        "customer_address": "76957 Kohler Via Suite 315",
+        "customer_phone": "+10(8)9243074470",
+        "customer_email": "penelope.koepp@example.com"
+      },
+      {
+        "customer_id": 9,
+        "address_id": 7,
+        "payment_method_code": "Credit Card",
+        "customer_number": "025",
+        "customer_name": "Jeremie",
+        "customer_address": "97464 Greenholt Tunnel",
+        "customer_phone": "1-766-484-5984x4558",
+        "customer_email": "kuhn.mable@example.org"
+      },
+      {
+        "customer_id": 10,
+        "address_id": 9,
+        "payment_method_code": "Direct Debit",
+        "customer_number": "319",
+        "customer_name": "Lenny",
+        "customer_address": "869 Anastasia Knoll Apt. 100",
+        "customer_phone": "457.149.5849",
+        "customer_email": "brooks08@example.org"
+      },
+      {
+        "customer_id": 11,
+        "address_id": 2,
+        "payment_method_code": "Direct Debit",
+        "customer_number": "102",
+        "customer_name": "Gunner",
+        "customer_address": "44535 Lisette Valleys Apt. 520",
+        "customer_phone": "09657208451",
+        "customer_email": "katelynn81@example.net"
+      },
+      {
+        "customer_id": 12,
+        "address_id": 13,
+        "payment_method_code": "Credit Card",
+        "customer_number": "759",
+        "customer_name": "Abe",
+        "customer_address": "022 Turner Shore Suite 221",
+        "customer_phone": "+96(9)6593071847",
+        "customer_email": "floyd.boyer@example.net"
+      },
+      {
+        "customer_id": 13,
+        "address_id": 1,
+        "payment_method_code": "Direct Debit",
+        "customer_number": "769",
+        "customer_name": "Kennith",
+        "customer_address": "047 Lang Island Apt. 977",
+        "customer_phone": "100-037-1493x19148",
+        "customer_email": "tromp.maye@example.net"
+      },
+      {
+        "customer_id": 14,
+        "address_id": 2,
+        "payment_method_code": "Credit Card",
+        "customer_number": "431",
+        "customer_name": "Mittie",
+        "customer_address": "31742 Grant Plain Suite 093",
+        "customer_phone": "+22(4)3215644293",
+        "customer_email": "daniel.hilma@example.net"
+      },
+      {
+        "customer_id": 15,
+        "address_id": 15,
+        "payment_method_code": "Direct Debit",
+        "customer_number": "202",
+        "customer_name": "Alexandrine",
+        "customer_address": "85441 Frieda Skyway",
+        "customer_phone": "183.800.7178x7079",
+        "customer_email": "marguerite93@example.net"
+      }
+    ],
+    "Order_Items": [
+      {
+        "order_item_id": 1,
+        "order_id": 8,
+        "product_id": 13,
+        "order_quantity": "2"
+      },
+      {
+        "order_item_id": 2,
+        "order_id": 1,
+        "product_id": 10,
+        "order_quantity": "2"
+      },
+      {
+        "order_item_id": 3,
+        "order_id": 13,
+        "product_id": 11,
+        "order_quantity": "4"
+      },
+      {
+        "order_item_id": 4,
+        "order_id": 8,
+        "product_id": 1,
+        "order_quantity": "7"
+      },
+      {
+        "order_item_id": 5,
+        "order_id": 2,
+        "product_id": 7,
+        "order_quantity": "7"
+      },
+      {
+        "order_item_id": 6,
+        "order_id": 5,
+        "product_id": 5,
+        "order_quantity": "4"
+      },
+      {
+        "order_item_id": 7,
+        "order_id": 14,
+        "product_id": 2,
+        "order_quantity": "1"
+      },
+      {
+        "order_item_id": 8,
+        "order_id": 1,
+        "product_id": 1,
+        "order_quantity": "9"
+      },
+      {
+        "order_item_id": 9,
+        "order_id": 2,
+        "product_id": 8,
+        "order_quantity": "7"
+      },
+      {
+        "order_item_id": 10,
+        "order_id": 6,
+        "product_id": 4,
+        "order_quantity": "7"
+      },
+      {
+        "order_item_id": 11,
+        "order_id": 12,
+        "product_id": 15,
+        "order_quantity": "7"
+      },
+      {
+        "order_item_id": 12,
+        "order_id": 1,
+        "product_id": 12,
+        "order_quantity": "8"
+      },
+      {
+        "order_item_id": 13,
+        "order_id": 8,
+        "product_id": 4,
+        "order_quantity": "5"
+      },
+      {
+        "order_item_id": 14,
+        "order_id": 8,
+        "product_id": 15,
+        "order_quantity": "1"
+      },
+      {
+        "order_item_id": 15,
+        "order_id": 1,
+        "product_id": 12,
+        "order_quantity": "7"
+      }
+    ],
+    "Products": [
+      {
+        "product_id": 1,
+        "product_type_code": "Hardware",
+        "product_name": "Monitor",
+        "product_price": 2084.944172129
+      },
+      {
+        "product_id": 2,
+        "product_type_code": "Clothes",
+        "product_name": "Topping",
+        "product_price": 26045678.098468
+      },
+      {
+        "product_id": 3,
+        "product_type_code": "Clothes",
+        "product_name": "Black Jeans",
+        "product_price": 7312007.4430563
+      },
+      {
+        "product_id": 4,
+        "product_type_code": "Clothes",
+        "product_name": "Blue Jeans",
+        "product_price": 473.92262166875
+      },
+      {
+        "product_id": 5,
+        "product_type_code": "Clothes",
+        "product_name": "Yellow Jeans",
+        "product_price": 34529451.515631
+      },
+      {
+        "product_id": 6,
+        "product_type_code": "Clothes",
+        "product_name": "Gray Jeans",
+        "product_price": 6897489.4162472
+      },
+      {
+        "product_id": 7,
+        "product_type_code": "Hardware",
+        "product_name": "Mouse",
+        "product_price": 196066792.36835
+      },
+      {
+        "product_id": 8,
+        "product_type_code": "Clothes",
+        "product_name": "White Topping",
+        "product_price": 705.9133468689
+      },
+      {
+        "product_id": 9,
+        "product_type_code": "Hardware",
+        "product_name": "Keyboard",
+        "product_price": 495.99319506948
+      },
+      {
+        "product_id": 10,
+        "product_type_code": "Hardware",
+        "product_name": "Drive",
+        "product_price": 37993003.400391
+      },
+      {
+        "product_id": 11,
+        "product_type_code": "Clothes",
+        "product_name": "Purple Topping",
+        "product_price": 7194641.5117043
+      },
+      {
+        "product_id": 12,
+        "product_type_code": "Clothes",
+        "product_name": "Black Topping",
+        "product_price": 201509245.10256
+      },
+      {
+        "product_id": 13,
+        "product_type_code": "Clothes",
+        "product_name": "Yellow Topping",
+        "product_price": 840.34678227843
+      },
+      {
+        "product_id": 14,
+        "product_type_code": "Hardware",
+        "product_name": "DVD",
+        "product_price": 870.50471411809
+      },
+      {
+        "product_id": 15,
+        "product_type_code": "Clothes",
+        "product_name": "Blue Topping",
+        "product_price": 2825.6814780336
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_test"
+}

@@ -1,0 +1,1107 @@
+{
+  "name": "solvency_ii",
+  "entities": [
+    {
+      "name": "Addresses",
+      "attributes": [
+        {
+          "name": "Address_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "address_details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Agreements",
+      "attributes": [
+        {
+          "name": "Document_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Event_ID",
+          "type": "integer",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Assets",
+      "attributes": [
+        {
+          "name": "Asset_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Assets_in_Events",
+      "attributes": [
+        {
+          "name": "Asset_ID",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Event_ID",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Channels",
+      "attributes": [
+        {
+          "name": "Channel_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "attributes": [
+        {
+          "name": "Event_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Address_ID",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Channel_ID",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "Event_Type_Code",
+          "type": "char(15)",
+          "nullable": true
+        },
+        {
+          "name": "Finance_ID",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "Location_ID",
+          "type": "integer",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Finances",
+      "attributes": [
+        {
+          "name": "Finance_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Locations",
+      "attributes": [
+        {
+          "name": "Location_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Other_Details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Parties",
+      "attributes": [
+        {
+          "name": "Party_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Party_Details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Parties_in_Events",
+      "attributes": [
+        {
+          "name": "Party_ID",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Event_ID",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Role_Code",
+          "type": "char(15)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "attributes": [
+        {
+          "name": "Product_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Product_Type_Code",
+          "type": "char(15)",
+          "nullable": true
+        },
+        {
+          "name": "Product_Name",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "Product_Price",
+          "type": "decimal(20,4)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Products_in_Events",
+      "attributes": [
+        {
+          "name": "Product_in_Event_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Event_ID",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "Product_ID",
+          "type": "integer",
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Agreements.Event_ID->Events.Event_ID",
+      "from": "Agreements",
+      "from_attr": "Event_ID",
+      "to": "Events",
+      "to_attr": "Event_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Assets_in_Events.Event_ID->Events.Event_ID",
+      "from": "Assets_in_Events",
+      "from_attr": "Event_ID",
+      "to": "Events",
+      "to_attr": "Event_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Assets_in_Events.Event_ID->Events.Event_ID",
+      "from": "Assets_in_Events",
+      "from_attr": "Event_ID",
+      "to": "Events",
+      "to_attr": "Event_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Events.Finance_ID->Finances.Finance_ID",
+      "from": "Events",
+      "from_attr": "Finance_ID",
+      "to": "Finances",
+      "to_attr": "Finance_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Events.Address_ID->Addresses.Address_ID",
+      "from": "Events",
+      "from_attr": "Address_ID",
+      "to": "Addresses",
+      "to_attr": "Address_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Events.Location_ID->Locations.Location_ID",
+      "from": "Events",
+      "from_attr": "Location_ID",
+      "to": "Locations",
+      "to_attr": "Location_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Parties_in_Events.Event_ID->Events.Event_ID",
+      "from": "Parties_in_Events",
+      "from_attr": "Event_ID",
+      "to": "Events",
+      "to_attr": "Event_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Parties_in_Events.Party_ID->Parties.Party_ID",
+      "from": "Parties_in_Events",
+      "from_attr": "Party_ID",
+      "to": "Parties",
+      "to_attr": "Party_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Products_in_Events.Product_ID->Products.Product_ID",
+      "from": "Products_in_Events",
+      "from_attr": "Product_ID",
+      "to": "Products",
+      "to_attr": "Product_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Products_in_Events.Event_ID->Events.Event_ID",
+      "from": "Products_in_Events",
+      "from_attr": "Event_ID",
+      "to": "Events",
+      "to_attr": "Event_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Addresses": [
+      {
+        "Address_ID": 1,
+        "address_details": "465 Emely Bypass\nWest Mafalda, CO 23309"
+      },
+      {
+        "Address_ID": 2,
+        "address_details": "669 Carter Trafficway\nPort Delbert, OK 66249"
+      },
+      {
+        "Address_ID": 3,
+        "address_details": "38247 Ernser Gateway Suite 442\nBogisichland, VT 71460"
+      },
+      {
+        "Address_ID": 4,
+        "address_details": "732 Greenholt Valleys\nEast Marionfort, VT 89477-0433"
+      },
+      {
+        "Address_ID": 5,
+        "address_details": "382 Demond Alley\nLuellamouth, MT 67912"
+      },
+      {
+        "Address_ID": 6,
+        "address_details": "3851 Quigley Flats\nO'Reillychester, CA 92522-9526"
+      },
+      {
+        "Address_ID": 7,
+        "address_details": "78950 Kamryn Centers\nChelsealand, NE 22947-6129"
+      },
+      {
+        "Address_ID": 8,
+        "address_details": "682 Kautzer Forest Apt. 509\nJaydenfurt, NE 85011-5059"
+      },
+      {
+        "Address_ID": 9,
+        "address_details": "11093 Balistreri Forge\nGaylordtown, VT 05705"
+      },
+      {
+        "Address_ID": 10,
+        "address_details": "9113 Wisoky Glen Apt. 601\nLake Immanuel, UT 01388"
+      },
+      {
+        "Address_ID": 11,
+        "address_details": "73409 Linnea Loop Apt. 778\nHaagberg, AK 41204-1496"
+      },
+      {
+        "Address_ID": 12,
+        "address_details": "8220 Concepcion Neck Suite 394\nEast Beauview, LA 19968-4755"
+      },
+      {
+        "Address_ID": 13,
+        "address_details": "513 Lindgren River\nNorth Scottymouth, IN 85224-1392"
+      },
+      {
+        "Address_ID": 14,
+        "address_details": "9694 Wava Roads\nRicechester, DC 70816-9058"
+      },
+      {
+        "Address_ID": 15,
+        "address_details": "068 O'Connell Tunnel\nWest Colemanburgh, MO 87777"
+      }
+    ],
+    "Agreements": [
+      {
+        "Document_ID": 1,
+        "Event_ID": 13
+      },
+      {
+        "Document_ID": 2,
+        "Event_ID": 13
+      },
+      {
+        "Document_ID": 3,
+        "Event_ID": 15
+      },
+      {
+        "Document_ID": 4,
+        "Event_ID": 9
+      },
+      {
+        "Document_ID": 5,
+        "Event_ID": 11
+      },
+      {
+        "Document_ID": 6,
+        "Event_ID": 8
+      },
+      {
+        "Document_ID": 7,
+        "Event_ID": 10
+      },
+      {
+        "Document_ID": 8,
+        "Event_ID": 15
+      },
+      {
+        "Document_ID": 9,
+        "Event_ID": 6
+      },
+      {
+        "Document_ID": 10,
+        "Event_ID": 11
+      },
+      {
+        "Document_ID": 11,
+        "Event_ID": 8
+      },
+      {
+        "Document_ID": 12,
+        "Event_ID": 9
+      },
+      {
+        "Document_ID": 13,
+        "Event_ID": 5
+      },
+      {
+        "Document_ID": 14,
+        "Event_ID": 12
+      },
+      {
+        "Document_ID": 15,
+        "Event_ID": 15
+      }
+    ],
+    "Assets": [
+      {
+        "Asset_ID": 1,
+        "Other_Details": "Transportation Cars"
+      },
+      {
+        "Asset_ID": 2,
+        "Other_Details": "Meeting Rooms"
+      },
+      {
+        "Asset_ID": 3,
+        "Other_Details": "Dinning Tables"
+      }
+    ],
+    "Assets_in_Events": [
+      {
+        "Asset_ID": 1,
+        "Event_ID": 4
+      },
+      {
+        "Asset_ID": 1,
+        "Event_ID": 5
+      },
+      {
+        "Asset_ID": 1,
+        "Event_ID": 9
+      },
+      {
+        "Asset_ID": 1,
+        "Event_ID": 10
+      },
+      {
+        "Asset_ID": 2,
+        "Event_ID": 8
+      },
+      {
+        "Asset_ID": 2,
+        "Event_ID": 14
+      },
+      {
+        "Asset_ID": 3,
+        "Event_ID": 2
+      },
+      {
+        "Asset_ID": 3,
+        "Event_ID": 5
+      },
+      {
+        "Asset_ID": 3,
+        "Event_ID": 8
+      },
+      {
+        "Asset_ID": 3,
+        "Event_ID": 9
+      },
+      {
+        "Asset_ID": 3,
+        "Event_ID": 10
+      },
+      {
+        "Asset_ID": 3,
+        "Event_ID": 12
+      }
+    ],
+    "Channels": [
+      {
+        "Channel_ID": 1,
+        "Other_Details": "145"
+      },
+      {
+        "Channel_ID": 2,
+        "Other_Details": "348"
+      },
+      {
+        "Channel_ID": 3,
+        "Other_Details": "933"
+      },
+      {
+        "Channel_ID": 4,
+        "Other_Details": "631"
+      },
+      {
+        "Channel_ID": 5,
+        "Other_Details": "681"
+      },
+      {
+        "Channel_ID": 6,
+        "Other_Details": "993"
+      },
+      {
+        "Channel_ID": 7,
+        "Other_Details": "249"
+      },
+      {
+        "Channel_ID": 8,
+        "Other_Details": "644"
+      },
+      {
+        "Channel_ID": 9,
+        "Other_Details": "668"
+      },
+      {
+        "Channel_ID": 10,
+        "Other_Details": "058"
+      },
+      {
+        "Channel_ID": 11,
+        "Other_Details": "163"
+      },
+      {
+        "Channel_ID": 12,
+        "Other_Details": "285"
+      },
+      {
+        "Channel_ID": 13,
+        "Other_Details": "943"
+      },
+      {
+        "Channel_ID": 14,
+        "Other_Details": "292"
+      },
+      {
+        "Channel_ID": 15,
+        "Other_Details": "177"
+      }
+    ],
+    "Events": [
+      {
+        "Event_ID": 1,
+        "Address_ID": 3,
+        "Channel_ID": 12,
+        "Event_Type_Code": "Trade Show",
+        "Finance_ID": 2,
+        "Location_ID": 13
+      },
+      {
+        "Event_ID": 2,
+        "Address_ID": 15,
+        "Channel_ID": 13,
+        "Event_Type_Code": "Press Conferenc",
+        "Finance_ID": 8,
+        "Location_ID": 11
+      },
+      {
+        "Event_ID": 3,
+        "Address_ID": 12,
+        "Channel_ID": 1,
+        "Event_Type_Code": "Press Conferenc",
+        "Finance_ID": 12,
+        "Location_ID": 6
+      },
+      {
+        "Event_ID": 4,
+        "Address_ID": 13,
+        "Channel_ID": 10,
+        "Event_Type_Code": "Ceremonies",
+        "Finance_ID": 7,
+        "Location_ID": 6
+      },
+      {
+        "Event_ID": 5,
+        "Address_ID": 9,
+        "Channel_ID": 4,
+        "Event_Type_Code": "Trade Show",
+        "Finance_ID": 15,
+        "Location_ID": 6
+      },
+      {
+        "Event_ID": 6,
+        "Address_ID": 15,
+        "Channel_ID": 12,
+        "Event_Type_Code": "Seminar",
+        "Finance_ID": 15,
+        "Location_ID": 9
+      },
+      {
+        "Event_ID": 7,
+        "Address_ID": 15,
+        "Channel_ID": 6,
+        "Event_Type_Code": "Trade Show",
+        "Finance_ID": 13,
+        "Location_ID": 15
+      },
+      {
+        "Event_ID": 8,
+        "Address_ID": 3,
+        "Channel_ID": 15,
+        "Event_Type_Code": "Trade Show",
+        "Finance_ID": 1,
+        "Location_ID": 6
+      },
+      {
+        "Event_ID": 9,
+        "Address_ID": 12,
+        "Channel_ID": 3,
+        "Event_Type_Code": "Press Conferenc",
+        "Finance_ID": 3,
+        "Location_ID": 11
+      },
+      {
+        "Event_ID": 10,
+        "Address_ID": 15,
+        "Channel_ID": 10,
+        "Event_Type_Code": "Conference",
+        "Finance_ID": 7,
+        "Location_ID": 12
+      },
+      {
+        "Event_ID": 11,
+        "Address_ID": 10,
+        "Channel_ID": 4,
+        "Event_Type_Code": "Trade Show",
+        "Finance_ID": 2,
+        "Location_ID": 8
+      },
+      {
+        "Event_ID": 12,
+        "Address_ID": 14,
+        "Channel_ID": 9,
+        "Event_Type_Code": "Trade Show",
+        "Finance_ID": 14,
+        "Location_ID": 7
+      },
+      {
+        "Event_ID": 13,
+        "Address_ID": 12,
+        "Channel_ID": 13,
+        "Event_Type_Code": "Trade Show",
+        "Finance_ID": 12,
+        "Location_ID": 12
+      },
+      {
+        "Event_ID": 14,
+        "Address_ID": 10,
+        "Channel_ID": 11,
+        "Event_Type_Code": "Seminar",
+        "Finance_ID": 5,
+        "Location_ID": 10
+      },
+      {
+        "Event_ID": 15,
+        "Address_ID": 2,
+        "Channel_ID": 2,
+        "Event_Type_Code": "Conference",
+        "Finance_ID": 10,
+        "Location_ID": 5
+      }
+    ],
+    "Finances": [
+      {
+        "Finance_ID": 1,
+        "Other_Details": "Mutual"
+      },
+      {
+        "Finance_ID": 2,
+        "Other_Details": "Good"
+      },
+      {
+        "Finance_ID": 3,
+        "Other_Details": "Bad"
+      },
+      {
+        "Finance_ID": 4,
+        "Other_Details": "Mutual"
+      },
+      {
+        "Finance_ID": 5,
+        "Other_Details": "Bad"
+      },
+      {
+        "Finance_ID": 6,
+        "Other_Details": "Good"
+      },
+      {
+        "Finance_ID": 7,
+        "Other_Details": "Good"
+      },
+      {
+        "Finance_ID": 8,
+        "Other_Details": "Mutual"
+      },
+      {
+        "Finance_ID": 9,
+        "Other_Details": "Bad"
+      },
+      {
+        "Finance_ID": 10,
+        "Other_Details": "Bad"
+      },
+      {
+        "Finance_ID": 11,
+        "Other_Details": "Mutual"
+      },
+      {
+        "Finance_ID": 12,
+        "Other_Details": "Mutual"
+      },
+      {
+        "Finance_ID": 13,
+        "Other_Details": "Good"
+      },
+      {
+        "Finance_ID": 14,
+        "Other_Details": "Good"
+      },
+      {
+        "Finance_ID": 15,
+        "Other_Details": "Mutual"
+      }
+    ],
+    "Locations": [
+      {
+        "Location_ID": 1,
+        "Other_Details": "Rowe PLC"
+      },
+      {
+        "Location_ID": 2,
+        "Other_Details": "Ebert, Green and Bogisich"
+      },
+      {
+        "Location_ID": 3,
+        "Other_Details": "Prohaska LLC"
+      },
+      {
+        "Location_ID": 4,
+        "Other_Details": "White, Kassulke and Barrows"
+      },
+      {
+        "Location_ID": 5,
+        "Other_Details": "Wintheiser-Sauer"
+      },
+      {
+        "Location_ID": 6,
+        "Other_Details": "Morar-Denesik"
+      },
+      {
+        "Location_ID": 7,
+        "Other_Details": "Rowe-Stoltenberg"
+      },
+      {
+        "Location_ID": 8,
+        "Other_Details": "Price-Lynch"
+      },
+      {
+        "Location_ID": 9,
+        "Other_Details": "Ryan-Wyman"
+      },
+      {
+        "Location_ID": 10,
+        "Other_Details": "Hilll Ltd"
+      },
+      {
+        "Location_ID": 11,
+        "Other_Details": "Fritsch LLC"
+      },
+      {
+        "Location_ID": 12,
+        "Other_Details": "Kuvalis-Goodwin"
+      },
+      {
+        "Location_ID": 13,
+        "Other_Details": "Sanford Inc"
+      },
+      {
+        "Location_ID": 14,
+        "Other_Details": "Waelchi-Wehner"
+      },
+      {
+        "Location_ID": 15,
+        "Other_Details": "Daugherty, Nader and Balistreri"
+      }
+    ],
+    "Parties": [
+      {
+        "Party_ID": 3,
+        "Party_Details": "European People's Party"
+      },
+      {
+        "Party_ID": 4,
+        "Party_Details": "European Free Alliance"
+      },
+      {
+        "Party_ID": 5,
+        "Party_Details": "European Alliance for Freedom"
+      },
+      {
+        "Party_ID": 6,
+        "Party_Details": "European Christian Political Movement"
+      },
+      {
+        "Party_ID": 7,
+        "Party_Details": "Movement for a Europe of Nations and Freedom"
+      },
+      {
+        "Party_ID": 8,
+        "Party_Details": "Alliance of Liberals and Democrats for Europe"
+      },
+      {
+        "Party_ID": 9,
+        "Party_Details": "EUDemocrats"
+      }
+    ],
+    "Parties_in_Events": [
+      {
+        "Party_ID": 3,
+        "Event_ID": 7,
+        "Role_Code": "Organizer"
+      },
+      {
+        "Party_ID": 3,
+        "Event_ID": 8,
+        "Role_Code": "Participant"
+      },
+      {
+        "Party_ID": 4,
+        "Event_ID": 1,
+        "Role_Code": "Organizer"
+      },
+      {
+        "Party_ID": 4,
+        "Event_ID": 3,
+        "Role_Code": "Participant"
+      },
+      {
+        "Party_ID": 4,
+        "Event_ID": 8,
+        "Role_Code": "Organizer"
+      },
+      {
+        "Party_ID": 5,
+        "Event_ID": 9,
+        "Role_Code": "Participant"
+      },
+      {
+        "Party_ID": 5,
+        "Event_ID": 10,
+        "Role_Code": "Participant"
+      },
+      {
+        "Party_ID": 5,
+        "Event_ID": 15,
+        "Role_Code": "Organizer"
+      },
+      {
+        "Party_ID": 6,
+        "Event_ID": 6,
+        "Role_Code": "Organizer"
+      },
+      {
+        "Party_ID": 6,
+        "Event_ID": 12,
+        "Role_Code": "Participant"
+      },
+      {
+        "Party_ID": 6,
+        "Event_ID": 13,
+        "Role_Code": "Organizer"
+      },
+      {
+        "Party_ID": 9,
+        "Event_ID": 3,
+        "Role_Code": "Participant"
+      },
+      {
+        "Party_ID": 9,
+        "Event_ID": 4,
+        "Role_Code": "Participant"
+      },
+      {
+        "Party_ID": 9,
+        "Event_ID": 10,
+        "Role_Code": "Organizer"
+      },
+      {
+        "Party_ID": 9,
+        "Event_ID": 12,
+        "Role_Code": "Organizer"
+      }
+    ],
+    "Products": [
+      {
+        "Product_ID": 1,
+        "Product_Type_Code": "Books",
+        "Product_Name": "Business Policy",
+        "Product_Price": 1336.26
+      },
+      {
+        "Product_ID": 3,
+        "Product_Type_Code": "Food",
+        "Product_Name": "Special Dinning",
+        "Product_Price": 2894.94
+      },
+      {
+        "Product_ID": 5,
+        "Product_Type_Code": "Clothes",
+        "Product_Name": "Men suits",
+        "Product_Price": 3298.84
+      },
+      {
+        "Product_ID": 6,
+        "Product_Type_Code": "Electronics",
+        "Product_Name": "TV Equipments",
+        "Product_Price": 932.25
+      },
+      {
+        "Product_ID": 7,
+        "Product_Type_Code": "Books",
+        "Product_Name": "Business Policy B",
+        "Product_Price": 3215.66
+      },
+      {
+        "Product_ID": 10,
+        "Product_Type_Code": "Electronics",
+        "Product_Name": "TV Equipments",
+        "Product_Price": 4427.49
+      },
+      {
+        "Product_ID": 11,
+        "Product_Type_Code": "Electronics",
+        "Product_Name": "Conference Equipments",
+        "Product_Price": 3289.47
+      },
+      {
+        "Product_ID": 18,
+        "Product_Type_Code": "Books",
+        "Product_Name": "Trading Policy",
+        "Product_Price": 3228.49
+      },
+      {
+        "Product_ID": 20,
+        "Product_Type_Code": "Books",
+        "Product_Name": "Trading Policy B",
+        "Product_Price": 4343.83
+      },
+      {
+        "Product_ID": 22,
+        "Product_Type_Code": "Food",
+        "Product_Name": "Dinning",
+        "Product_Price": 3574.56
+      },
+      {
+        "Product_ID": 24,
+        "Product_Type_Code": "Food",
+        "Product_Name": "Dinning",
+        "Product_Price": 4895.86
+      },
+      {
+        "Product_ID": 26,
+        "Product_Type_Code": "Food",
+        "Product_Name": "Dinning",
+        "Product_Price": 2339.97
+      },
+      {
+        "Product_ID": 29,
+        "Product_Type_Code": "Food",
+        "Product_Name": "Special Dinning",
+        "Product_Price": 502.15
+      },
+      {
+        "Product_ID": 34,
+        "Product_Type_Code": "Electronics",
+        "Product_Name": "TV Equipments",
+        "Product_Price": 970.77
+      },
+      {
+        "Product_ID": 45,
+        "Product_Type_Code": "Clothes",
+        "Product_Name": "Men suits",
+        "Product_Price": 3541.17
+      }
+    ],
+    "Products_in_Events": [
+      {
+        "Product_in_Event_ID": 13,
+        "Event_ID": 4,
+        "Product_ID": 29
+      },
+      {
+        "Product_in_Event_ID": 23,
+        "Event_ID": 8,
+        "Product_ID": 3
+      },
+      {
+        "Product_in_Event_ID": 32,
+        "Event_ID": 14,
+        "Product_ID": 10
+      },
+      {
+        "Product_in_Event_ID": 33,
+        "Event_ID": 5,
+        "Product_ID": 18
+      },
+      {
+        "Product_in_Event_ID": 43,
+        "Event_ID": 4,
+        "Product_ID": 45
+      },
+      {
+        "Product_in_Event_ID": 46,
+        "Event_ID": 7,
+        "Product_ID": 3
+      },
+      {
+        "Product_in_Event_ID": 50,
+        "Event_ID": 14,
+        "Product_ID": 6
+      },
+      {
+        "Product_in_Event_ID": 61,
+        "Event_ID": 7,
+        "Product_ID": 3
+      },
+      {
+        "Product_in_Event_ID": 63,
+        "Event_ID": 6,
+        "Product_ID": 34
+      },
+      {
+        "Product_in_Event_ID": 64,
+        "Event_ID": 15,
+        "Product_ID": 6
+      },
+      {
+        "Product_in_Event_ID": 69,
+        "Event_ID": 8,
+        "Product_ID": 20
+      },
+      {
+        "Product_in_Event_ID": 74,
+        "Event_ID": 1,
+        "Product_ID": 6
+      },
+      {
+        "Product_in_Event_ID": 79,
+        "Event_ID": 4,
+        "Product_ID": 45
+      },
+      {
+        "Product_in_Event_ID": 90,
+        "Event_ID": 14,
+        "Product_ID": 26
+      },
+      {
+        "Product_in_Event_ID": 99,
+        "Event_ID": 10,
+        "Product_ID": 11
+      }
+    ]
+  },
+  "m1_clean": true,
+  "source": "spider_train_dev"
+}

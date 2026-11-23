@@ -1,0 +1,155 @@
+{
+  "name": "boat_1",
+  "entities": [
+    {
+      "name": "Boats",
+      "attributes": [
+        {
+          "name": "bid",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "color",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Reserves",
+      "attributes": [
+        {
+          "name": "sid",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "bid",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "day",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Sailors",
+      "attributes": [
+        {
+          "name": "sid",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "rating",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "age",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Reserves.bid->Boats.bid",
+      "from": "Reserves",
+      "from_attr": "bid",
+      "to": "Boats",
+      "to_attr": "bid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Reserves.sid->Sailors.sid",
+      "from": "Reserves",
+      "from_attr": "sid",
+      "to": "Sailors",
+      "to_attr": "sid",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Boats": [
+      {
+        "bid": 101,
+        "name": "Legacy",
+        "color": "red"
+      },
+      {
+        "bid": 102,
+        "name": "Melon",
+        "color": "blue"
+      },
+      {
+        "bid": 103,
+        "name": "Mars",
+        "color": "red"
+      }
+    ],
+    "Reserves": [
+      {
+        "sid": 1,
+        "bid": 102,
+        "day": "9/12"
+      },
+      {
+        "sid": 2,
+        "bid": 102,
+        "day": "9/13"
+      },
+      {
+        "sid": 2,
+        "bid": 103,
+        "day": "9/14"
+      },
+      {
+        "sid": 2,
+        "bid": 103,
+        "day": "9/15"
+      }
+    ],
+    "Sailors": [
+      {
+        "sid": 1,
+        "name": "Eugene",
+        "rating": 7,
+        "age": 22
+      },
+      {
+        "sid": 2,
+        "name": "Luis",
+        "rating": 2,
+        "age": 39
+      },
+      {
+        "sid": 3,
+        "name": "Ken",
+        "rating": 8,
+        "age": 27
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_test"
+}

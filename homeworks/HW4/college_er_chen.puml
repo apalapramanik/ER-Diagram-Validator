@@ -1,0 +1,55 @@
+@startchen
+
+' ---------- Entities ----------
+entity COLLEGE {
+  College_Name <<key>>
+  Location
+  Size
+}
+
+entity COURSE {
+  Course_No <<key>>
+  Course_Name
+  Credit_Hours
+}
+
+entity INSTRUCTOR {
+  Employee_ID <<key>>
+  Instructor_Name
+  Qualification <<multi>>
+  Experience
+}
+
+' ---------- Relationships ----------
+relationship OFFERS {
+}
+
+relationship EMPLOYS {
+}
+
+relationship TEACHES {
+}
+
+relationship CAN_TEACH {
+}
+
+' ---------- Cardinality / Participation ----------
+' "-" = partial participation, "=" = total participation
+
+' A college offers many courses; every course belongs to one college
+COLLEGE -1- OFFERS
+OFFERS =N= COURSE
+
+' A college has several instructors; every instructor belongs to one college
+COLLEGE -1- EMPLOYS
+EMPLOYS =N= INSTRUCTOR
+
+' Every instructor teaches; a course is taught by at most one instructor
+INSTRUCTOR =1= TEACHES
+TEACHES -N- COURSE
+
+' Instructors are capable of teaching a variety of courses
+INSTRUCTOR -M- CAN_TEACH
+CAN_TEACH -N- COURSE
+
+@endchen

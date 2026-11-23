@@ -1,0 +1,8 @@
+.DS_Store
+.venv/
+__pycache__/
+# Files exceeding GitHub's 100 MB limit (Spider benchmark DBs; re-download from the Spider dataset)
+project/data/raw/spider/spider_data/database/soccer_1/
+project/data/raw/spider/spider_data/test_database/soccer_1/
+project/data/raw/spider/spider_data/database/wta_1/wta_1.sqlite
+project/data/raw/spider/spider_data/test_database/wta_1/wta_1.sqlite

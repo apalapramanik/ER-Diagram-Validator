@@ -1,0 +1,370 @@
+{
+  "name": "spider_train_dev__spider_train_dev__gas_company__clean__s1v1",
+  "entities": [
+    {
+      "name": "company",
+      "attributes": [
+        {
+          "name": "Company_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Rank",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Company",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Headquarters",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Main_Industry",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Sales_billion",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Profits_billion",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Assets_billion",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Market_Value",
+          "type": "real",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "gas_station",
+      "attributes": [
+        {
+          "name": "Station_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Open_Year",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Manager_Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Vice_Manager_Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Representative_Name",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "station_company",
+      "attributes": [
+        {
+          "name": "Station_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Company_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Rank_of_the_Year",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "station_company.Company_ID->company.Company_ID",
+      "from": "station_company",
+      "from_attr": "Company_ID",
+      "to": "company",
+      "to_attr": "Company_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "station_company.Station_ID->gas_station.Station_ID",
+      "from": "station_company",
+      "from_attr": "Station_ID",
+      "to": "gas_station",
+      "to_attr": "Station_ID",
+      "cardinality": "M:N"
+    }
+  ],
+  "data": {
+    "company": [
+      {
+        "Company_ID": 1,
+        "Rank": 1,
+        "Company": "ExxonMobil",
+        "Headquarters": "USA",
+        "Main_Industry": "Oil and gas",
+        "Sales_billion": 433.5,
+        "Profits_billion": 41.1,
+        "Assets_billion": 331.1,
+        "Market_Value": 407.4
+      },
+      {
+        "Company_ID": 2,
+        "Rank": 3,
+        "Company": "General Electric",
+        "Headquarters": "USA",
+        "Main_Industry": "Conglomerate",
+        "Sales_billion": 147.3,
+        "Profits_billion": 14.2,
+        "Assets_billion": 717.2,
+        "Market_Value": 213.7
+      },
+      {
+        "Company_ID": 3,
+        "Rank": 4,
+        "Company": "Royal Dutch Shell",
+        "Headquarters": "Netherlands",
+        "Main_Industry": "Oil and gas",
+        "Sales_billion": 470.2,
+        "Profits_billion": 30.9,
+        "Assets_billion": 340.5,
+        "Market_Value": 227.6
+      },
+      {
+        "Company_ID": 4,
+        "Rank": 5,
+        "Company": "Industrial and Commercial Bank of China",
+        "Headquarters": "China",
+        "Main_Industry": "Banking",
+        "Sales_billion": 82.6,
+        "Profits_billion": 25.1,
+        "Assets_billion": 2039.1,
+        "Market_Value": 237.4
+      },
+      {
+        "Company_ID": 5,
+        "Rank": 6,
+        "Company": "HSBC",
+        "Headquarters": "UK",
+        "Main_Industry": "Banking",
+        "Sales_billion": 102.0,
+        "Profits_billion": 16.2,
+        "Assets_billion": 2550.0,
+        "Market_Value": 164.3
+      },
+      {
+        "Company_ID": 6,
+        "Rank": 7,
+        "Company": "PetroChina",
+        "Headquarters": "China",
+        "Main_Industry": "Oil and gas",
+        "Sales_billion": 310.1,
+        "Profits_billion": 20.6,
+        "Assets_billion": 304.7,
+        "Market_Value": 294.7
+      },
+      {
+        "Company_ID": 7,
+        "Rank": 8,
+        "Company": "Berkshire Hathaway",
+        "Headquarters": "USA",
+        "Main_Industry": "Conglomerate",
+        "Sales_billion": 143.7,
+        "Profits_billion": 10.3,
+        "Assets_billion": 392.6,
+        "Market_Value": 202.2
+      },
+      {
+        "Company_ID": 8,
+        "Rank": 9,
+        "Company": "Wells Fargo",
+        "Headquarters": "USA",
+        "Main_Industry": "Banking",
+        "Sales_billion": 87.6,
+        "Profits_billion": 15.9,
+        "Assets_billion": 1313.9,
+        "Market_Value": 178.7
+      },
+      {
+        "Company_ID": 9,
+        "Rank": 10,
+        "Company": "Petrobras",
+        "Headquarters": "Brazil",
+        "Main_Industry": "Oil and gas",
+        "Sales_billion": 145.9,
+        "Profits_billion": 20.1,
+        "Assets_billion": 319.4,
+        "Market_Value": 180.0
+      },
+      {
+        "Company_ID": 10,
+        "Rank": 11,
+        "Company": "BP",
+        "Headquarters": "UK",
+        "Main_Industry": "Oil and gas",
+        "Sales_billion": 375.5,
+        "Profits_billion": 25.7,
+        "Assets_billion": 292.5,
+        "Market_Value": 147.4
+      }
+    ],
+    "gas_station": [
+      {
+        "Station_ID": 1,
+        "Open_Year": 1998,
+        "Location": "Herne Hill",
+        "Manager_Name": "BrianWingrave",
+        "Vice_Manager_Name": "Russell Denman",
+        "Representative_Name": "Clive Burr"
+      },
+      {
+        "Station_ID": 2,
+        "Open_Year": 1999,
+        "Location": "Channel Hill",
+        "Manager_Name": "SimonMarloe",
+        "Vice_Manager_Name": "Russell Brown",
+        "Representative_Name": "Rob Jefferies "
+      },
+      {
+        "Station_ID": 3,
+        "Open_Year": 2000,
+        "Location": "Reading North",
+        "Manager_Name": "Simon Cope Derek Marloe",
+        "Vice_Manager_Name": "James Colin ",
+        "Representative_Name": "Dave Edwards Roger "
+      },
+      {
+        "Station_ID": 4,
+        "Open_Year": 2002,
+        "Location": "Herne St",
+        "Manager_Name": "Colin Denman",
+        "Vice_Manager_Name": "Martin Garnham",
+        "Representative_Name": "Ray Hughes"
+      },
+      {
+        "Station_ID": 5,
+        "Open_Year": 2003,
+        "Location": "Reading",
+        "Manager_Name": "Colin Denman",
+        "Vice_Manager_Name": "Martin Freeman",
+        "Representative_Name": "Andrew Russell"
+      },
+      {
+        "Station_ID": 6,
+        "Open_Year": 2004,
+        "Location": "Herne Ave",
+        "Manager_Name": "Tom Whit",
+        "Vice_Manager_Name": "Simon Gaywood",
+        "Representative_Name": "Tony Gibb"
+      },
+      {
+        "Station_ID": 7,
+        "Open_Year": 2005,
+        "Location": "Hennry Hill",
+        "Manager_Name": "Bryan Taylor",
+        "Vice_Manager_Name": "James Holland-Leader",
+        "Representative_Name": "Simon Gaywood"
+      },
+      {
+        "Station_ID": 8,
+        "Open_Year": 2006,
+        "Location": "Jane Ave",
+        "Manager_Name": "BryanDenman",
+        "Vice_Manager_Name": "James Holland-Leader",
+        "Representative_Name": "Simon Gaywood"
+      },
+      {
+        "Station_ID": 9,
+        "Open_Year": 2007,
+        "Location": "Maindy Hill",
+        "Manager_Name": "Tony Bristow",
+        "Vice_Manager_Name": "JameMarloe",
+        "Representative_Name": "Courtney Rowe"
+      },
+      {
+        "Station_ID": 10,
+        "Open_Year": 2008,
+        "Location": "Maindy Ave",
+        "Manager_Name": "Luke Rowe",
+        "Vice_Manager_Name": "TonyBristow",
+        "Representative_Name": "Chris Pyatt"
+      },
+      {
+        "Station_ID": 11,
+        "Open_Year": 2009,
+        "Location": "Newport Rd",
+        "Manager_Name": "Jon Rowe",
+        "Vice_Manager_Name": "Steve Parsons",
+        "Representative_Name": "Tim Read"
+      }
+    ],
+    "station_company": [
+      {
+        "Station_ID": 11,
+        "Company_ID": 1,
+        "Rank_of_the_Year": 1
+      },
+      {
+        "Station_ID": 1,
+        "Company_ID": 3,
+        "Rank_of_the_Year": 2
+      },
+      {
+        "Station_ID": 6,
+        "Company_ID": 6,
+        "Rank_of_the_Year": 3
+      },
+      {
+        "Station_ID": 7,
+        "Company_ID": 9,
+        "Rank_of_the_Year": 4
+      },
+      {
+        "Station_ID": 10,
+        "Company_ID": 10,
+        "Rank_of_the_Year": 9
+      },
+      {
+        "Station_ID": 4,
+        "Company_ID": 1,
+        "Rank_of_the_Year": 13
+      }
+    ]
+  }
+}

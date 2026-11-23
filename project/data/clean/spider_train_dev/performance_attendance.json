@@ -1,0 +1,262 @@
+{
+  "name": "performance_attendance",
+  "entities": [
+    {
+      "name": "member",
+      "attributes": [
+        {
+          "name": "Member_ID",
+          "type": "text",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Nationality",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Role",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "member_attendance",
+      "attributes": [
+        {
+          "name": "Member_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Performance_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Num_of_Pieces",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "performance",
+      "attributes": [
+        {
+          "name": "Performance_ID",
+          "type": "real",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Host",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Attendance",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "member_attendance.Performance_ID->performance.Performance_ID",
+      "from": "member_attendance",
+      "from_attr": "Performance_ID",
+      "to": "performance",
+      "to_attr": "Performance_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "member_attendance.Member_ID->member.Member_ID",
+      "from": "member_attendance",
+      "from_attr": "Member_ID",
+      "to": "member",
+      "to_attr": "Member_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "member": [
+      {
+        "Member_ID": "1",
+        "Name": "Wilfredo Ruiz",
+        "Nationality": "Uruguay",
+        "Role": "Prime Violin"
+      },
+      {
+        "Member_ID": "2",
+        "Name": "Luis Gonz\u00e1lez",
+        "Nationality": "Argentina",
+        "Role": "Violin"
+      },
+      {
+        "Member_ID": "3",
+        "Name": "H\u00e9ctor Campana",
+        "Nationality": "Argentina",
+        "Role": "Violin"
+      },
+      {
+        "Member_ID": "4",
+        "Name": "H\u00e9ctor Campana",
+        "Nationality": "Argentina",
+        "Role": "Violin"
+      },
+      {
+        "Member_ID": "5",
+        "Name": "Juan Espil",
+        "Nationality": "Argentina",
+        "Role": "Viola"
+      },
+      {
+        "Member_ID": "6",
+        "Name": "Andrew Moten",
+        "Nationality": "United States",
+        "Role": "Viola"
+      },
+      {
+        "Member_ID": "7",
+        "Name": "Charlie Burke",
+        "Nationality": "United States",
+        "Role": "Viola"
+      },
+      {
+        "Member_ID": "8",
+        "Name": "Corey Allen",
+        "Nationality": "United States",
+        "Role": "Cello"
+      },
+      {
+        "Member_ID": "9",
+        "Name": "John Eubanks",
+        "Nationality": "United States",
+        "Role": "Cello"
+      },
+      {
+        "Member_ID": "10",
+        "Name": "Joshua Pittman",
+        "Nationality": "United States",
+        "Role": "Bass"
+      },
+      {
+        "Member_ID": "11",
+        "Name": "Joseph Bunn",
+        "Nationality": "United States",
+        "Role": "Bass"
+      }
+    ],
+    "member_attendance": [
+      {
+        "Member_ID": 11,
+        "Performance_ID": 3,
+        "Num_of_Pieces": 2
+      },
+      {
+        "Member_ID": 7,
+        "Performance_ID": 2,
+        "Num_of_Pieces": 3
+      },
+      {
+        "Member_ID": 4,
+        "Performance_ID": 6,
+        "Num_of_Pieces": 4
+      },
+      {
+        "Member_ID": 2,
+        "Performance_ID": 1,
+        "Num_of_Pieces": 1
+      },
+      {
+        "Member_ID": 3,
+        "Performance_ID": 1,
+        "Num_of_Pieces": 1
+      },
+      {
+        "Member_ID": 4,
+        "Performance_ID": 3,
+        "Num_of_Pieces": 2
+      },
+      {
+        "Member_ID": 5,
+        "Performance_ID": 1,
+        "Num_of_Pieces": 2
+      },
+      {
+        "Member_ID": 1,
+        "Performance_ID": 4,
+        "Num_of_Pieces": 4
+      }
+    ],
+    "performance": [
+      {
+        "Performance_ID": 1.0,
+        "Date": "February 2",
+        "Host": "Boston Bruins",
+        "Location": "TD Garden",
+        "Attendance": 165
+      },
+      {
+        "Performance_ID": 2.0,
+        "Date": "February 4",
+        "Host": "New York Rangers",
+        "Location": "Madison Square Garden",
+        "Attendance": 1820
+      },
+      {
+        "Performance_ID": 3.0,
+        "Date": "February 5",
+        "Host": "Atlanta Thrashers",
+        "Location": "Verizon Center",
+        "Attendance": 1878
+      },
+      {
+        "Performance_ID": 4.0,
+        "Date": "February 7",
+        "Host": "Pittsburgh Penguins",
+        "Location": "Verizon Center",
+        "Attendance": 1877
+      },
+      {
+        "Performance_ID": 5.0,
+        "Date": "February 10",
+        "Host": "Montreal Canadiens",
+        "Location": "Bell Centre",
+        "Attendance": 2173
+      },
+      {
+        "Performance_ID": 6.0,
+        "Date": "February 11",
+        "Host": "Ottawa Senators",
+        "Location": "Scotiabank Place",
+        "Attendance": 1982
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_train_dev"
+}

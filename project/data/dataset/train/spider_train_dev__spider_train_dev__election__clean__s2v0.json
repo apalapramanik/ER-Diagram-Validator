@@ -1,0 +1,319 @@
+{
+  "name": "spider_train_dev__spider_train_dev__election__clean__s2v0",
+  "entities": [
+    {
+      "name": "county",
+      "attributes": [
+        {
+          "name": "County_Id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "County_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Population",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Zip_code",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "election",
+      "attributes": [
+        {
+          "name": "Election_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Counties_Represented",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "District",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Delegate",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Party",
+          "type": "varchar",
+          "nullable": true
+        },
+        {
+          "name": "First_Elected",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Committee",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "party",
+      "attributes": [
+        {
+          "name": "Party_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Year",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Party",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Governor",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Lieutenant_Governor",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Comptroller",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Attorney_General",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "US_Senate",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "election.District->county.County_Id",
+      "from": "election",
+      "from_attr": "District",
+      "to": "county",
+      "to_attr": "Population",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "election.Party->party.Party_ID",
+      "from": "election",
+      "from_attr": "Party",
+      "to": "party",
+      "to_attr": "Party_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "county": [
+      {
+        "County_Id": 1,
+        "County_name": "Howard",
+        "Population": 21000.0,
+        "Zip_code": "D21"
+      },
+      {
+        "County_Id": 2,
+        "County_name": "Baltimore County",
+        "Population": 90000.0,
+        "Zip_code": "D08"
+      },
+      {
+        "County_Id": 3,
+        "County_name": "Colony",
+        "Population": 79000.0,
+        "Zip_code": "D02"
+      },
+      {
+        "County_Id": 4,
+        "County_name": "Mansfield",
+        "Population": 87200.0,
+        "Zip_code": "D09"
+      },
+      {
+        "County_Id": 5,
+        "County_name": "Manning",
+        "Population": 13300.0,
+        "Zip_code": "D11"
+      }
+    ],
+    "election": [
+      {
+        "Election_ID": 1,
+        "Counties_Represented": "09.1 9A",
+        "District": 1,
+        "Delegate": "Bates, Gail H. Gail H. Bates",
+        "Party": 1,
+        "First_Elected": 2002.0,
+        "Committee": "Appropriations"
+      },
+      {
+        "Election_ID": 2,
+        "Counties_Represented": "09.1 9A",
+        "District": 1,
+        "Delegate": "Miller, Warren E. Warren E. Miller",
+        "Party": 1,
+        "First_Elected": 2003.0,
+        "Committee": "Economic Matters"
+      },
+      {
+        "Election_ID": 3,
+        "Counties_Represented": "12.1 12A",
+        "District": 2,
+        "Delegate": "DeBoy, Steven J. Sr. Steven J. DeBoy, Sr.",
+        "Party": 2,
+        "First_Elected": 2002.0,
+        "Committee": "Appropriations"
+      },
+      {
+        "Election_ID": 4,
+        "Counties_Represented": "12.1 12A",
+        "District": 3,
+        "Delegate": "Malone, James E. Jr. James E. Malone, Jr.",
+        "Party": 2,
+        "First_Elected": 1994.0,
+        "Committee": "Environmental Matters (Vice-Chair)"
+      },
+      {
+        "Election_ID": 5,
+        "Counties_Represented": "12.2 12B",
+        "District": 2,
+        "Delegate": "Bobo, Elizabeth Elizabeth Bobo",
+        "Party": 3,
+        "First_Elected": 1994.0,
+        "Committee": "Environmental Matters"
+      },
+      {
+        "Election_ID": 6,
+        "Counties_Represented": "13",
+        "District": 1,
+        "Delegate": "Pendergrass, Shane E. Shane Pendergrass",
+        "Party": 4,
+        "First_Elected": 1994.0,
+        "Committee": "Health and Government Operations"
+      },
+      {
+        "Election_ID": 7,
+        "Counties_Represented": "13",
+        "District": 4,
+        "Delegate": "Guzzone, Guy Guy Guzzone",
+        "Party": 1,
+        "First_Elected": 2006.0,
+        "Committee": "Appropriations"
+      },
+      {
+        "Election_ID": 8,
+        "Counties_Represented": "13",
+        "District": 3,
+        "Delegate": "Turner, Frank S. Frank S. Turner",
+        "Party": 7,
+        "First_Elected": 1994.0,
+        "Committee": "Ways and Means"
+      }
+    ],
+    "party": [
+      {
+        "Party_ID": 1,
+        "Year": 1998.0,
+        "Party": "Democratic",
+        "Governor": "Peter Vallone",
+        "Lieutenant_Governor": "Sandra Frankel",
+        "Comptroller": "Carl McCall",
+        "Attorney_General": "Eliot Spitzer",
+        "US_Senate": "Charles Schumer"
+      },
+      {
+        "Party_ID": 2,
+        "Year": 1998.0,
+        "Party": "Liberal",
+        "Governor": "Betsy McCaughey Ross",
+        "Lieutenant_Governor": "Jonathan Reiter",
+        "Comptroller": "Carl McCall",
+        "Attorney_General": "Eliot Spitzer",
+        "US_Senate": "Charles Schumer"
+      },
+      {
+        "Party_ID": 3,
+        "Year": 2002.0,
+        "Party": "Democratic",
+        "Governor": "Carl McCall",
+        "Lieutenant_Governor": "Dennis Mehiel",
+        "Comptroller": "Alan Hevesi",
+        "Attorney_General": "Eliot Spitzer",
+        "US_Senate": "(no election)"
+      },
+      {
+        "Party_ID": 4,
+        "Year": 2002.0,
+        "Party": "Independence",
+        "Governor": "Tom Golisano",
+        "Lieutenant_Governor": "Mary Donohue",
+        "Comptroller": "John Faso",
+        "Attorney_General": "Eliot Spitzer",
+        "US_Senate": "(no election)"
+      },
+      {
+        "Party_ID": 5,
+        "Year": 2006.0,
+        "Party": "Democratic",
+        "Governor": "Eliot Spitzer",
+        "Lieutenant_Governor": "David Paterson",
+        "Comptroller": "Alan Hevesi",
+        "Attorney_General": "Andrew Cuomo",
+        "US_Senate": "Hillary Rodham Clinton"
+      },
+      {
+        "Party_ID": 6,
+        "Year": 2006.0,
+        "Party": "Independence",
+        "Governor": "Eliot Spitzer",
+        "Lieutenant_Governor": "David Paterson",
+        "Comptroller": "Alan Hevesi",
+        "Attorney_General": "Jeanine Pirro",
+        "US_Senate": "Hillary Rodham Clinton"
+      },
+      {
+        "Party_ID": 7,
+        "Year": 2006.0,
+        "Party": "Working Families",
+        "Governor": "Eliot Spitzer",
+        "Lieutenant_Governor": "David Paterson",
+        "Comptroller": "Alan Hevesi",
+        "Attorney_General": "Andrew Cuomo",
+        "US_Senate": "Hillary Rodham Clinton"
+      }
+    ]
+  }
+}

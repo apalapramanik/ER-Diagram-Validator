@@ -1,0 +1,278 @@
+{
+  "name": "spider_train_dev__spider_train_dev__journal_committee__clean__s1v0",
+  "entities": [
+    {
+      "name": "editor",
+      "attributes": [
+        {
+          "name": "Editor_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Age",
+          "type": "real",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "journal",
+      "attributes": [
+        {
+          "name": "Journal_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Theme",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Sales",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "journal_committee",
+      "attributes": [
+        {
+          "name": "Editor_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Journal_ID",
+          "type": "varchar",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Work_Type",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "journal_committee.Journal_ID->journal.Journal_ID",
+      "from": "journal_committee",
+      "from_attr": "Journal_ID",
+      "to": "journal",
+      "to_attr": "Journal_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "journal_committee.Editor_ID->editor.Editor_ID",
+      "from": "journal_committee",
+      "from_attr": "Editor_ID",
+      "to": "editor",
+      "to_attr": "Editor_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "editor": [
+      {
+        "Editor_ID": 1,
+        "Name": "Kamila Porczyk",
+        "Age": 34.0
+      },
+      {
+        "Editor_ID": 2,
+        "Name": "Anna Powierza",
+        "Age": 35.0
+      },
+      {
+        "Editor_ID": 3,
+        "Name": "Marek Siudym",
+        "Age": 21.0
+      },
+      {
+        "Editor_ID": 4,
+        "Name": "Piotr Pr\u0119gowski",
+        "Age": 43.0
+      },
+      {
+        "Editor_ID": 5,
+        "Name": "Szymon Wydra",
+        "Age": 20.0
+      },
+      {
+        "Editor_ID": 6,
+        "Name": "W\u0142adys\u0142aw Grzywna",
+        "Age": 24.0
+      },
+      {
+        "Editor_ID": 7,
+        "Name": "Mariusz Zalejski",
+        "Age": 25.0
+      },
+      {
+        "Editor_ID": 8,
+        "Name": "Gra\u017cyna Wolszczak",
+        "Age": 54.0
+      },
+      {
+        "Editor_ID": 9,
+        "Name": "Maria G\u00f3ralczyk",
+        "Age": 38.0
+      }
+    ],
+    "journal": [
+      {
+        "Journal_ID": 1,
+        "Date": "September 9, 2001",
+        "Theme": "Miami Dolphins",
+        "Sales": 798
+      },
+      {
+        "Journal_ID": 2,
+        "Date": "September 23, 2001",
+        "Theme": "at Jacksonville Jaguars",
+        "Sales": 994
+      },
+      {
+        "Journal_ID": 4,
+        "Date": "October 7, 2001",
+        "Theme": "at Baltimore Ravens",
+        "Sales": 7494
+      },
+      {
+        "Journal_ID": 5,
+        "Date": "October 14, 2001",
+        "Theme": "Tampa Bay Buccaneers",
+        "Sales": 4798
+      },
+      {
+        "Journal_ID": 6,
+        "Date": "October 21, 2001",
+        "Theme": "at Detroit Lions",
+        "Sales": 2940
+      },
+      {
+        "Journal_ID": 7,
+        "Date": "October 29, 2001",
+        "Theme": "at Pittsburgh Steelers",
+        "Sales": 1763
+      },
+      {
+        "Journal_ID": 8,
+        "Date": "November 4, 2001",
+        "Theme": "Jacksonville Jaguars",
+        "Sales": 1232
+      },
+      {
+        "Journal_ID": 9,
+        "Date": "November 12, 2001",
+        "Theme": "Baltimore Ravens",
+        "Sales": 6532
+      },
+      {
+        "Journal_ID": 10,
+        "Date": "November 18, 2001",
+        "Theme": "at Cincinnati Bengals",
+        "Sales": 3421
+      },
+      {
+        "Journal_ID": 11,
+        "Date": "November 25, 2001",
+        "Theme": "Pittsburgh Steelers",
+        "Sales": 3342
+      },
+      {
+        "Journal_ID": 12,
+        "Date": "December 2, 2001",
+        "Theme": "at Cleveland Browns",
+        "Sales": 3534
+      },
+      {
+        "Journal_ID": 13,
+        "Date": "December 9, 2001",
+        "Theme": "at Minnesota Vikings",
+        "Sales": 4271
+      },
+      {
+        "Journal_ID": 14,
+        "Date": "December 16, 2001",
+        "Theme": "Green Bay Packers",
+        "Sales": 2804
+      },
+      {
+        "Journal_ID": 15,
+        "Date": "December 22, 2001",
+        "Theme": "at Oakland Raiders",
+        "Sales": 1934
+      },
+      {
+        "Journal_ID": 16,
+        "Date": "December 30, 2001",
+        "Theme": "Cleveland Browns",
+        "Sales": 3798
+      },
+      {
+        "Journal_ID": 17,
+        "Date": "January 6, 2002",
+        "Theme": "Cincinnati Bengals",
+        "Sales": 5342
+      }
+    ],
+    "journal_committee": [
+      {
+        "Editor_ID": 1,
+        "Journal_ID": 13,
+        "Work_Type": "Photo"
+      },
+      {
+        "Editor_ID": 8,
+        "Journal_ID": 17,
+        "Work_Type": "Article"
+      },
+      {
+        "Editor_ID": 6,
+        "Journal_ID": 11,
+        "Work_Type": "Photo"
+      },
+      {
+        "Editor_ID": 4,
+        "Journal_ID": 2,
+        "Work_Type": "Article"
+      },
+      {
+        "Editor_ID": 3,
+        "Journal_ID": 6,
+        "Work_Type": "Title"
+      },
+      {
+        "Editor_ID": 9,
+        "Journal_ID": 12,
+        "Work_Type": "Photo"
+      },
+      {
+        "Editor_ID": 8,
+        "Journal_ID": 4,
+        "Work_Type": "Photo"
+      }
+    ]
+  }
+}

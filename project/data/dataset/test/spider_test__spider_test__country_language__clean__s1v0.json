@@ -1,0 +1,290 @@
+{
+  "name": "spider_test__spider_test__country_language__clean__s1v0",
+  "entities": [
+    {
+      "name": "countries",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "overall_score",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "justice_score",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "health_score",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "education_score",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "economics_score",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "politics_score",
+          "type": "real",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "languages",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "official_languages",
+      "attributes": [
+        {
+          "name": "language_id",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "country_id",
+          "type": "varchar",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "official_languages.country_id->countries.id",
+      "from": "official_languages",
+      "from_attr": "country_id",
+      "to": "countries",
+      "to_attr": "id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "official_languages.language_id->languages.id",
+      "from": "official_languages",
+      "from_attr": "language_id",
+      "to": "languages",
+      "to_attr": "id",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "countries": [
+      {
+        "id": 1,
+        "name": "Iceland",
+        "overall_score": 100.0,
+        "justice_score": 100.0,
+        "health_score": 90.5,
+        "education_score": 96.7,
+        "economics_score": 88.0,
+        "politics_score": 92.8
+      },
+      {
+        "id": 2,
+        "name": "Sweden",
+        "overall_score": 99.2,
+        "justice_score": 90.8,
+        "health_score": 94.8,
+        "education_score": 95.5,
+        "economics_score": 90.3,
+        "politics_score": 93.1
+      },
+      {
+        "id": 3,
+        "name": "Canada",
+        "overall_score": 96.6,
+        "justice_score": 100.0,
+        "health_score": 92.7,
+        "education_score": 92.0,
+        "economics_score": 91.0,
+        "politics_score": 66.9
+      },
+      {
+        "id": 4,
+        "name": "Denmark",
+        "overall_score": 95.3,
+        "justice_score": 86.1,
+        "health_score": 94.9,
+        "education_score": 97.6,
+        "economics_score": 88.5,
+        "politics_score": 78.4
+      },
+      {
+        "id": 5,
+        "name": "Finland",
+        "overall_score": 92.8,
+        "justice_score": 80.2,
+        "health_score": 91.4,
+        "education_score": 91.3,
+        "economics_score": 86.8,
+        "politics_score": 100.0
+      },
+      {
+        "id": 6,
+        "name": "Switzerland",
+        "overall_score": 91.9,
+        "justice_score": 87.9,
+        "health_score": 94.4,
+        "education_score": 97.3,
+        "economics_score": 82.6,
+        "politics_score": 74.6
+      },
+      {
+        "id": 7,
+        "name": "Norway",
+        "overall_score": 91.3,
+        "justice_score": 79.3,
+        "health_score": 100.0,
+        "education_score": 74.0,
+        "economics_score": 93.5,
+        "politics_score": 93.9
+      },
+      {
+        "id": 8,
+        "name": "United States",
+        "overall_score": 89.8,
+        "justice_score": 82.9,
+        "health_score": 92.8,
+        "education_score": 97.3,
+        "economics_score": 83.9,
+        "politics_score": 68.6
+      },
+      {
+        "id": 9,
+        "name": "Australia",
+        "overall_score": 88.2,
+        "justice_score": 80.7,
+        "health_score": 93.3,
+        "education_score": 93.9,
+        "economics_score": 85.3,
+        "politics_score": 65.1
+      }
+    ],
+    "languages": [
+      {
+        "id": 1,
+        "name": "Icelandic"
+      },
+      {
+        "id": 2,
+        "name": "Swedish"
+      },
+      {
+        "id": 3,
+        "name": "English"
+      },
+      {
+        "id": 4,
+        "name": "Danish"
+      },
+      {
+        "id": 5,
+        "name": "Finnish"
+      },
+      {
+        "id": 6,
+        "name": "German"
+      },
+      {
+        "id": 7,
+        "name": "French"
+      },
+      {
+        "id": 8,
+        "name": "Norwegian"
+      },
+      {
+        "id": 9,
+        "name": "Italian"
+      },
+      {
+        "id": 10,
+        "name": "Romansh"
+      }
+    ],
+    "official_languages": [
+      {
+        "language_id": 1,
+        "country_id": 1
+      },
+      {
+        "language_id": 2,
+        "country_id": 2
+      },
+      {
+        "language_id": 3,
+        "country_id": 3
+      },
+      {
+        "language_id": 4,
+        "country_id": 4
+      },
+      {
+        "language_id": 5,
+        "country_id": 5
+      },
+      {
+        "language_id": 6,
+        "country_id": 6
+      },
+      {
+        "language_id": 7,
+        "country_id": 6
+      },
+      {
+        "language_id": 9,
+        "country_id": 6
+      },
+      {
+        "language_id": 10,
+        "country_id": 6
+      },
+      {
+        "language_id": 8,
+        "country_id": 7
+      },
+      {
+        "language_id": 3,
+        "country_id": 8
+      },
+      {
+        "language_id": 3,
+        "country_id": 9
+      }
+    ]
+  }
+}

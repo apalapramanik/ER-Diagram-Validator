@@ -1,0 +1,970 @@
+{
+  "name": "spider_test__spider_test__bakery_1__clean__s1v0",
+  "entities": [
+    {
+      "name": "customers",
+      "attributes": [
+        {
+          "name": "Id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "LastName",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "FirstName",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "goods",
+      "attributes": [
+        {
+          "name": "Id",
+          "type": "text",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Flavor",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Food",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Price",
+          "type": "real",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "items",
+      "attributes": [
+        {
+          "name": "Receipt",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Ordinal",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Item",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "receipts",
+      "attributes": [
+        {
+          "name": "ReceiptNumber",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "CustomerId",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "items.Item->goods.Id",
+      "from": "items",
+      "from_attr": "Item",
+      "to": "goods",
+      "to_attr": "Id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "receipts.CustomerId->customers.Id",
+      "from": "receipts",
+      "from_attr": "CustomerId",
+      "to": "customers",
+      "to_attr": "FirstName",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "customers": [
+      {
+        "Id": 1,
+        "LastName": "LOGAN",
+        "FirstName": "JULIET"
+      },
+      {
+        "Id": 2,
+        "LastName": "ARZT",
+        "FirstName": "TERRELL"
+      },
+      {
+        "Id": 3,
+        "LastName": "ESPOSITA",
+        "FirstName": "TRAVIS"
+      },
+      {
+        "Id": 4,
+        "LastName": "ENGLEY",
+        "FirstName": "SIXTA"
+      },
+      {
+        "Id": 5,
+        "LastName": "DUNLOW",
+        "FirstName": "OSVALDO"
+      },
+      {
+        "Id": 6,
+        "LastName": "SLINGLAND",
+        "FirstName": "JOSETTE"
+      },
+      {
+        "Id": 7,
+        "LastName": "TOUSSAND",
+        "FirstName": "SHARRON"
+      },
+      {
+        "Id": 8,
+        "LastName": "HELING",
+        "FirstName": "RUPERT"
+      },
+      {
+        "Id": 9,
+        "LastName": "HAFFERKAMP",
+        "FirstName": "CUC"
+      },
+      {
+        "Id": 10,
+        "LastName": "DUKELOW",
+        "FirstName": "CORETTA"
+      },
+      {
+        "Id": 11,
+        "LastName": "STADICK",
+        "FirstName": "MIGDALIA"
+      },
+      {
+        "Id": 12,
+        "LastName": "MCMAHAN",
+        "FirstName": "MELLIE"
+      },
+      {
+        "Id": 13,
+        "LastName": "ARNN",
+        "FirstName": "KIP"
+      },
+      {
+        "Id": 14,
+        "LastName": "SOPKO",
+        "FirstName": "RAYFORD"
+      },
+      {
+        "Id": 15,
+        "LastName": "CALLENDAR",
+        "FirstName": "DAVID"
+      },
+      {
+        "Id": 16,
+        "LastName": "CRUZEN",
+        "FirstName": "ARIANE"
+      },
+      {
+        "Id": 17,
+        "LastName": "MESDAQ",
+        "FirstName": "CHARLENE"
+      },
+      {
+        "Id": 18,
+        "LastName": "DOMKOWSKI",
+        "FirstName": "ALMETA"
+      },
+      {
+        "Id": 19,
+        "LastName": "STENZ",
+        "FirstName": "NATACHA"
+      },
+      {
+        "Id": 20,
+        "LastName": "ZEME",
+        "FirstName": "STEPHEN"
+      }
+    ],
+    "goods": [
+      {
+        "Id": "20-BC-C-10",
+        "Flavor": "Chocolate",
+        "Food": "Cake",
+        "Price": 8.95
+      },
+      {
+        "Id": "20-BC-L-10",
+        "Flavor": "Lemon",
+        "Food": "Cake",
+        "Price": 8.95
+      },
+      {
+        "Id": "20-CA-7.5",
+        "Flavor": "Casino",
+        "Food": "Cake",
+        "Price": 15.95
+      },
+      {
+        "Id": "24-8x10",
+        "Flavor": "Opera",
+        "Food": "Cake",
+        "Price": 15.95
+      },
+      {
+        "Id": "25-STR-9",
+        "Flavor": "Strawberry",
+        "Food": "Cake",
+        "Price": 11.95
+      },
+      {
+        "Id": "26-8x10",
+        "Flavor": "Truffle",
+        "Food": "Cake",
+        "Price": 15.95
+      },
+      {
+        "Id": "45-CH",
+        "Flavor": "Chocolate",
+        "Food": "Eclair",
+        "Price": 3.25
+      },
+      {
+        "Id": "45-CO",
+        "Flavor": "Coffee",
+        "Food": "Eclair",
+        "Price": 3.5
+      },
+      {
+        "Id": "45-VA",
+        "Flavor": "Vanilla",
+        "Food": "Eclair",
+        "Price": 3.25
+      },
+      {
+        "Id": "46-11",
+        "Flavor": "Napoleon",
+        "Food": "Cake",
+        "Price": 13.49
+      },
+      {
+        "Id": "90-ALM-I",
+        "Flavor": "Almond",
+        "Food": "Tart",
+        "Price": 3.75
+      },
+      {
+        "Id": "90-APIE-10",
+        "Flavor": "Apple",
+        "Food": "Pie",
+        "Price": 5.25
+      },
+      {
+        "Id": "90-APP-11",
+        "Flavor": "Apple",
+        "Food": "Tart",
+        "Price": 3.25
+      },
+      {
+        "Id": "90-APR-PF",
+        "Flavor": "Apricot",
+        "Food": "Tart",
+        "Price": 3.25
+      },
+      {
+        "Id": "90-BER-11",
+        "Flavor": "Berry",
+        "Food": "Tart",
+        "Price": 3.25
+      },
+      {
+        "Id": "90-BLK-PF",
+        "Flavor": "Blackberry",
+        "Food": "Tart",
+        "Price": 3.25
+      },
+      {
+        "Id": "90-BLU-11",
+        "Flavor": "Blueberry",
+        "Food": "Tart",
+        "Price": 3.25
+      },
+      {
+        "Id": "90-CH-PF",
+        "Flavor": "Chocolate",
+        "Food": "Tart",
+        "Price": 3.75
+      },
+      {
+        "Id": "90-CHR-11",
+        "Flavor": "Cherry",
+        "Food": "Tart",
+        "Price": 3.25
+      },
+      {
+        "Id": "90-LEM-11",
+        "Flavor": "Lemon",
+        "Food": "Tart",
+        "Price": 3.25
+      },
+      {
+        "Id": "90-PEC-11",
+        "Flavor": "Pecan",
+        "Food": "Tart",
+        "Price": 3.75
+      },
+      {
+        "Id": "70-GA",
+        "Flavor": "Ganache",
+        "Food": "Cookie",
+        "Price": 1.15
+      },
+      {
+        "Id": "70-GON",
+        "Flavor": "Gongolais",
+        "Food": "Cookie",
+        "Price": 1.15
+      },
+      {
+        "Id": "70-R",
+        "Flavor": "Raspberry",
+        "Food": "Cookie",
+        "Price": 1.09
+      },
+      {
+        "Id": "70-LEM",
+        "Flavor": "Lemon",
+        "Food": "Cookie",
+        "Price": 0.79
+      },
+      {
+        "Id": "70-M-CH-DZ",
+        "Flavor": "Chocolate",
+        "Food": "Meringue",
+        "Price": 1.25
+      },
+      {
+        "Id": "70-M-VA-SM-DZ",
+        "Flavor": "Vanilla",
+        "Food": "Meringue",
+        "Price": 1.15
+      },
+      {
+        "Id": "70-MAR",
+        "Flavor": "Marzipan",
+        "Food": "Cookie",
+        "Price": 1.25
+      },
+      {
+        "Id": "70-TU",
+        "Flavor": "Tuile",
+        "Food": "Cookie",
+        "Price": 1.25
+      },
+      {
+        "Id": "70-W",
+        "Flavor": "Walnut",
+        "Food": "Cookie",
+        "Price": 0.79
+      },
+      {
+        "Id": "50-ALM",
+        "Flavor": "Almond",
+        "Food": "Croissant",
+        "Price": 1.45
+      },
+      {
+        "Id": "50-APP",
+        "Flavor": "Apple",
+        "Food": "Croissant",
+        "Price": 1.45
+      },
+      {
+        "Id": "50-APR",
+        "Flavor": "Apricot",
+        "Food": "Croissant",
+        "Price": 1.45
+      },
+      {
+        "Id": "50-CHS",
+        "Flavor": "Cheese",
+        "Food": "Croissant",
+        "Price": 1.75
+      },
+      {
+        "Id": "50-CH",
+        "Flavor": "Chocolate",
+        "Food": "Croissant",
+        "Price": 1.75
+      },
+      {
+        "Id": "51-APR",
+        "Flavor": "Apricot",
+        "Food": "Danish",
+        "Price": 1.15
+      },
+      {
+        "Id": "51-APP",
+        "Flavor": "Apple",
+        "Food": "Danish",
+        "Price": 1.15
+      },
+      {
+        "Id": "51-ATW",
+        "Flavor": "Almond",
+        "Food": "Twist",
+        "Price": 1.15
+      },
+      {
+        "Id": "51-BC",
+        "Flavor": "Almond",
+        "Food": "Bear Claw",
+        "Price": 1.95
+      },
+      {
+        "Id": "51-BLU",
+        "Flavor": "Blueberry",
+        "Food": "Danish",
+        "Price": 1.15
+      }
+    ],
+    "items": [
+      {
+        "Receipt": 18129,
+        "Ordinal": 1,
+        "Item": "70-TU"
+      },
+      {
+        "Receipt": 51991,
+        "Ordinal": 1,
+        "Item": "90-APIE-10"
+      },
+      {
+        "Receipt": 51991,
+        "Ordinal": 2,
+        "Item": "90-CH-PF"
+      },
+      {
+        "Receipt": 51991,
+        "Ordinal": 3,
+        "Item": "90-APP-11"
+      },
+      {
+        "Receipt": 51991,
+        "Ordinal": 4,
+        "Item": "26-8x10"
+      },
+      {
+        "Receipt": 83085,
+        "Ordinal": 1,
+        "Item": "25-STR-9"
+      },
+      {
+        "Receipt": 83085,
+        "Ordinal": 2,
+        "Item": "24-8x10"
+      },
+      {
+        "Receipt": 83085,
+        "Ordinal": 3,
+        "Item": "90-APR-PF"
+      },
+      {
+        "Receipt": 83085,
+        "Ordinal": 4,
+        "Item": "51-ATW"
+      },
+      {
+        "Receipt": 83085,
+        "Ordinal": 5,
+        "Item": "26-8x10"
+      },
+      {
+        "Receipt": 70723,
+        "Ordinal": 1,
+        "Item": "45-CO"
+      },
+      {
+        "Receipt": 13355,
+        "Ordinal": 1,
+        "Item": "24-8x10"
+      },
+      {
+        "Receipt": 13355,
+        "Ordinal": 2,
+        "Item": "70-LEM"
+      },
+      {
+        "Receipt": 13355,
+        "Ordinal": 3,
+        "Item": "46-11"
+      },
+      {
+        "Receipt": 52761,
+        "Ordinal": 1,
+        "Item": "90-ALM-I"
+      },
+      {
+        "Receipt": 52761,
+        "Ordinal": 2,
+        "Item": "26-8x10"
+      },
+      {
+        "Receipt": 52761,
+        "Ordinal": 3,
+        "Item": "50-CHS"
+      },
+      {
+        "Receipt": 52761,
+        "Ordinal": 4,
+        "Item": "90-BLK-PF"
+      },
+      {
+        "Receipt": 52761,
+        "Ordinal": 5,
+        "Item": "90-ALM-I"
+      },
+      {
+        "Receipt": 99002,
+        "Ordinal": 1,
+        "Item": "50-CHS"
+      },
+      {
+        "Receipt": 99002,
+        "Ordinal": 2,
+        "Item": "45-VA"
+      },
+      {
+        "Receipt": 58770,
+        "Ordinal": 1,
+        "Item": "50-CHS"
+      },
+      {
+        "Receipt": 58770,
+        "Ordinal": 2,
+        "Item": "46-11"
+      },
+      {
+        "Receipt": 58770,
+        "Ordinal": 3,
+        "Item": "45-CH"
+      },
+      {
+        "Receipt": 58770,
+        "Ordinal": 4,
+        "Item": "20-CA-7.5"
+      },
+      {
+        "Receipt": 84665,
+        "Ordinal": 1,
+        "Item": "90-BER-11"
+      },
+      {
+        "Receipt": 55944,
+        "Ordinal": 1,
+        "Item": "20-CA-7.5"
+      },
+      {
+        "Receipt": 55944,
+        "Ordinal": 2,
+        "Item": "90-LEM-11"
+      },
+      {
+        "Receipt": 55944,
+        "Ordinal": 3,
+        "Item": "70-R"
+      },
+      {
+        "Receipt": 55944,
+        "Ordinal": 4,
+        "Item": "70-R"
+      },
+      {
+        "Receipt": 55944,
+        "Ordinal": 5,
+        "Item": "50-CHS"
+      },
+      {
+        "Receipt": 42166,
+        "Ordinal": 1,
+        "Item": "70-M-VA-SM-DZ"
+      },
+      {
+        "Receipt": 16034,
+        "Ordinal": 1,
+        "Item": "46-11"
+      },
+      {
+        "Receipt": 16034,
+        "Ordinal": 2,
+        "Item": "26-8x10"
+      },
+      {
+        "Receipt": 16034,
+        "Ordinal": 3,
+        "Item": "45-CH"
+      },
+      {
+        "Receipt": 16034,
+        "Ordinal": 4,
+        "Item": "70-R"
+      },
+      {
+        "Receipt": 16034,
+        "Ordinal": 5,
+        "Item": "46-11"
+      },
+      {
+        "Receipt": 25906,
+        "Ordinal": 1,
+        "Item": "25-STR-9"
+      },
+      {
+        "Receipt": 27741,
+        "Ordinal": 1,
+        "Item": "90-BLK-PF"
+      },
+      {
+        "Receipt": 27741,
+        "Ordinal": 2,
+        "Item": "51-BC"
+      },
+      {
+        "Receipt": 27741,
+        "Ordinal": 3,
+        "Item": "90-APR-PF"
+      },
+      {
+        "Receipt": 64451,
+        "Ordinal": 1,
+        "Item": "90-BER-11"
+      },
+      {
+        "Receipt": 64451,
+        "Ordinal": 2,
+        "Item": "51-BC"
+      },
+      {
+        "Receipt": 64451,
+        "Ordinal": 3,
+        "Item": "24-8x10"
+      },
+      {
+        "Receipt": 64451,
+        "Ordinal": 4,
+        "Item": "90-BLK-PF"
+      },
+      {
+        "Receipt": 41028,
+        "Ordinal": 1,
+        "Item": "90-BER-11"
+      },
+      {
+        "Receipt": 73716,
+        "Ordinal": 1,
+        "Item": "90-PEC-11"
+      },
+      {
+        "Receipt": 73716,
+        "Ordinal": 2,
+        "Item": "90-ALM-I"
+      },
+      {
+        "Receipt": 73716,
+        "Ordinal": 3,
+        "Item": "70-LEM"
+      },
+      {
+        "Receipt": 73716,
+        "Ordinal": 4,
+        "Item": "50-CH"
+      }
+    ],
+    "receipts": [
+      {
+        "ReceiptNumber": 10013,
+        "Date": "17-Oct-2007",
+        "CustomerId": 15
+      },
+      {
+        "ReceiptNumber": 11548,
+        "Date": "21-Oct-2007",
+        "CustomerId": 13
+      },
+      {
+        "ReceiptNumber": 11891,
+        "Date": "30-Oct-2007",
+        "CustomerId": 7
+      },
+      {
+        "ReceiptNumber": 11923,
+        "Date": "9-Oct-2007",
+        "CustomerId": 15
+      },
+      {
+        "ReceiptNumber": 12396,
+        "Date": "10-Oct-2007",
+        "CustomerId": 10
+      },
+      {
+        "ReceiptNumber": 12698,
+        "Date": "23-Oct-2007",
+        "CustomerId": 19
+      },
+      {
+        "ReceiptNumber": 12800,
+        "Date": "22-Oct-2007",
+        "CustomerId": 11
+      },
+      {
+        "ReceiptNumber": 13355,
+        "Date": "19-Oct-2007",
+        "CustomerId": 7
+      },
+      {
+        "ReceiptNumber": 13496,
+        "Date": "30-Oct-2007",
+        "CustomerId": 11
+      },
+      {
+        "ReceiptNumber": 15286,
+        "Date": "11-Oct-2007",
+        "CustomerId": 6
+      },
+      {
+        "ReceiptNumber": 15584,
+        "Date": "13-Oct-2007",
+        "CustomerId": 3
+      },
+      {
+        "ReceiptNumber": 15904,
+        "Date": "6-Oct-2007",
+        "CustomerId": 13
+      },
+      {
+        "ReceiptNumber": 16034,
+        "Date": "10-Oct-2007",
+        "CustomerId": 4
+      },
+      {
+        "ReceiptNumber": 16532,
+        "Date": "21-Oct-2007",
+        "CustomerId": 4
+      },
+      {
+        "ReceiptNumber": 17488,
+        "Date": "20-Oct-2007",
+        "CustomerId": 6
+      },
+      {
+        "ReceiptNumber": 17685,
+        "Date": "2-Oct-2007",
+        "CustomerId": 12
+      },
+      {
+        "ReceiptNumber": 17729,
+        "Date": "16-Oct-2007",
+        "CustomerId": 16
+      },
+      {
+        "ReceiptNumber": 17947,
+        "Date": "27-Oct-2007",
+        "CustomerId": 7
+      },
+      {
+        "ReceiptNumber": 18129,
+        "Date": "28-Oct-2007",
+        "CustomerId": 15
+      },
+      {
+        "ReceiptNumber": 18567,
+        "Date": "13-Oct-2007",
+        "CustomerId": 7
+      },
+      {
+        "ReceiptNumber": 18951,
+        "Date": "14-Oct-2007",
+        "CustomerId": 20
+      },
+      {
+        "ReceiptNumber": 19002,
+        "Date": "19-Oct-2007",
+        "CustomerId": 6
+      },
+      {
+        "ReceiptNumber": 19258,
+        "Date": "25-Oct-2007",
+        "CustomerId": 5
+      },
+      {
+        "ReceiptNumber": 20127,
+        "Date": "7-Oct-2007",
+        "CustomerId": 15
+      },
+      {
+        "ReceiptNumber": 20411,
+        "Date": "8-Oct-2007",
+        "CustomerId": 7
+      },
+      {
+        "ReceiptNumber": 20913,
+        "Date": "7-Oct-2007",
+        "CustomerId": 8
+      },
+      {
+        "ReceiptNumber": 21040,
+        "Date": "3-Oct-2007",
+        "CustomerId": 6
+      },
+      {
+        "ReceiptNumber": 21162,
+        "Date": "4-Oct-2007",
+        "CustomerId": 8
+      },
+      {
+        "ReceiptNumber": 21545,
+        "Date": "22-Oct-2007",
+        "CustomerId": 12
+      },
+      {
+        "ReceiptNumber": 21622,
+        "Date": "10-Oct-2007",
+        "CustomerId": 7
+      },
+      {
+        "ReceiptNumber": 23034,
+        "Date": "15-Oct-2007",
+        "CustomerId": 17
+      },
+      {
+        "ReceiptNumber": 24200,
+        "Date": "16-Oct-2007",
+        "CustomerId": 9
+      },
+      {
+        "ReceiptNumber": 24829,
+        "Date": "7-Oct-2007",
+        "CustomerId": 15
+      },
+      {
+        "ReceiptNumber": 25121,
+        "Date": "20-Oct-2007",
+        "CustomerId": 18
+      },
+      {
+        "ReceiptNumber": 25906,
+        "Date": "29-Oct-2007",
+        "CustomerId": 15
+      },
+      {
+        "ReceiptNumber": 26148,
+        "Date": "19-Oct-2007",
+        "CustomerId": 20
+      },
+      {
+        "ReceiptNumber": 26198,
+        "Date": "12-Oct-2007",
+        "CustomerId": 11
+      },
+      {
+        "ReceiptNumber": 26240,
+        "Date": "7-Oct-2007",
+        "CustomerId": 16
+      },
+      {
+        "ReceiptNumber": 26741,
+        "Date": "24-Oct-2007",
+        "CustomerId": 7
+      },
+      {
+        "ReceiptNumber": 27192,
+        "Date": "28-Oct-2007",
+        "CustomerId": 9
+      },
+      {
+        "ReceiptNumber": 27741,
+        "Date": "25-Oct-2007",
+        "CustomerId": 8
+      },
+      {
+        "ReceiptNumber": 28117,
+        "Date": "9-Oct-2007",
+        "CustomerId": 5
+      },
+      {
+        "ReceiptNumber": 29226,
+        "Date": "26-Oct-2007",
+        "CustomerId": 14
+      },
+      {
+        "ReceiptNumber": 29908,
+        "Date": "14-Oct-2007",
+        "CustomerId": 13
+      },
+      {
+        "ReceiptNumber": 31233,
+        "Date": "20-Oct-2007",
+        "CustomerId": 13
+      },
+      {
+        "ReceiptNumber": 31874,
+        "Date": "13-Oct-2007",
+        "CustomerId": 2
+      },
+      {
+        "ReceiptNumber": 32565,
+        "Date": "24-Oct-2007",
+        "CustomerId": 14
+      },
+      {
+        "ReceiptNumber": 32701,
+        "Date": "19-Oct-2007",
+        "CustomerId": 16
+      },
+      {
+        "ReceiptNumber": 33060,
+        "Date": "29-Oct-2007",
+        "CustomerId": 20
+      },
+      {
+        "ReceiptNumber": 33456,
+        "Date": "5-Oct-2007",
+        "CustomerId": 16
+      }
+    ]
+  },
+  "data_truncated": [
+    "items",
+    "receipts"
+  ]
+}

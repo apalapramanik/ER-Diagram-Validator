@@ -1,0 +1,603 @@
+{
+  "name": "products_gen_characteristics",
+  "entities": [
+    {
+      "name": "Characteristics",
+      "attributes": [
+        {
+          "name": "characteristic_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "characteristic_type_code",
+          "type": "varchar(15)",
+          "nullable": false
+        },
+        {
+          "name": "characteristic_data_type",
+          "type": "varchar(10)",
+          "nullable": true
+        },
+        {
+          "name": "characteristic_name",
+          "type": "varchar(80)",
+          "nullable": true
+        },
+        {
+          "name": "other_characteristic_details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Product_Characteristics",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "characteristic_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "product_characteristic_value",
+          "type": "varchar(50)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "color_code",
+          "type": "varchar(15)",
+          "nullable": false
+        },
+        {
+          "name": "product_category_code",
+          "type": "varchar(15)",
+          "nullable": false
+        },
+        {
+          "name": "product_name",
+          "type": "varchar(80)",
+          "nullable": true
+        },
+        {
+          "name": "typical_buying_price",
+          "type": "varchar(20)",
+          "nullable": true
+        },
+        {
+          "name": "typical_selling_price",
+          "type": "varchar(20)",
+          "nullable": true
+        },
+        {
+          "name": "product_description",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "other_product_details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Ref_Characteristic_Types",
+      "attributes": [
+        {
+          "name": "characteristic_type_code",
+          "type": "varchar(15)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "characteristic_type_description",
+          "type": "varchar(80)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Ref_Colors",
+      "attributes": [
+        {
+          "name": "color_code",
+          "type": "varchar(15)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "color_description",
+          "type": "varchar(80)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Ref_Product_Categories",
+      "attributes": [
+        {
+          "name": "product_category_code",
+          "type": "varchar(15)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "product_category_description",
+          "type": "varchar(80)",
+          "nullable": true
+        },
+        {
+          "name": "unit_of_measure",
+          "type": "varchar(20)",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Characteristics.characteristic_type_code->Ref_Characteristic_Types.characteristic_type_code",
+      "from": "Characteristics",
+      "from_attr": "characteristic_type_code",
+      "to": "Ref_Characteristic_Types",
+      "to_attr": "characteristic_type_code",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Product_Characteristics.product_id->Products.product_id",
+      "from": "Product_Characteristics",
+      "from_attr": "product_id",
+      "to": "Products",
+      "to_attr": "product_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Product_Characteristics.characteristic_id->Characteristics.characteristic_id",
+      "from": "Product_Characteristics",
+      "from_attr": "characteristic_id",
+      "to": "Characteristics",
+      "to_attr": "characteristic_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Products.color_code->Ref_Colors.color_code",
+      "from": "Products",
+      "from_attr": "color_code",
+      "to": "Ref_Colors",
+      "to_attr": "color_code",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Products.product_category_code->Ref_Product_Categories.product_category_code",
+      "from": "Products",
+      "from_attr": "product_category_code",
+      "to": "Ref_Product_Categories",
+      "to_attr": "product_category_code",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Characteristics": [
+      {
+        "characteristic_id": 1,
+        "characteristic_type_code": "Grade",
+        "characteristic_data_type": "numquam",
+        "characteristic_name": "slow",
+        "other_characteristic_details": null
+      },
+      {
+        "characteristic_id": 2,
+        "characteristic_type_code": "Grade",
+        "characteristic_data_type": "doloribus",
+        "characteristic_name": "fast",
+        "other_characteristic_details": null
+      },
+      {
+        "characteristic_id": 3,
+        "characteristic_type_code": "Purity",
+        "characteristic_data_type": "rem",
+        "characteristic_name": "warm",
+        "other_characteristic_details": null
+      },
+      {
+        "characteristic_id": 4,
+        "characteristic_type_code": "Grade",
+        "characteristic_data_type": "aut",
+        "characteristic_name": "hot",
+        "other_characteristic_details": null
+      },
+      {
+        "characteristic_id": 5,
+        "characteristic_type_code": "Purity",
+        "characteristic_data_type": "impedit",
+        "characteristic_name": "hot",
+        "other_characteristic_details": null
+      },
+      {
+        "characteristic_id": 6,
+        "characteristic_type_code": "Purity",
+        "characteristic_data_type": "qui",
+        "characteristic_name": "warm",
+        "other_characteristic_details": null
+      },
+      {
+        "characteristic_id": 7,
+        "characteristic_type_code": "Grade",
+        "characteristic_data_type": "et",
+        "characteristic_name": "cool",
+        "other_characteristic_details": null
+      },
+      {
+        "characteristic_id": 8,
+        "characteristic_type_code": "Grade",
+        "characteristic_data_type": "dolores",
+        "characteristic_name": "cool",
+        "other_characteristic_details": null
+      },
+      {
+        "characteristic_id": 9,
+        "characteristic_type_code": "Grade",
+        "characteristic_data_type": "quam",
+        "characteristic_name": "cool",
+        "other_characteristic_details": null
+      },
+      {
+        "characteristic_id": 10,
+        "characteristic_type_code": "Grade",
+        "characteristic_data_type": "velit",
+        "characteristic_name": "fast",
+        "other_characteristic_details": null
+      },
+      {
+        "characteristic_id": 11,
+        "characteristic_type_code": "Purity",
+        "characteristic_data_type": "at",
+        "characteristic_name": "fast",
+        "other_characteristic_details": null
+      },
+      {
+        "characteristic_id": 12,
+        "characteristic_type_code": "Grade",
+        "characteristic_data_type": "totam",
+        "characteristic_name": "error",
+        "other_characteristic_details": null
+      },
+      {
+        "characteristic_id": 13,
+        "characteristic_type_code": "Purity",
+        "characteristic_data_type": "mollitia",
+        "characteristic_name": "slow",
+        "other_characteristic_details": null
+      },
+      {
+        "characteristic_id": 14,
+        "characteristic_type_code": "Purity",
+        "characteristic_data_type": "placeat",
+        "characteristic_name": "slow",
+        "other_characteristic_details": null
+      },
+      {
+        "characteristic_id": 15,
+        "characteristic_type_code": "Grade",
+        "characteristic_data_type": "facere",
+        "characteristic_name": "slow",
+        "other_characteristic_details": null
+      }
+    ],
+    "Product_Characteristics": [
+      {
+        "product_id": 13,
+        "characteristic_id": 13,
+        "product_characteristic_value": "low"
+      },
+      {
+        "product_id": 11,
+        "characteristic_id": 2,
+        "product_characteristic_value": "low"
+      },
+      {
+        "product_id": 5,
+        "characteristic_id": 15,
+        "product_characteristic_value": "low"
+      },
+      {
+        "product_id": 1,
+        "characteristic_id": 13,
+        "product_characteristic_value": "low"
+      },
+      {
+        "product_id": 7,
+        "characteristic_id": 12,
+        "product_characteristic_value": "low"
+      },
+      {
+        "product_id": 11,
+        "characteristic_id": 6,
+        "product_characteristic_value": "low"
+      },
+      {
+        "product_id": 7,
+        "characteristic_id": 2,
+        "product_characteristic_value": "medium"
+      },
+      {
+        "product_id": 12,
+        "characteristic_id": 10,
+        "product_characteristic_value": "medium"
+      },
+      {
+        "product_id": 8,
+        "characteristic_id": 11,
+        "product_characteristic_value": "high"
+      },
+      {
+        "product_id": 14,
+        "characteristic_id": 4,
+        "product_characteristic_value": "medium"
+      },
+      {
+        "product_id": 11,
+        "characteristic_id": 3,
+        "product_characteristic_value": "medium"
+      },
+      {
+        "product_id": 6,
+        "characteristic_id": 15,
+        "product_characteristic_value": "high"
+      },
+      {
+        "product_id": 11,
+        "characteristic_id": 3,
+        "product_characteristic_value": "high"
+      },
+      {
+        "product_id": 6,
+        "characteristic_id": 10,
+        "product_characteristic_value": "high"
+      },
+      {
+        "product_id": 12,
+        "characteristic_id": 2,
+        "product_characteristic_value": "high"
+      }
+    ],
+    "Products": [
+      {
+        "product_id": 1,
+        "color_code": "4",
+        "product_category_code": "Spices",
+        "product_name": "cumin",
+        "typical_buying_price": "",
+        "typical_selling_price": "2878.3",
+        "product_description": "et",
+        "other_product_details": null
+      },
+      {
+        "product_id": 2,
+        "color_code": "2",
+        "product_category_code": "Spices",
+        "product_name": "peper",
+        "typical_buying_price": "352447.2874677",
+        "typical_selling_price": "1892070.2803543",
+        "product_description": "rerum",
+        "other_product_details": null
+      },
+      {
+        "product_id": 3,
+        "color_code": "9",
+        "product_category_code": "Herbs",
+        "product_name": "basil",
+        "typical_buying_price": "503.8431967",
+        "typical_selling_price": "0.1859512",
+        "product_description": "officia",
+        "other_product_details": null
+      },
+      {
+        "product_id": 4,
+        "color_code": "1",
+        "product_category_code": "Herbs",
+        "product_name": "borage",
+        "typical_buying_price": "",
+        "typical_selling_price": "10377614.847385",
+        "product_description": "blanditiis",
+        "other_product_details": null
+      },
+      {
+        "product_id": 5,
+        "color_code": "4",
+        "product_category_code": "Spices",
+        "product_name": "chili",
+        "typical_buying_price": "",
+        "typical_selling_price": "39446",
+        "product_description": "eius",
+        "other_product_details": null
+      },
+      {
+        "product_id": 6,
+        "color_code": "4",
+        "product_category_code": "Seeds",
+        "product_name": "ginger",
+        "typical_buying_price": "5.578",
+        "typical_selling_price": "52735.6101",
+        "product_description": "doloribus",
+        "other_product_details": null
+      },
+      {
+        "product_id": 7,
+        "color_code": "9",
+        "product_category_code": "Seeds",
+        "product_name": "sesame",
+        "typical_buying_price": "1284268.0659",
+        "typical_selling_price": "68205825.7",
+        "product_description": "et",
+        "other_product_details": null
+      },
+      {
+        "product_id": 8,
+        "color_code": "9",
+        "product_category_code": "Herbs",
+        "product_name": "caraway",
+        "typical_buying_price": "24493",
+        "typical_selling_price": "",
+        "product_description": "nulla",
+        "other_product_details": null
+      },
+      {
+        "product_id": 9,
+        "color_code": "2",
+        "product_category_code": "Herbs",
+        "product_name": "catnip",
+        "typical_buying_price": "12008702.623",
+        "typical_selling_price": "21577.891642",
+        "product_description": "vel",
+        "other_product_details": null
+      },
+      {
+        "product_id": 10,
+        "color_code": "5",
+        "product_category_code": "Seeds",
+        "product_name": "flax",
+        "typical_buying_price": "339404395.7",
+        "typical_selling_price": "59622629.74",
+        "product_description": "et",
+        "other_product_details": null
+      },
+      {
+        "product_id": 11,
+        "color_code": "7",
+        "product_category_code": "Herbs",
+        "product_name": "chervil",
+        "typical_buying_price": "",
+        "typical_selling_price": "",
+        "product_description": "minus",
+        "other_product_details": null
+      },
+      {
+        "product_id": 12,
+        "color_code": "4",
+        "product_category_code": "Seeds",
+        "product_name": "voluptatem",
+        "typical_buying_price": "162",
+        "typical_selling_price": "149",
+        "product_description": "officia",
+        "other_product_details": null
+      },
+      {
+        "product_id": 13,
+        "color_code": "5",
+        "product_category_code": "Spices",
+        "product_name": "cinnam",
+        "typical_buying_price": "1686539.4",
+        "typical_selling_price": "17595111.4",
+        "product_description": "nisi",
+        "other_product_details": null
+      },
+      {
+        "product_id": 14,
+        "color_code": "4",
+        "product_category_code": "Seeds",
+        "product_name": "lotus",
+        "typical_buying_price": "43221310.465574",
+        "typical_selling_price": "63589.4054376",
+        "product_description": "exercitationem",
+        "other_product_details": null
+      },
+      {
+        "product_id": 15,
+        "color_code": "2",
+        "product_category_code": "Herbs",
+        "product_name": "laurel",
+        "typical_buying_price": "",
+        "typical_selling_price": "57857",
+        "product_description": "ut",
+        "other_product_details": null
+      }
+    ],
+    "Ref_Characteristic_Types": [
+      {
+        "characteristic_type_code": "Grade",
+        "characteristic_type_description": "Grade"
+      },
+      {
+        "characteristic_type_code": "Purity",
+        "characteristic_type_description": "Purity"
+      }
+    ],
+    "Ref_Colors": [
+      {
+        "color_code": "9",
+        "color_description": "red"
+      },
+      {
+        "color_code": "5",
+        "color_description": "green"
+      },
+      {
+        "color_code": "1",
+        "color_description": "yellow"
+      },
+      {
+        "color_code": "4",
+        "color_description": "blue"
+      },
+      {
+        "color_code": "7",
+        "color_description": "black"
+      },
+      {
+        "color_code": "2",
+        "color_description": "white"
+      },
+      {
+        "color_code": "8",
+        "color_description": "purple"
+      },
+      {
+        "color_code": "3",
+        "color_description": "gray"
+      }
+    ],
+    "Ref_Product_Categories": [
+      {
+        "product_category_code": "Herbs",
+        "product_category_description": "Herbs",
+        "unit_of_measure": "Handful             "
+      },
+      {
+        "product_category_code": "Seeds",
+        "product_category_description": "Seeds",
+        "unit_of_measure": "Weight - pound,kilo."
+      },
+      {
+        "product_category_code": "Spices",
+        "product_category_description": "Spices",
+        "unit_of_measure": "Weight - pound,kilo."
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_train_dev"
+}

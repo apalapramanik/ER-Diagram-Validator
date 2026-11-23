@@ -1,0 +1,262 @@
+{
+  "name": "spider_test__spider_test__debate__clean__s2v0",
+  "entities": [
+    {
+      "name": "debate",
+      "attributes": [
+        {
+          "name": "Debate_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Date",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Venue",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Num_of_Audience",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "debate_people",
+      "attributes": [
+        {
+          "name": "Debate_ID",
+          "type": "varchar",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Affirmative",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Negative",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "If_Affirmative_Win",
+          "type": "bool",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "people",
+      "attributes": [
+        {
+          "name": "People_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "District",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Party",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Age",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "debate_people.Negative->people.People_ID",
+      "from": "debate_people",
+      "from_attr": "Negative",
+      "to": "people",
+      "to_attr": "People_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "debate_people.Affirmative->people.People_ID",
+      "from": "debate_people",
+      "from_attr": "Affirmative",
+      "to": "debate",
+      "to_attr": "Debate_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "debate_people.Debate_ID->debate.Debate_ID",
+      "from": "debate_people",
+      "from_attr": "Debate_ID",
+      "to": "debate",
+      "to_attr": "Debate_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "debate": [
+      {
+        "Debate_ID": 1,
+        "Date": "October 21, 2011",
+        "Venue": "Manama , Bahrain",
+        "Num_of_Audience": 342
+      },
+      {
+        "Debate_ID": 2,
+        "Date": "December 17, 2014",
+        "Venue": "Doha , Qatar",
+        "Num_of_Audience": 134
+      },
+      {
+        "Debate_ID": 3,
+        "Date": "August 3, 2015",
+        "Venue": "Manama , Bahrain",
+        "Num_of_Audience": 90
+      },
+      {
+        "Debate_ID": 4,
+        "Date": "October 27, 2015",
+        "Venue": "Manama , Bahrain",
+        "Num_of_Audience": 209
+      },
+      {
+        "Debate_ID": 5,
+        "Date": "January 12, 2017",
+        "Venue": "Dubai , UAE",
+        "Num_of_Audience": 313
+      },
+      {
+        "Debate_ID": 6,
+        "Date": "January 21, 2017",
+        "Venue": "Abu Dhabi , UAE",
+        "Num_of_Audience": 159
+      }
+    ],
+    "debate_people": [
+      {
+        "Debate_ID": 1,
+        "Affirmative": 1,
+        "Negative": 10,
+        "If_Affirmative_Win": "F"
+      },
+      {
+        "Debate_ID": 5,
+        "Affirmative": 2,
+        "Negative": 8,
+        "If_Affirmative_Win": "F"
+      },
+      {
+        "Debate_ID": 3,
+        "Affirmative": 4,
+        "Negative": 7,
+        "If_Affirmative_Win": "T"
+      },
+      {
+        "Debate_ID": 6,
+        "Affirmative": 5,
+        "Negative": 6,
+        "If_Affirmative_Win": "T"
+      },
+      {
+        "Debate_ID": 4,
+        "Affirmative": 5,
+        "Negative": 8,
+        "If_Affirmative_Win": "F"
+      }
+    ],
+    "people": [
+      {
+        "People_ID": 1,
+        "District": "New York 1",
+        "Name": "Luther C. Carter",
+        "Party": "Republican",
+        "Age": 35
+      },
+      {
+        "People_ID": 2,
+        "District": "New York 2",
+        "Name": "James Humphrey",
+        "Party": "Republican",
+        "Age": 38
+      },
+      {
+        "People_ID": 3,
+        "District": "New York 3",
+        "Name": "Daniel Sickles",
+        "Party": "Democratic",
+        "Age": 46
+      },
+      {
+        "People_ID": 4,
+        "District": "New York 4",
+        "Name": "Thomas J. Barr",
+        "Party": "Independent Democrat",
+        "Age": 48
+      },
+      {
+        "People_ID": 5,
+        "District": "New York 5",
+        "Name": "William B. Maclay",
+        "Party": "Democratic",
+        "Age": 36
+      },
+      {
+        "People_ID": 6,
+        "District": "New York 6",
+        "Name": "John Cochrane",
+        "Party": "Democratic",
+        "Age": 46
+      },
+      {
+        "People_ID": 7,
+        "District": "New York 7",
+        "Name": "George Briggs",
+        "Party": "Republican",
+        "Age": 42
+      },
+      {
+        "People_ID": 8,
+        "District": "New York 8",
+        "Name": "Horace F. Clark",
+        "Party": "Anti-Lecompton Democrat",
+        "Age": 45
+      },
+      {
+        "People_ID": 9,
+        "District": "New York 9",
+        "Name": "John B. Haskin",
+        "Party": "Anti-Lecompton Democrat",
+        "Age": 43
+      },
+      {
+        "People_ID": 10,
+        "District": "New York 10",
+        "Name": "Charles Van Wyck",
+        "Party": "Republican",
+        "Age": 36
+      }
+    ]
+  }
+}

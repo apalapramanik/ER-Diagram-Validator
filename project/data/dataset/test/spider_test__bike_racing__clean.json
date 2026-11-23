@@ -1,0 +1,285 @@
+{
+  "name": "spider_test__bike_racing__clean",
+  "entities": [
+    {
+      "name": "bike",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "product_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "weight",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "price",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "material",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "cyclist",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "heat",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "nation",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "result",
+          "type": "real",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "cyclists_own_bikes",
+      "attributes": [
+        {
+          "name": "cyclist_id",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "bike_id",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "purchase_year",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "cyclists_own_bikes.bike_id->bike.id",
+      "from": "cyclists_own_bikes",
+      "from_attr": "bike_id",
+      "to": "bike",
+      "to_attr": "id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "cyclists_own_bikes.cyclist_id->cyclist.id",
+      "from": "cyclists_own_bikes",
+      "from_attr": "cyclist_id",
+      "to": "cyclist",
+      "to_attr": "id",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "bike": [
+      {
+        "id": 1,
+        "product_name": "BIANCHI SPECIALISSIMA",
+        "weight": 780,
+        "price": 9999.0,
+        "material": "Carbon CC"
+      },
+      {
+        "id": 2,
+        "product_name": "CANNONDALE SUPERSIX EVO HI-MOD DURA ACE",
+        "weight": 850,
+        "price": 5330.0,
+        "material": "carbon fiber"
+      },
+      {
+        "id": 3,
+        "product_name": "CANYON AEROAD CF SLX 8.0 DI2",
+        "weight": 880,
+        "price": 3050.0,
+        "material": "Toray T700 and T800 carbon fiber"
+      },
+      {
+        "id": 4,
+        "product_name": "GIANT TCR ADVANCED SL 0",
+        "weight": 750,
+        "price": 9000.0,
+        "material": "Carbon CC"
+      },
+      {
+        "id": 5,
+        "product_name": "Ibis",
+        "weight": 800,
+        "price": 3599.0,
+        "material": "Carbon CC"
+      },
+      {
+        "id": 6,
+        "product_name": "Ibis ||",
+        "weight": 760,
+        "price": 5000.0,
+        "material": "carbon fiber"
+      }
+    ],
+    "cyclist": [
+      {
+        "id": 1,
+        "heat": 4,
+        "name": "Bradley Wiggins",
+        "nation": "Great Britain",
+        "result": "4:16.571"
+      },
+      {
+        "id": 2,
+        "heat": 3,
+        "name": "Hayden Roulston",
+        "nation": "New Zealand",
+        "result": "4:19.232"
+      },
+      {
+        "id": 3,
+        "heat": 1,
+        "name": "Steven Burke",
+        "nation": "Great Britain",
+        "result": "4:21.558"
+      },
+      {
+        "id": 4,
+        "heat": 2,
+        "name": "Alexei Markov",
+        "nation": "Russia",
+        "result": "4:22.308"
+      },
+      {
+        "id": 5,
+        "heat": 1,
+        "name": "Volodymyr Dyudya",
+        "nation": "Ukraine",
+        "result": "4:22.471"
+      },
+      {
+        "id": 6,
+        "heat": 2,
+        "name": "Antonio Tauler",
+        "nation": "Spain",
+        "result": "4:24.974"
+      },
+      {
+        "id": 7,
+        "heat": 4,
+        "name": "Alexander Serov",
+        "nation": "Russia",
+        "result": "4:25.391"
+      },
+      {
+        "id": 8,
+        "heat": 3,
+        "name": "Taylor Phinney",
+        "nation": "United States",
+        "result": "4:26.644"
+      }
+    ],
+    "cyclists_own_bikes": [
+      {
+        "cyclist_id": 1,
+        "bike_id": 2,
+        "purchase_year": 2011
+      },
+      {
+        "cyclist_id": 1,
+        "bike_id": 3,
+        "purchase_year": 2015
+      },
+      {
+        "cyclist_id": 2,
+        "bike_id": 3,
+        "purchase_year": 2017
+      },
+      {
+        "cyclist_id": 2,
+        "bike_id": 5,
+        "purchase_year": 2013
+      },
+      {
+        "cyclist_id": 2,
+        "bike_id": 4,
+        "purchase_year": 2018
+      },
+      {
+        "cyclist_id": 3,
+        "bike_id": 4,
+        "purchase_year": 2017
+      },
+      {
+        "cyclist_id": 4,
+        "bike_id": 4,
+        "purchase_year": 2017
+      },
+      {
+        "cyclist_id": 5,
+        "bike_id": 5,
+        "purchase_year": 2016
+      },
+      {
+        "cyclist_id": 6,
+        "bike_id": 5,
+        "purchase_year": 2016
+      },
+      {
+        "cyclist_id": 7,
+        "bike_id": 5,
+        "purchase_year": 2010
+      },
+      {
+        "cyclist_id": 7,
+        "bike_id": 4,
+        "purchase_year": 2011
+      },
+      {
+        "cyclist_id": 7,
+        "bike_id": 2,
+        "purchase_year": 2012
+      },
+      {
+        "cyclist_id": 7,
+        "bike_id": 1,
+        "purchase_year": 2013
+      },
+      {
+        "cyclist_id": 7,
+        "bike_id": 3,
+        "purchase_year": 2014
+      }
+    ]
+  }
+}

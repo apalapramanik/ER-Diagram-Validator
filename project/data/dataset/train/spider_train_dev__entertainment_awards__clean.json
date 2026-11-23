@@ -1,0 +1,227 @@
+{
+  "name": "spider_train_dev__entertainment_awards__clean",
+  "entities": [
+    {
+      "name": "artwork",
+      "attributes": [
+        {
+          "name": "Artwork_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "festival_detail",
+      "attributes": [
+        {
+          "name": "Festival_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Festival_Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Chair_Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Year",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Num_of_Audience",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "nomination",
+      "attributes": [
+        {
+          "name": "Artwork_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Festival_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Result",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "nomination.Festival_ID->festival_detail.Festival_ID",
+      "from": "nomination",
+      "from_attr": "Festival_ID",
+      "to": "festival_detail",
+      "to_attr": "Festival_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "nomination.Artwork_ID->artwork.Artwork_ID",
+      "from": "nomination",
+      "from_attr": "Artwork_ID",
+      "to": "artwork",
+      "to_attr": "Artwork_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "artwork": [
+      {
+        "Artwork_ID": 1,
+        "Type": "Program Music/Variety Show",
+        "Name": "Indonesian Idol"
+      },
+      {
+        "Artwork_ID": 2,
+        "Type": "Program Music/Variety Show",
+        "Name": "I Know"
+      },
+      {
+        "Artwork_ID": 3,
+        "Type": "Presenter Music/Variety Show",
+        "Name": "Loving you"
+      },
+      {
+        "Artwork_ID": 4,
+        "Type": "Program Music/Variety Show",
+        "Name": "Why"
+      },
+      {
+        "Artwork_ID": 5,
+        "Type": "Presenter Music/Variety Show",
+        "Name": "Boys"
+      },
+      {
+        "Artwork_ID": 6,
+        "Type": "Program Talent Show",
+        "Name": "Cats"
+      },
+      {
+        "Artwork_ID": 7,
+        "Type": "Presenter Talent Show",
+        "Name": "Daniel Mananta"
+      },
+      {
+        "Artwork_ID": 8,
+        "Type": "Program Talent Show",
+        "Name": "Martin"
+      },
+      {
+        "Artwork_ID": 9,
+        "Type": "Presenter Talent Show",
+        "Name": "Back Home"
+      }
+    ],
+    "festival_detail": [
+      {
+        "Festival_ID": 1,
+        "Festival_Name": "Panasonic Awards",
+        "Chair_Name": "Raymond Floyd",
+        "Location": "United States",
+        "Year": 2006,
+        "Num_of_Audience": 152
+      },
+      {
+        "Festival_ID": 2,
+        "Festival_Name": "Flower Awards",
+        "Chair_Name": "Charles Coody",
+        "Location": "United States",
+        "Year": 2007,
+        "Num_of_Audience": 155
+      },
+      {
+        "Festival_ID": 3,
+        "Festival_Name": "Cherry Awards",
+        "Chair_Name": "Doug Ford",
+        "Location": "United States",
+        "Year": 2007,
+        "Num_of_Audience": 160
+      },
+      {
+        "Festival_ID": 4,
+        "Festival_Name": "Gobel Awards",
+        "Chair_Name": "Arnold Palmer",
+        "Location": "United States",
+        "Year": 2008,
+        "Num_of_Audience": 160
+      },
+      {
+        "Festival_ID": 5,
+        "Festival_Name": "LA Awards",
+        "Chair_Name": "Lucy Lu",
+        "Location": "United States",
+        "Year": 2010,
+        "Num_of_Audience": 161
+      }
+    ],
+    "nomination": [
+      {
+        "Artwork_ID": 1,
+        "Festival_ID": 2,
+        "Result": "Nominated"
+      },
+      {
+        "Artwork_ID": 2,
+        "Festival_ID": 2,
+        "Result": "Won"
+      },
+      {
+        "Artwork_ID": 3,
+        "Festival_ID": 1,
+        "Result": "Nominated"
+      },
+      {
+        "Artwork_ID": 4,
+        "Festival_ID": 1,
+        "Result": "Won"
+      },
+      {
+        "Artwork_ID": 8,
+        "Festival_ID": 5,
+        "Result": "Nominated"
+      },
+      {
+        "Artwork_ID": 9,
+        "Festival_ID": 5,
+        "Result": "Nominated"
+      }
+    ]
+  }
+}

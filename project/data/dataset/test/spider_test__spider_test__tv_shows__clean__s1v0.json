@@ -1,0 +1,549 @@
+{
+  "name": "spider_test__spider_test__tv_shows__clean__s1v0",
+  "entities": [
+    {
+      "name": "city_channel",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "City",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Station_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Owned_Since",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Affiliation",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "city_channel_radio",
+      "attributes": [
+        {
+          "name": "City_channel_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Radio_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Is_online",
+          "type": "bool",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "city_channel_tv_show",
+      "attributes": [
+        {
+          "name": "City_channel_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "tv_show_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Is_online",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "Is_free",
+          "type": "bool",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "radio",
+      "attributes": [
+        {
+          "name": "Radio_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Transmitter",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Radio_MHz",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "2FM_MHz",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "RnaG_MHz",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Lyric_FM_MHz",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "ERP_kW",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "tv_show",
+      "attributes": [
+        {
+          "name": "tv_show_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "tv_show_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Sub_tittle",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Next_show_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Original_Airdate",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "city_channel_radio.Radio_ID->radio.Radio_ID",
+      "from": "city_channel_radio",
+      "from_attr": "Radio_ID",
+      "to": "radio",
+      "to_attr": "Radio_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "city_channel_radio.City_channel_ID->city_channel.ID",
+      "from": "city_channel_radio",
+      "from_attr": "City_channel_ID",
+      "to": "city_channel",
+      "to_attr": "ID",
+      "cardinality": "M:N"
+    },
+    {
+      "name": "city_channel_tv_show.tv_show_ID->tv_show.tv_show_ID",
+      "from": "city_channel_tv_show",
+      "from_attr": "tv_show_ID",
+      "to": "tv_show",
+      "to_attr": "tv_show_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "city_channel_tv_show.City_channel_ID->city_channel.ID",
+      "from": "city_channel_tv_show",
+      "from_attr": "City_channel_ID",
+      "to": "city_channel",
+      "to_attr": "ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "city_channel": [
+      {
+        "ID": 1,
+        "City": "Phoenix",
+        "Station_name": "KNXV-TV",
+        "Owned_Since": 1985.0,
+        "Affiliation": "ABC"
+      },
+      {
+        "ID": 2,
+        "City": "Bakersfield, California",
+        "Station_name": "KERO-TV",
+        "Owned_Since": 2011.0,
+        "Affiliation": "ABC"
+      },
+      {
+        "ID": 3,
+        "City": "Bakersfield, California",
+        "Station_name": "KZKC-LP",
+        "Owned_Since": 2011.0,
+        "Affiliation": "Azteca Am\u00e9rica"
+      },
+      {
+        "ID": 4,
+        "City": "San Diego",
+        "Station_name": "KGTV",
+        "Owned_Since": 2011.0,
+        "Affiliation": "ABC"
+      },
+      {
+        "ID": 5,
+        "City": "San Diego",
+        "Station_name": "KZSD-LP",
+        "Owned_Since": 2011.0,
+        "Affiliation": "Azteca Am\u00e9rica"
+      },
+      {
+        "ID": 6,
+        "City": "Colorado Springs, Colorado",
+        "Station_name": "KZKS-LP",
+        "Owned_Since": 2011.0,
+        "Affiliation": "Azteca Am\u00e9rica"
+      },
+      {
+        "ID": 7,
+        "City": "Denver",
+        "Station_name": "KMGH-TV",
+        "Owned_Since": 2011.0,
+        "Affiliation": "ABC"
+      },
+      {
+        "ID": 8,
+        "City": "Denver",
+        "Station_name": "KZCO-LP",
+        "Owned_Since": 2011.0,
+        "Affiliation": "Azteca Am\u00e9rica"
+      },
+      {
+        "ID": 9,
+        "City": "Fort Collins, Colorado",
+        "Station_name": "KZFC-LP",
+        "Owned_Since": 2011.0,
+        "Affiliation": "Azteca Am\u00e9rica"
+      },
+      {
+        "ID": 10,
+        "City": "Tampa \u2013 St. Petersburg",
+        "Station_name": "WFTS-TV",
+        "Owned_Since": 1986.0,
+        "Affiliation": "ABC"
+      },
+      {
+        "ID": 11,
+        "City": "West Palm Beach",
+        "Station_name": "WPTV",
+        "Owned_Since": 1961.0,
+        "Affiliation": "NBC"
+      },
+      {
+        "ID": 12,
+        "City": "Indianapolis",
+        "Station_name": "WRTV",
+        "Owned_Since": 2011.0,
+        "Affiliation": "ABC"
+      },
+      {
+        "ID": 13,
+        "City": "Baltimore",
+        "Station_name": "WMAR-TV",
+        "Owned_Since": 1991.0,
+        "Affiliation": "ABC"
+      },
+      {
+        "ID": 14,
+        "City": "Detroit",
+        "Station_name": "WXYZ-TV",
+        "Owned_Since": 1986.0,
+        "Affiliation": "ABC"
+      }
+    ],
+    "city_channel_radio": [
+      {
+        "City_channel_ID": 1,
+        "Radio_ID": 1,
+        "Is_online": "T"
+      },
+      {
+        "City_channel_ID": 2,
+        "Radio_ID": 2,
+        "Is_online": "T"
+      },
+      {
+        "City_channel_ID": 3,
+        "Radio_ID": 3,
+        "Is_online": "F"
+      },
+      {
+        "City_channel_ID": 4,
+        "Radio_ID": 4,
+        "Is_online": "T"
+      },
+      {
+        "City_channel_ID": 10,
+        "Radio_ID": 1,
+        "Is_online": "F"
+      },
+      {
+        "City_channel_ID": 6,
+        "Radio_ID": 1,
+        "Is_online": "T"
+      },
+      {
+        "City_channel_ID": 7,
+        "Radio_ID": 5,
+        "Is_online": "F"
+      },
+      {
+        "City_channel_ID": 8,
+        "Radio_ID": 3,
+        "Is_online": "T"
+      },
+      {
+        "City_channel_ID": 4,
+        "Radio_ID": 6,
+        "Is_online": "T"
+      },
+      {
+        "City_channel_ID": 12,
+        "Radio_ID": 2,
+        "Is_online": "F"
+      }
+    ],
+    "city_channel_tv_show": [
+      {
+        "City_channel_ID": 12,
+        "tv_show_ID": 2,
+        "Is_online": "T",
+        "Is_free": "F"
+      },
+      {
+        "City_channel_ID": 13,
+        "tv_show_ID": 1,
+        "Is_online": "T",
+        "Is_free": "F"
+      },
+      {
+        "City_channel_ID": 14,
+        "tv_show_ID": 1,
+        "Is_online": "F",
+        "Is_free": "F"
+      },
+      {
+        "City_channel_ID": 11,
+        "tv_show_ID": 4,
+        "Is_online": "T",
+        "Is_free": "T"
+      },
+      {
+        "City_channel_ID": 1,
+        "tv_show_ID": 2,
+        "Is_online": "T",
+        "Is_free": "F"
+      },
+      {
+        "City_channel_ID": 2,
+        "tv_show_ID": 3,
+        "Is_online": "F",
+        "Is_free": "F"
+      },
+      {
+        "City_channel_ID": 5,
+        "tv_show_ID": 1,
+        "Is_online": "T",
+        "Is_free": "T"
+      },
+      {
+        "City_channel_ID": 7,
+        "tv_show_ID": 2,
+        "Is_online": "T",
+        "Is_free": "T"
+      }
+    ],
+    "radio": [
+      {
+        "Radio_ID": 1,
+        "Transmitter": "Cairn Hill",
+        "Radio_MHz": "89.8",
+        "2FM_MHz": "N/A",
+        "RnaG_MHz": "N/A",
+        "Lyric_FM_MHz": "N/A",
+        "ERP_kW": "16"
+      },
+      {
+        "Radio_ID": 2,
+        "Transmitter": "Clermont Carn",
+        "Radio_MHz": "87.8",
+        "2FM_MHz": "97.0",
+        "RnaG_MHz": "102.7",
+        "Lyric_FM_MHz": "95.2",
+        "ERP_kW": "40"
+      },
+      {
+        "Radio_ID": 3,
+        "Transmitter": "Kippure",
+        "Radio_MHz": "89.1",
+        "2FM_MHz": "91.3",
+        "RnaG_MHz": "93.5",
+        "Lyric_FM_MHz": "98.7",
+        "ERP_kW": "40"
+      },
+      {
+        "Radio_ID": 4,
+        "Transmitter": "Maghera",
+        "Radio_MHz": "88.8",
+        "2FM_MHz": "91.0",
+        "RnaG_MHz": "93.2",
+        "Lyric_FM_MHz": "98.4",
+        "ERP_kW": "160"
+      },
+      {
+        "Radio_ID": 5,
+        "Transmitter": "Mount Leinster",
+        "Radio_MHz": "89.6",
+        "2FM_MHz": "91.8",
+        "RnaG_MHz": "94.0",
+        "Lyric_FM_MHz": "99.2",
+        "ERP_kW": "100"
+      },
+      {
+        "Radio_ID": 6,
+        "Transmitter": "Mullaghanish",
+        "Radio_MHz": "90.0",
+        "2FM_MHz": "92.2",
+        "RnaG_MHz": "94.4",
+        "Lyric_FM_MHz": "99.6",
+        "ERP_kW": "160"
+      },
+      {
+        "Radio_ID": 7,
+        "Transmitter": "Three Rock",
+        "Radio_MHz": "88.5",
+        "2FM_MHz": "90.7",
+        "RnaG_MHz": "92.9",
+        "Lyric_FM_MHz": "96.7",
+        "ERP_kW": "12.5"
+      }
+    ],
+    "tv_show": [
+      {
+        "tv_show_ID": 1,
+        "tv_show_name": "Peace and Quiet",
+        "Sub_tittle": "Wanted: Wade",
+        "Next_show_name": "Garfield Goes an Hawaii",
+        "Original_Airdate": "September17,1988"
+      },
+      {
+        "tv_show_ID": 2,
+        "tv_show_name": "Box O' Fun",
+        "Sub_tittle": "Unidentified Flying Orson",
+        "Next_show_name": "School Daze",
+        "Original_Airdate": "September24,1988"
+      },
+      {
+        "tv_show_ID": 3,
+        "tv_show_name": "Nighty Nightmare",
+        "Sub_tittle": "Banana Nose",
+        "Next_show_name": "Ode to Odie",
+        "Original_Airdate": "October1,1988"
+      },
+      {
+        "tv_show_ID": 4,
+        "tv_show_name": "Fraidy Cat",
+        "Sub_tittle": "Shell Shocked Sheldon",
+        "Next_show_name": "Nothing to Sneeze At",
+        "Original_Airdate": "October8,1988"
+      },
+      {
+        "tv_show_ID": 5,
+        "tv_show_name": "Garfield's Moving Experience",
+        "Sub_tittle": "Wade: You're Afraid",
+        "Next_show_name": "Good Mouse-keeping",
+        "Original_Airdate": "October15,1988"
+      },
+      {
+        "tv_show_ID": 6,
+        "tv_show_name": "Identity Crisis",
+        "Sub_tittle": "The Bad Sport",
+        "Next_show_name": "Up a Tree",
+        "Original_Airdate": "October22,1988"
+      },
+      {
+        "tv_show_ID": 7,
+        "tv_show_name": "Weighty Problem",
+        "Sub_tittle": "The Worm Turns",
+        "Next_show_name": "Good Cat, Bad Cat",
+        "Original_Airdate": "October29,1988"
+      },
+      {
+        "tv_show_ID": 8,
+        "tv_show_name": "Cabin Fever",
+        "Sub_tittle": "Return of Power Pig",
+        "Next_show_name": "Fair Exchange",
+        "Original_Airdate": "November5,1988"
+      },
+      {
+        "tv_show_ID": 9,
+        "tv_show_name": "The Binky Show",
+        "Sub_tittle": "Keeping Cool",
+        "Next_show_name": "Don't Move",
+        "Original_Airdate": "November12,1988"
+      },
+      {
+        "tv_show_ID": 10,
+        "tv_show_name": "Magic Mutt",
+        "Sub_tittle": "Short Story",
+        "Next_show_name": "Monday Misery",
+        "Original_Airdate": "November19,1988"
+      },
+      {
+        "tv_show_ID": 11,
+        "tv_show_name": "Best of Breed",
+        "Sub_tittle": "National Tapioca Pudding Day",
+        "Next_show_name": "All About Odie",
+        "Original_Airdate": "November26,1988"
+      },
+      {
+        "tv_show_ID": 12,
+        "tv_show_name": "Caped Avenger",
+        "Sub_tittle": "Shy Fly Guy",
+        "Next_show_name": "Green Thumbs Down",
+        "Original_Airdate": "December3,1988"
+      }
+    ]
+  }
+}

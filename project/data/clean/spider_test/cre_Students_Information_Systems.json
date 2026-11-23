@@ -1,0 +1,1681 @@
+{
+  "name": "cre_Students_Information_Systems",
+  "entities": [
+    {
+      "name": "Achievements",
+      "attributes": [
+        {
+          "name": "achievement_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "achievement_type_code",
+          "type": "char(15)",
+          "nullable": false
+        },
+        {
+          "name": "student_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "date_achievement",
+          "type": "datetime(3)",
+          "nullable": true
+        },
+        {
+          "name": "achievement_details",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "other_details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Addresses",
+      "attributes": [
+        {
+          "name": "address_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "address_details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Behaviour_Monitoring",
+      "attributes": [
+        {
+          "name": "behaviour_monitoring_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "student_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "behaviour_monitoring_details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Classes",
+      "attributes": [
+        {
+          "name": "class_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "student_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "teacher_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "class_details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Detention",
+      "attributes": [
+        {
+          "name": "detention_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "detention_type_code",
+          "type": "char(10)",
+          "nullable": false
+        },
+        {
+          "name": "student_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "datetime_detention_start",
+          "type": "datetime(3)",
+          "nullable": true
+        },
+        {
+          "name": "datetime_detention_end",
+          "type": "datetime(3)",
+          "nullable": true
+        },
+        {
+          "name": "detention_summary",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "other_details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Ref_Achievement_Type",
+      "attributes": [
+        {
+          "name": "achievement_type_code",
+          "type": "char(15)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "achievement_type_description",
+          "type": "varchar(80)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Ref_Address_Types",
+      "attributes": [
+        {
+          "name": "address_type_code",
+          "type": "char(10)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "address_type_description",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Ref_Detention_Type",
+      "attributes": [
+        {
+          "name": "detention_type_code",
+          "type": "char(10)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "detention_type_description",
+          "type": "varchar(80)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Ref_Event_Types",
+      "attributes": [
+        {
+          "name": "event_type_code",
+          "type": "char(10)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "event_type_description",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Student_Events",
+      "attributes": [
+        {
+          "name": "event_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "event_type_code",
+          "type": "char(10)",
+          "nullable": false
+        },
+        {
+          "name": "student_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "event_date",
+          "type": "datetime(3)",
+          "nullable": true
+        },
+        {
+          "name": "other_details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Student_Loans",
+      "attributes": [
+        {
+          "name": "student_loan_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "student_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "date_of_loan",
+          "type": "datetime(3)",
+          "nullable": true
+        },
+        {
+          "name": "amount_of_loan",
+          "type": "decimal(15,4)",
+          "nullable": true
+        },
+        {
+          "name": "other_details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "attributes": [
+        {
+          "name": "student_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "bio_data",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "student_details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Students_Addresses",
+      "attributes": [
+        {
+          "name": "student_address_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "address_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "address_type_code",
+          "type": "char(10)",
+          "nullable": false
+        },
+        {
+          "name": "student_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "date_from",
+          "type": "datetime(3)",
+          "nullable": true
+        },
+        {
+          "name": "date_to",
+          "type": "datetime(3)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Teachers",
+      "attributes": [
+        {
+          "name": "teacher_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "teacher_details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Transcripts",
+      "attributes": [
+        {
+          "name": "transcript_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "student_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "date_of_transcript",
+          "type": "datetime(3)",
+          "nullable": true
+        },
+        {
+          "name": "transcript_details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Achievements.achievement_type_code->Ref_Achievement_Type.achievement_type_code",
+      "from": "Achievements",
+      "from_attr": "achievement_type_code",
+      "to": "Ref_Achievement_Type",
+      "to_attr": "achievement_type_code",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Achievements.student_id->Students.student_id",
+      "from": "Achievements",
+      "from_attr": "student_id",
+      "to": "Students",
+      "to_attr": "student_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Behaviour_Monitoring.student_id->Students.student_id",
+      "from": "Behaviour_Monitoring",
+      "from_attr": "student_id",
+      "to": "Students",
+      "to_attr": "student_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Classes.teacher_id->Teachers.teacher_id",
+      "from": "Classes",
+      "from_attr": "teacher_id",
+      "to": "Teachers",
+      "to_attr": "teacher_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Classes.student_id->Students.student_id",
+      "from": "Classes",
+      "from_attr": "student_id",
+      "to": "Students",
+      "to_attr": "student_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Detention.detention_type_code->Ref_Detention_Type.detention_type_code",
+      "from": "Detention",
+      "from_attr": "detention_type_code",
+      "to": "Ref_Detention_Type",
+      "to_attr": "detention_type_code",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Detention.student_id->Students.student_id",
+      "from": "Detention",
+      "from_attr": "student_id",
+      "to": "Students",
+      "to_attr": "student_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Student_Events.event_type_code->Ref_Event_Types.event_type_code",
+      "from": "Student_Events",
+      "from_attr": "event_type_code",
+      "to": "Ref_Event_Types",
+      "to_attr": "event_type_code",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Student_Events.student_id->Students.student_id",
+      "from": "Student_Events",
+      "from_attr": "student_id",
+      "to": "Students",
+      "to_attr": "student_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Student_Loans.student_id->Students.student_id",
+      "from": "Student_Loans",
+      "from_attr": "student_id",
+      "to": "Students",
+      "to_attr": "student_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Students_Addresses.address_type_code->Ref_Address_Types.address_type_code",
+      "from": "Students_Addresses",
+      "from_attr": "address_type_code",
+      "to": "Ref_Address_Types",
+      "to_attr": "address_type_code",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Students_Addresses.address_id->Addresses.address_id",
+      "from": "Students_Addresses",
+      "from_attr": "address_id",
+      "to": "Addresses",
+      "to_attr": "address_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Students_Addresses.student_id->Students.student_id",
+      "from": "Students_Addresses",
+      "from_attr": "student_id",
+      "to": "Students",
+      "to_attr": "student_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Transcripts.student_id->Students.student_id",
+      "from": "Transcripts",
+      "from_attr": "student_id",
+      "to": "Students",
+      "to_attr": "student_id",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Achievements": [
+      {
+        "achievement_id": 153,
+        "achievement_type_code": "Athletic",
+        "student_id": 777,
+        "date_achievement": 2013,
+        "achievement_details": "Gold",
+        "other_details": null
+      },
+      {
+        "achievement_id": 159,
+        "achievement_type_code": "Athletic",
+        "student_id": 415,
+        "date_achievement": 2013,
+        "achievement_details": "Gold",
+        "other_details": null
+      },
+      {
+        "achievement_id": 262,
+        "achievement_type_code": "Scholastic",
+        "student_id": 415,
+        "date_achievement": 2014,
+        "achievement_details": "Gold",
+        "other_details": null
+      },
+      {
+        "achievement_id": 264,
+        "achievement_type_code": "Scholastic",
+        "student_id": 471,
+        "date_achievement": 2014,
+        "achievement_details": "Silver",
+        "other_details": null
+      },
+      {
+        "achievement_id": 316,
+        "achievement_type_code": "Scholastic",
+        "student_id": 648,
+        "date_achievement": 2014,
+        "achievement_details": "Gold",
+        "other_details": null
+      },
+      {
+        "achievement_id": 340,
+        "achievement_type_code": "Scholastic",
+        "student_id": 276,
+        "date_achievement": 2014,
+        "achievement_details": "Bronze",
+        "other_details": null
+      },
+      {
+        "achievement_id": 450,
+        "achievement_type_code": "Athletic",
+        "student_id": 669,
+        "date_achievement": 2014,
+        "achievement_details": "Bronze",
+        "other_details": null
+      },
+      {
+        "achievement_id": 602,
+        "achievement_type_code": "Scholastic",
+        "student_id": 824,
+        "date_achievement": 2014,
+        "achievement_details": "Silver",
+        "other_details": null
+      },
+      {
+        "achievement_id": 650,
+        "achievement_type_code": "Athletic",
+        "student_id": 777,
+        "date_achievement": 2014,
+        "achievement_details": "Silver",
+        "other_details": null
+      },
+      {
+        "achievement_id": 672,
+        "achievement_type_code": "Athletic",
+        "student_id": 984,
+        "date_achievement": 2014,
+        "achievement_details": "Gold",
+        "other_details": null
+      },
+      {
+        "achievement_id": 697,
+        "achievement_type_code": "Scholastic",
+        "student_id": 762,
+        "date_achievement": 2014,
+        "achievement_details": "Gold",
+        "other_details": null
+      },
+      {
+        "achievement_id": 702,
+        "achievement_type_code": "Scholastic",
+        "student_id": 325,
+        "date_achievement": 2014,
+        "achievement_details": "Gold",
+        "other_details": null
+      },
+      {
+        "achievement_id": 717,
+        "achievement_type_code": "Athletic",
+        "student_id": 567,
+        "date_achievement": 2015,
+        "achievement_details": "Silver",
+        "other_details": null
+      },
+      {
+        "achievement_id": 722,
+        "achievement_type_code": "Athletic",
+        "student_id": 777,
+        "date_achievement": 2015,
+        "achievement_details": "Silver",
+        "other_details": null
+      },
+      {
+        "achievement_id": 753,
+        "achievement_type_code": "Scholastic",
+        "student_id": 325,
+        "date_achievement": 2015,
+        "achievement_details": "Silver",
+        "other_details": null
+      },
+      {
+        "achievement_id": 770,
+        "achievement_type_code": "Athletic",
+        "student_id": 287,
+        "date_achievement": 2015,
+        "achievement_details": "Silver",
+        "other_details": null
+      },
+      {
+        "achievement_id": 877,
+        "achievement_type_code": "Athletic",
+        "student_id": 471,
+        "date_achievement": 2015,
+        "achievement_details": "Gold",
+        "other_details": null
+      },
+      {
+        "achievement_id": 885,
+        "achievement_type_code": "Scholastic",
+        "student_id": 811,
+        "date_achievement": 2015,
+        "achievement_details": "Gold",
+        "other_details": null
+      },
+      {
+        "achievement_id": 933,
+        "achievement_type_code": "Athletic",
+        "student_id": 648,
+        "date_achievement": 2015,
+        "achievement_details": "Gold",
+        "other_details": null
+      },
+      {
+        "achievement_id": 964,
+        "achievement_type_code": "Scholastic",
+        "student_id": 811,
+        "date_achievement": 2016,
+        "achievement_details": "Gold",
+        "other_details": null
+      }
+    ],
+    "Addresses": [
+      {
+        "address_id": 0,
+        "address_details": "607 Nikita Cape Suite 449"
+      },
+      {
+        "address_id": 4,
+        "address_details": "4474 Dina Park"
+      },
+      {
+        "address_id": 5,
+        "address_details": "19571 Garrett Manor"
+      },
+      {
+        "address_id": 34,
+        "address_details": "423 Rosenbaum Shores Apt. 812"
+      },
+      {
+        "address_id": 47,
+        "address_details": "100 Hayes Point"
+      },
+      {
+        "address_id": 51,
+        "address_details": "0773 Kaci Villages"
+      },
+      {
+        "address_id": 66,
+        "address_details": "33376 Terry Mews Suite 922"
+      },
+      {
+        "address_id": 72,
+        "address_details": "90147 Greenholt Springs Apt. 497"
+      },
+      {
+        "address_id": 74,
+        "address_details": "1951 Beatty Oval"
+      },
+      {
+        "address_id": 76,
+        "address_details": "41082 Calista Mountains"
+      },
+      {
+        "address_id": 85,
+        "address_details": "4240 Enrico Grove"
+      },
+      {
+        "address_id": 90,
+        "address_details": "7127 Ressie Plains"
+      },
+      {
+        "address_id": 94,
+        "address_details": "222 Chase Union Apt. 747"
+      },
+      {
+        "address_id": 97,
+        "address_details": "564 Aaliyah Trace"
+      },
+      {
+        "address_id": 98,
+        "address_details": "033 Robel Courts Apt. 312"
+      }
+    ],
+    "Behaviour_Monitoring": [
+      {
+        "behaviour_monitoring_id": 142,
+        "student_id": 435,
+        "behaviour_monitoring_details": "A"
+      },
+      {
+        "behaviour_monitoring_id": 220,
+        "student_id": 811,
+        "behaviour_monitoring_details": "A"
+      },
+      {
+        "behaviour_monitoring_id": 248,
+        "student_id": 567,
+        "behaviour_monitoring_details": "A"
+      },
+      {
+        "behaviour_monitoring_id": 265,
+        "student_id": 984,
+        "behaviour_monitoring_details": "B"
+      },
+      {
+        "behaviour_monitoring_id": 376,
+        "student_id": 648,
+        "behaviour_monitoring_details": "B"
+      },
+      {
+        "behaviour_monitoring_id": 434,
+        "student_id": 777,
+        "behaviour_monitoring_details": "B"
+      },
+      {
+        "behaviour_monitoring_id": 448,
+        "student_id": 567,
+        "behaviour_monitoring_details": "C"
+      },
+      {
+        "behaviour_monitoring_id": 477,
+        "student_id": 287,
+        "behaviour_monitoring_details": "C"
+      },
+      {
+        "behaviour_monitoring_id": 572,
+        "student_id": 287,
+        "behaviour_monitoring_details": "A"
+      },
+      {
+        "behaviour_monitoring_id": 674,
+        "student_id": 361,
+        "behaviour_monitoring_details": "C"
+      },
+      {
+        "behaviour_monitoring_id": 701,
+        "student_id": 669,
+        "behaviour_monitoring_details": "D"
+      },
+      {
+        "behaviour_monitoring_id": 705,
+        "student_id": 435,
+        "behaviour_monitoring_details": "A"
+      },
+      {
+        "behaviour_monitoring_id": 834,
+        "student_id": 984,
+        "behaviour_monitoring_details": "E"
+      },
+      {
+        "behaviour_monitoring_id": 873,
+        "student_id": 325,
+        "behaviour_monitoring_details": "A"
+      },
+      {
+        "behaviour_monitoring_id": 994,
+        "student_id": 648,
+        "behaviour_monitoring_details": "B"
+      }
+    ],
+    "Classes": [
+      {
+        "class_id": 114,
+        "student_id": 435,
+        "teacher_id": 253,
+        "class_details": "databases"
+      },
+      {
+        "class_id": 195,
+        "student_id": 471,
+        "teacher_id": 274,
+        "class_details": "english"
+      },
+      {
+        "class_id": 235,
+        "student_id": 811,
+        "teacher_id": 282,
+        "class_details": "writing"
+      },
+      {
+        "class_id": 248,
+        "student_id": 471,
+        "teacher_id": 252,
+        "class_details": "statistics"
+      },
+      {
+        "class_id": 294,
+        "student_id": 762,
+        "teacher_id": 234,
+        "class_details": "math 100"
+      },
+      {
+        "class_id": 354,
+        "student_id": 287,
+        "teacher_id": 302,
+        "class_details": "math 300"
+      },
+      {
+        "class_id": 387,
+        "student_id": 325,
+        "teacher_id": 316,
+        "class_details": "statistics 100"
+      },
+      {
+        "class_id": 411,
+        "student_id": 811,
+        "teacher_id": 316,
+        "class_details": "databases 200"
+      },
+      {
+        "class_id": 424,
+        "student_id": 669,
+        "teacher_id": 252,
+        "class_details": "computer science 100"
+      },
+      {
+        "class_id": 429,
+        "student_id": 669,
+        "teacher_id": 195,
+        "class_details": "data structure"
+      },
+      {
+        "class_id": 451,
+        "student_id": 762,
+        "teacher_id": 274,
+        "class_details": "programming"
+      },
+      {
+        "class_id": 455,
+        "student_id": 471,
+        "teacher_id": 274,
+        "class_details": "art 300"
+      },
+      {
+        "class_id": 493,
+        "student_id": 824,
+        "teacher_id": 252,
+        "class_details": "music 100"
+      },
+      {
+        "class_id": 529,
+        "student_id": 567,
+        "teacher_id": 127,
+        "class_details": "computer science 300"
+      },
+      {
+        "class_id": 552,
+        "student_id": 984,
+        "teacher_id": 234,
+        "class_details": "law 200"
+      },
+      {
+        "class_id": 553,
+        "student_id": 762,
+        "teacher_id": 226,
+        "class_details": "art 100"
+      },
+      {
+        "class_id": 579,
+        "student_id": 276,
+        "teacher_id": 282,
+        "class_details": "debate"
+      },
+      {
+        "class_id": 600,
+        "student_id": 361,
+        "teacher_id": 195,
+        "class_details": "networks"
+      },
+      {
+        "class_id": 613,
+        "student_id": 435,
+        "teacher_id": 212,
+        "class_details": "dancing"
+      },
+      {
+        "class_id": 621,
+        "student_id": 811,
+        "teacher_id": 234,
+        "class_details": "acting"
+      }
+    ],
+    "Detention": [
+      {
+        "detention_id": 133,
+        "detention_type_code": "Lunch",
+        "student_id": 361,
+        "datetime_detention_start": "2012-03-18 09:49:33.000",
+        "datetime_detention_end": "2011-09-15 05:58:59.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 141,
+        "detention_type_code": "After School",
+        "student_id": 811,
+        "datetime_detention_start": "2012-06-07 15:01:05.000",
+        "datetime_detention_end": "2009-05-23 17:33:31.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 211,
+        "detention_type_code": "Break",
+        "student_id": 762,
+        "datetime_detention_start": "2011-04-24 17:23:32.000",
+        "datetime_detention_end": "2013-09-06 15:49:53.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 242,
+        "detention_type_code": "After School",
+        "student_id": 648,
+        "datetime_detention_start": "2014-01-16 00:49:33.000",
+        "datetime_detention_end": "2013-04-07 15:42:52.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 384,
+        "detention_type_code": "Illness",
+        "student_id": 762,
+        "datetime_detention_start": "2016-12-28 21:44:59.000",
+        "datetime_detention_end": "2013-04-20 13:13:40.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 401,
+        "detention_type_code": "Break",
+        "student_id": 415,
+        "datetime_detention_start": "2011-03-22 20:51:56.000",
+        "datetime_detention_end": "2013-10-06 03:49:35.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 451,
+        "detention_type_code": "After School",
+        "student_id": 361,
+        "datetime_detention_start": "2014-02-03 00:18:05.000",
+        "datetime_detention_end": "2012-05-09 00:54:20.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 478,
+        "detention_type_code": "Illness",
+        "student_id": 762,
+        "datetime_detention_start": "2010-03-14 06:33:25.000",
+        "datetime_detention_end": "2015-10-16 19:21:09.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 492,
+        "detention_type_code": "Break",
+        "student_id": 471,
+        "datetime_detention_start": "2018-03-16 04:10:29.000",
+        "datetime_detention_end": "2008-06-03 01:53:37.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 545,
+        "detention_type_code": "Illness",
+        "student_id": 276,
+        "datetime_detention_start": "2013-06-24 06:36:47.000",
+        "datetime_detention_end": "2014-05-18 21:10:48.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 576,
+        "detention_type_code": "After School",
+        "student_id": 471,
+        "datetime_detention_start": "2010-08-24 04:11:35.000",
+        "datetime_detention_end": "2015-12-13 06:27:13.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 646,
+        "detention_type_code": "Illness",
+        "student_id": 984,
+        "datetime_detention_start": "2017-08-12 03:26:18.000",
+        "datetime_detention_end": "2013-12-02 02:48:47.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 796,
+        "detention_type_code": "Illness",
+        "student_id": 415,
+        "datetime_detention_start": "2010-08-16 18:17:43.000",
+        "datetime_detention_end": "2013-10-18 09:56:25.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 804,
+        "detention_type_code": "After School",
+        "student_id": 648,
+        "datetime_detention_start": "2015-07-11 17:47:17.000",
+        "datetime_detention_end": "2014-10-14 11:25:12.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 860,
+        "detention_type_code": "Illness",
+        "student_id": 435,
+        "datetime_detention_start": "2009-07-29 16:16:12.000",
+        "datetime_detention_end": "2016-06-03 08:58:25.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 868,
+        "detention_type_code": "Illness",
+        "student_id": 435,
+        "datetime_detention_start": "2017-01-09 13:20:45.000",
+        "datetime_detention_end": "2016-06-03 07:14:46.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 876,
+        "detention_type_code": "After School",
+        "student_id": 669,
+        "datetime_detention_start": "2008-04-12 06:33:01.000",
+        "datetime_detention_end": "2009-10-12 19:06:35.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 904,
+        "detention_type_code": "Break",
+        "student_id": 648,
+        "datetime_detention_start": "2013-03-02 16:45:53.000",
+        "datetime_detention_end": "2010-11-06 02:41:01.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 907,
+        "detention_type_code": "After School",
+        "student_id": 762,
+        "datetime_detention_start": "2011-03-27 16:53:25.000",
+        "datetime_detention_end": "2015-01-29 21:12:58.000",
+        "detention_summary": null,
+        "other_details": null
+      },
+      {
+        "detention_id": 962,
+        "detention_type_code": "After School",
+        "student_id": 435,
+        "datetime_detention_start": "2011-05-19 23:10:25.000",
+        "datetime_detention_end": "2015-12-14 01:07:11.000",
+        "detention_summary": null,
+        "other_details": null
+      }
+    ],
+    "Ref_Achievement_Type": [
+      {
+        "achievement_type_code": "Athletic",
+        "achievement_type_description": "Athletic"
+      },
+      {
+        "achievement_type_code": "Scholastic",
+        "achievement_type_description": "Scholastic"
+      }
+    ],
+    "Ref_Address_Types": [
+      {
+        "address_type_code": "CO",
+        "address_type_description": "College"
+      },
+      {
+        "address_type_code": "HM",
+        "address_type_description": "Home"
+      }
+    ],
+    "Ref_Detention_Type": [
+      {
+        "detention_type_code": "After School",
+        "detention_type_description": "After School"
+      },
+      {
+        "detention_type_code": "Break",
+        "detention_type_description": "On break"
+      },
+      {
+        "detention_type_code": "Illness",
+        "detention_type_description": "Leave for illness"
+      },
+      {
+        "detention_type_code": "Lunch",
+        "detention_type_description": "During lunchtime"
+      }
+    ],
+    "Ref_Event_Types": [
+      {
+        "event_type_code": "Exam",
+        "event_type_description": "Exam"
+      },
+      {
+        "event_type_code": "Registration",
+        "event_type_description": "Registration"
+      }
+    ],
+    "Student_Events": [
+      {
+        "event_id": 146,
+        "event_type_code": "Exam",
+        "student_id": 287,
+        "event_date": "2008-08-15 22:16:17.000",
+        "other_details": ""
+      },
+      {
+        "event_id": 161,
+        "event_type_code": "Exam",
+        "student_id": 777,
+        "event_date": "2014-07-15 18:18:15.000",
+        "other_details": ""
+      },
+      {
+        "event_id": 189,
+        "event_type_code": "Exam",
+        "student_id": 361,
+        "event_date": "2013-04-14 04:14:10.000",
+        "other_details": ""
+      },
+      {
+        "event_id": 227,
+        "event_type_code": "Registration",
+        "student_id": 669,
+        "event_date": "2012-12-06 06:44:53.000",
+        "other_details": ""
+      }
+    ],
+    "Student_Loans": [
+      {
+        "student_loan_id": 165,
+        "student_id": 777,
+        "date_of_loan": "1980-01-06 00:00:00.000",
+        "amount_of_loan": 2216.15,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 169,
+        "student_id": 669,
+        "date_of_loan": "1991-03-24 00:00:00.000",
+        "amount_of_loan": 5223.18,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 188,
+        "student_id": 777,
+        "date_of_loan": "1983-08-01 00:00:00.000",
+        "amount_of_loan": 3221.49,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 205,
+        "student_id": 777,
+        "date_of_loan": "1977-08-27 00:00:00.000",
+        "amount_of_loan": 3358.87,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 267,
+        "student_id": 435,
+        "date_of_loan": "2018-01-17 00:00:00.000",
+        "amount_of_loan": 5174.76,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 269,
+        "student_id": 361,
+        "date_of_loan": "1989-05-07 00:00:00.000",
+        "amount_of_loan": 3803.6,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 287,
+        "student_id": 984,
+        "date_of_loan": "1989-04-23 00:00:00.000",
+        "amount_of_loan": 1561.57,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 366,
+        "student_id": 361,
+        "date_of_loan": "1992-11-14 00:00:00.000",
+        "amount_of_loan": 4190.32,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 408,
+        "student_id": 762,
+        "date_of_loan": "1994-02-24 00:00:00.000",
+        "amount_of_loan": 4213.13,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 550,
+        "student_id": 762,
+        "date_of_loan": "2004-04-11 00:00:00.000",
+        "amount_of_loan": 1644.65,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 574,
+        "student_id": 325,
+        "date_of_loan": "1975-07-21 00:00:00.000",
+        "amount_of_loan": 1419.97,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 596,
+        "student_id": 824,
+        "date_of_loan": "1978-08-01 00:00:00.000",
+        "amount_of_loan": 4454.3,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 652,
+        "student_id": 984,
+        "date_of_loan": "2001-07-31 00:00:00.000",
+        "amount_of_loan": 4407.27,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 684,
+        "student_id": 415,
+        "date_of_loan": "1993-11-23 00:00:00.000",
+        "amount_of_loan": 3768.49,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 718,
+        "student_id": 325,
+        "date_of_loan": "1981-05-31 00:00:00.000",
+        "amount_of_loan": 2312.53,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 824,
+        "student_id": 824,
+        "date_of_loan": "2012-11-19 00:00:00.000",
+        "amount_of_loan": 1785.44,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 837,
+        "student_id": 984,
+        "date_of_loan": "1994-02-10 00:00:00.000",
+        "amount_of_loan": 2645.76,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 850,
+        "student_id": 287,
+        "date_of_loan": "1973-10-22 00:00:00.000",
+        "amount_of_loan": 5006.94,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 889,
+        "student_id": 567,
+        "date_of_loan": "2014-01-06 00:00:00.000",
+        "amount_of_loan": 3685.74,
+        "other_details": null
+      },
+      {
+        "student_loan_id": 965,
+        "student_id": 824,
+        "date_of_loan": "1983-05-03 00:00:00.000",
+        "amount_of_loan": 4528.5,
+        "other_details": null
+      }
+    ],
+    "Students": [
+      {
+        "student_id": 276,
+        "bio_data": "Camila",
+        "student_details": "Suite 076"
+      },
+      {
+        "student_id": 287,
+        "bio_data": "Dino",
+        "student_details": "Suite 970"
+      },
+      {
+        "student_id": 325,
+        "bio_data": "Pansy",
+        "student_details": "Apt. 149"
+      },
+      {
+        "student_id": 361,
+        "bio_data": "Louvenia",
+        "student_details": "Suite 218"
+      },
+      {
+        "student_id": 415,
+        "bio_data": "Leora",
+        "student_details": "Apt. 748"
+      },
+      {
+        "student_id": 435,
+        "bio_data": "Vanessa",
+        "student_details": "Suite 684"
+      },
+      {
+        "student_id": 471,
+        "bio_data": "Antone",
+        "student_details": "Suite 303"
+      },
+      {
+        "student_id": 567,
+        "bio_data": "Arturo",
+        "student_details": "Apt. 491"
+      },
+      {
+        "student_id": 648,
+        "bio_data": "Leonard",
+        "student_details": "Suite 505"
+      },
+      {
+        "student_id": 669,
+        "bio_data": "Brenden",
+        "student_details": "Apt. 305"
+      },
+      {
+        "student_id": 762,
+        "bio_data": "Edison",
+        "student_details": "Apt. 763"
+      },
+      {
+        "student_id": 777,
+        "bio_data": "Houston",
+        "student_details": "Apt. 040"
+      },
+      {
+        "student_id": 811,
+        "bio_data": "Felipa",
+        "student_details": "Apt. 253"
+      },
+      {
+        "student_id": 824,
+        "bio_data": "Stephon",
+        "student_details": "Suite 839"
+      },
+      {
+        "student_id": 984,
+        "bio_data": "Keshawn",
+        "student_details": "Suite 889"
+      }
+    ],
+    "Students_Addresses": [
+      {
+        "student_address_id": 11,
+        "address_id": 94,
+        "address_type_code": "HM",
+        "student_id": 984,
+        "date_from": "2011-06-29 09:45:39.000",
+        "date_to": "2018-03-22 07:50:48.000"
+      },
+      {
+        "student_address_id": 15,
+        "address_id": 76,
+        "address_type_code": "HM",
+        "student_id": 415,
+        "date_from": "2011-10-04 09:58:41.000",
+        "date_to": "2018-03-14 18:32:37.000"
+      },
+      {
+        "student_address_id": 20,
+        "address_id": 97,
+        "address_type_code": "CO",
+        "student_id": 777,
+        "date_from": "2015-02-01 00:20:42.000",
+        "date_to": "2018-03-04 09:58:38.000"
+      },
+      {
+        "student_address_id": 23,
+        "address_id": 72,
+        "address_type_code": "CO",
+        "student_id": 361,
+        "date_from": "2015-03-14 15:55:46.000",
+        "date_to": "2018-03-08 08:41:07.000"
+      },
+      {
+        "student_address_id": 33,
+        "address_id": 97,
+        "address_type_code": "HM",
+        "student_id": 762,
+        "date_from": "2017-05-18 23:15:01.000",
+        "date_to": "2018-03-20 08:06:53.000"
+      },
+      {
+        "student_address_id": 35,
+        "address_id": 98,
+        "address_type_code": "HM",
+        "student_id": 762,
+        "date_from": "2009-04-27 17:42:38.000",
+        "date_to": "2018-02-28 07:36:43.000"
+      },
+      {
+        "student_address_id": 45,
+        "address_id": 90,
+        "address_type_code": "HM",
+        "student_id": 777,
+        "date_from": "2014-03-28 08:03:34.000",
+        "date_to": "2018-03-11 19:21:54.000"
+      },
+      {
+        "student_address_id": 56,
+        "address_id": 94,
+        "address_type_code": "HM",
+        "student_id": 777,
+        "date_from": "2009-08-24 22:57:30.000",
+        "date_to": "2018-03-10 09:05:12.000"
+      },
+      {
+        "student_address_id": 59,
+        "address_id": 98,
+        "address_type_code": "HM",
+        "student_id": 777,
+        "date_from": "2013-05-27 16:51:49.000",
+        "date_to": "2018-02-27 11:03:50.000"
+      },
+      {
+        "student_address_id": 67,
+        "address_id": 0,
+        "address_type_code": "HM",
+        "student_id": 361,
+        "date_from": "2011-04-29 03:20:26.000",
+        "date_to": "2018-03-02 04:33:35.000"
+      },
+      {
+        "student_address_id": 73,
+        "address_id": 34,
+        "address_type_code": "CO",
+        "student_id": 471,
+        "date_from": "2008-04-20 04:24:19.000",
+        "date_to": "2018-03-18 22:15:17.000"
+      },
+      {
+        "student_address_id": 80,
+        "address_id": 85,
+        "address_type_code": "HM",
+        "student_id": 471,
+        "date_from": "2009-02-23 20:33:05.000",
+        "date_to": "2018-03-06 22:42:42.000"
+      },
+      {
+        "student_address_id": 84,
+        "address_id": 76,
+        "address_type_code": "HM",
+        "student_id": 415,
+        "date_from": "2008-09-21 02:28:34.000",
+        "date_to": "2018-03-03 17:46:12.000"
+      },
+      {
+        "student_address_id": 91,
+        "address_id": 66,
+        "address_type_code": "HM",
+        "student_id": 276,
+        "date_from": "2012-12-17 20:22:50.000",
+        "date_to": "2018-03-22 10:12:26.000"
+      },
+      {
+        "student_address_id": 92,
+        "address_id": 97,
+        "address_type_code": "HM",
+        "student_id": 361,
+        "date_from": "2009-06-21 04:28:15.000",
+        "date_to": "2018-03-04 23:55:53.000"
+      }
+    ],
+    "Teachers": [
+      {
+        "teacher_id": 115,
+        "teacher_details": "Jon"
+      },
+      {
+        "teacher_id": 127,
+        "teacher_details": "Tyson"
+      },
+      {
+        "teacher_id": 164,
+        "teacher_details": "Trinity"
+      },
+      {
+        "teacher_id": 172,
+        "teacher_details": "Viva"
+      },
+      {
+        "teacher_id": 195,
+        "teacher_details": "Osvaldo"
+      },
+      {
+        "teacher_id": 212,
+        "teacher_details": "Isabel"
+      },
+      {
+        "teacher_id": 226,
+        "teacher_details": "Adella"
+      },
+      {
+        "teacher_id": 234,
+        "teacher_details": "Chasity"
+      },
+      {
+        "teacher_id": 252,
+        "teacher_details": "Wilfredo"
+      },
+      {
+        "teacher_id": 253,
+        "teacher_details": "Marielle"
+      },
+      {
+        "teacher_id": 274,
+        "teacher_details": "Beverly"
+      },
+      {
+        "teacher_id": 282,
+        "teacher_details": "Nicholaus"
+      },
+      {
+        "teacher_id": 298,
+        "teacher_details": "Arianna"
+      },
+      {
+        "teacher_id": 302,
+        "teacher_details": "Angie"
+      },
+      {
+        "teacher_id": 316,
+        "teacher_details": "Hertha"
+      }
+    ],
+    "Transcripts": [
+      {
+        "transcript_id": 131,
+        "student_id": 669,
+        "date_of_transcript": "1973-08-09 00:00:00.000",
+        "transcript_details": "Good"
+      },
+      {
+        "transcript_id": 138,
+        "student_id": 824,
+        "date_of_transcript": "1973-11-05 00:00:00.000",
+        "transcript_details": "Good"
+      },
+      {
+        "transcript_id": 145,
+        "student_id": 361,
+        "date_of_transcript": "2002-11-23 00:00:00.000",
+        "transcript_details": "Good"
+      },
+      {
+        "transcript_id": 167,
+        "student_id": 276,
+        "date_of_transcript": "2017-03-17 00:00:00.000",
+        "transcript_details": "Pass"
+      },
+      {
+        "transcript_id": 177,
+        "student_id": 811,
+        "date_of_transcript": "2010-12-14 00:00:00.000",
+        "transcript_details": "Good"
+      },
+      {
+        "transcript_id": 224,
+        "student_id": 567,
+        "date_of_transcript": "1973-05-05 00:00:00.000",
+        "transcript_details": "Pass"
+      },
+      {
+        "transcript_id": 264,
+        "student_id": 824,
+        "date_of_transcript": "2005-06-04 00:00:00.000",
+        "transcript_details": "Good"
+      },
+      {
+        "transcript_id": 276,
+        "student_id": 415,
+        "date_of_transcript": "2002-02-26 00:00:00.000",
+        "transcript_details": "Pass"
+      },
+      {
+        "transcript_id": 283,
+        "student_id": 287,
+        "date_of_transcript": "1979-04-05 00:00:00.000",
+        "transcript_details": "Good"
+      },
+      {
+        "transcript_id": 293,
+        "student_id": 276,
+        "date_of_transcript": "2017-10-31 00:00:00.000",
+        "transcript_details": "Pass"
+      },
+      {
+        "transcript_id": 307,
+        "student_id": 648,
+        "date_of_transcript": "1981-12-01 00:00:00.000",
+        "transcript_details": "Good"
+      },
+      {
+        "transcript_id": 309,
+        "student_id": 777,
+        "date_of_transcript": "1979-02-07 00:00:00.000",
+        "transcript_details": "Pass"
+      },
+      {
+        "transcript_id": 325,
+        "student_id": 361,
+        "date_of_transcript": "2015-07-24 00:00:00.000",
+        "transcript_details": "Good"
+      },
+      {
+        "transcript_id": 330,
+        "student_id": 669,
+        "date_of_transcript": "2014-09-13 00:00:00.000",
+        "transcript_details": "Pass"
+      },
+      {
+        "transcript_id": 377,
+        "student_id": 984,
+        "date_of_transcript": "1982-12-04 00:00:00.000",
+        "transcript_details": "Pass"
+      }
+    ]
+  },
+  "m1_clean": true,
+  "source": "spider_test"
+}

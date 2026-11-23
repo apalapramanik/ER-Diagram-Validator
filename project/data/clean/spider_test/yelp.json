@@ -1,0 +1,304 @@
+{
+  "name": "yelp",
+  "entities": [
+    {
+      "name": "business",
+      "attributes": [
+        {
+          "name": "bid",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "business_id",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "full_address",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "latitude",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "longitude",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "review_count",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "is_open",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "rating",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "category",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "business_id",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "category_name",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "checkin",
+      "attributes": [
+        {
+          "name": "cid",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "business_id",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "count",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "day",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "neighbourhood",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "business_id",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "neighbourhood_name",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "review",
+      "attributes": [
+        {
+          "name": "rid",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "business_id",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "user_id",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "rating",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "year",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "month",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "tip",
+      "attributes": [
+        {
+          "name": "tip_id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "business_id",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "user_id",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "likes",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "year",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "month",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "user",
+      "attributes": [
+        {
+          "name": "uid",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "category.business_id->business.business_id",
+      "from": "category",
+      "from_attr": "business_id",
+      "to": "business",
+      "to_attr": "business_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "checkin.business_id->business.business_id",
+      "from": "checkin",
+      "from_attr": "business_id",
+      "to": "business",
+      "to_attr": "business_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "neighbourhood.business_id->business.business_id",
+      "from": "neighbourhood",
+      "from_attr": "business_id",
+      "to": "business",
+      "to_attr": "business_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "review.user_id->user.user_id",
+      "from": "review",
+      "from_attr": "user_id",
+      "to": "user",
+      "to_attr": "user_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "review.business_id->business.business_id",
+      "from": "review",
+      "from_attr": "business_id",
+      "to": "business",
+      "to_attr": "business_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "tip.user_id->user.user_id",
+      "from": "tip",
+      "from_attr": "user_id",
+      "to": "user",
+      "to_attr": "user_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "tip.business_id->business.business_id",
+      "from": "tip",
+      "from_attr": "business_id",
+      "to": "business",
+      "to_attr": "business_id",
+      "cardinality": "N:1"
+    }
+  ],
+  "m1_clean": false,
+  "source": "spider_test"
+}

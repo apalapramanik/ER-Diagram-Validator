@@ -1,0 +1,8 @@
+Error type,Meaning,Train,Test
+FK_TARGET_NOT_KEY,FK points at a column that is not a key,118,158
+PK_FK_SWAPPED,PK side and FK side reversed,40,48
+FK_TYPE_MISMATCH,FK and referenced column differ in data type,139,189
+FK_WRONG_TARGET,FK points at the wrong table (structurally valid),71,97
+PK_MISSING,referenced table has no primary key,205,262
+MN_NO_JUNCTION,many-to-many drawn without a junction table,87,115
+CARDINALITY_DATA_MISMATCH,declared cardinality contradicts sample rows,65,87

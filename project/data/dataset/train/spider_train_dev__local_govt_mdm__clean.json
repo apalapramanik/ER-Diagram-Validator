@@ -1,0 +1,463 @@
+{
+  "name": "spider_train_dev__local_govt_mdm__clean",
+  "entities": [
+    {
+      "name": "Benefits_Overpayments",
+      "attributes": [
+        {
+          "name": "council_tax_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "cmi_cross_ref_id",
+          "type": "integer",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Business_Rates",
+      "attributes": [
+        {
+          "name": "business_rates_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "cmi_cross_ref_id",
+          "type": "integer",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "CMI_Cross_References",
+      "attributes": [
+        {
+          "name": "cmi_cross_ref_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "master_customer_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "source_system_code",
+          "type": "char(15)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Council_Tax",
+      "attributes": [
+        {
+          "name": "council_tax_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "cmi_cross_ref_id",
+          "type": "integer",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Customer_Master_Index",
+      "attributes": [
+        {
+          "name": "master_customer_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "cmi_details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Electoral_Register",
+      "attributes": [
+        {
+          "name": "electoral_register_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "cmi_cross_ref_id",
+          "type": "integer",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Parking_Fines",
+      "attributes": [
+        {
+          "name": "council_tax_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "cmi_cross_ref_id",
+          "type": "integer",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Rent_Arrears",
+      "attributes": [
+        {
+          "name": "council_tax_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "cmi_cross_ref_id",
+          "type": "integer",
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Benefits_Overpayments.cmi_cross_ref_id->CMI_Cross_References.cmi_cross_ref_id",
+      "from": "Benefits_Overpayments",
+      "from_attr": "cmi_cross_ref_id",
+      "to": "CMI_Cross_References",
+      "to_attr": "cmi_cross_ref_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Business_Rates.cmi_cross_ref_id->CMI_Cross_References.cmi_cross_ref_id",
+      "from": "Business_Rates",
+      "from_attr": "cmi_cross_ref_id",
+      "to": "CMI_Cross_References",
+      "to_attr": "cmi_cross_ref_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "CMI_Cross_References.master_customer_id->Customer_Master_Index.master_customer_id",
+      "from": "CMI_Cross_References",
+      "from_attr": "master_customer_id",
+      "to": "Customer_Master_Index",
+      "to_attr": "master_customer_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Council_Tax.cmi_cross_ref_id->CMI_Cross_References.cmi_cross_ref_id",
+      "from": "Council_Tax",
+      "from_attr": "cmi_cross_ref_id",
+      "to": "CMI_Cross_References",
+      "to_attr": "cmi_cross_ref_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Electoral_Register.cmi_cross_ref_id->CMI_Cross_References.cmi_cross_ref_id",
+      "from": "Electoral_Register",
+      "from_attr": "cmi_cross_ref_id",
+      "to": "CMI_Cross_References",
+      "to_attr": "cmi_cross_ref_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Parking_Fines.cmi_cross_ref_id->CMI_Cross_References.cmi_cross_ref_id",
+      "from": "Parking_Fines",
+      "from_attr": "cmi_cross_ref_id",
+      "to": "CMI_Cross_References",
+      "to_attr": "cmi_cross_ref_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Rent_Arrears.cmi_cross_ref_id->CMI_Cross_References.cmi_cross_ref_id",
+      "from": "Rent_Arrears",
+      "from_attr": "cmi_cross_ref_id",
+      "to": "CMI_Cross_References",
+      "to_attr": "cmi_cross_ref_id",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Benefits_Overpayments": [
+      {
+        "council_tax_id": 3,
+        "cmi_cross_ref_id": 65
+      },
+      {
+        "council_tax_id": 6,
+        "cmi_cross_ref_id": 41
+      },
+      {
+        "council_tax_id": 7,
+        "cmi_cross_ref_id": 83
+      },
+      {
+        "council_tax_id": 8,
+        "cmi_cross_ref_id": 48
+      }
+    ],
+    "Business_Rates": [
+      {
+        "business_rates_id": 2,
+        "cmi_cross_ref_id": 99
+      },
+      {
+        "business_rates_id": 5,
+        "cmi_cross_ref_id": 49
+      },
+      {
+        "business_rates_id": 8,
+        "cmi_cross_ref_id": 95
+      }
+    ],
+    "CMI_Cross_References": [
+      {
+        "cmi_cross_ref_id": 2,
+        "master_customer_id": 4,
+        "source_system_code": "Rent"
+      },
+      {
+        "cmi_cross_ref_id": 4,
+        "master_customer_id": 5,
+        "source_system_code": "Parking"
+      },
+      {
+        "cmi_cross_ref_id": 8,
+        "master_customer_id": 1,
+        "source_system_code": "Rent"
+      },
+      {
+        "cmi_cross_ref_id": 41,
+        "master_customer_id": 5,
+        "source_system_code": "Benefits"
+      },
+      {
+        "cmi_cross_ref_id": 48,
+        "master_customer_id": 5,
+        "source_system_code": "Benefits"
+      },
+      {
+        "cmi_cross_ref_id": 49,
+        "master_customer_id": 1,
+        "source_system_code": "Business"
+      },
+      {
+        "cmi_cross_ref_id": 59,
+        "master_customer_id": 1,
+        "source_system_code": "Rent"
+      },
+      {
+        "cmi_cross_ref_id": 65,
+        "master_customer_id": 9,
+        "source_system_code": "Benefits"
+      },
+      {
+        "cmi_cross_ref_id": 75,
+        "master_customer_id": 5,
+        "source_system_code": "Electoral"
+      },
+      {
+        "cmi_cross_ref_id": 77,
+        "master_customer_id": 4,
+        "source_system_code": "Electoral"
+      },
+      {
+        "cmi_cross_ref_id": 81,
+        "master_customer_id": 9,
+        "source_system_code": "Parking"
+      },
+      {
+        "cmi_cross_ref_id": 83,
+        "master_customer_id": 3,
+        "source_system_code": "Benefits"
+      },
+      {
+        "cmi_cross_ref_id": 95,
+        "master_customer_id": 2,
+        "source_system_code": "Business"
+      },
+      {
+        "cmi_cross_ref_id": 99,
+        "master_customer_id": 9,
+        "source_system_code": "Business"
+      },
+      {
+        "cmi_cross_ref_id": 100,
+        "master_customer_id": 4,
+        "source_system_code": "Rent"
+      },
+      {
+        "cmi_cross_ref_id": 101,
+        "master_customer_id": 2,
+        "source_system_code": "Tax"
+      },
+      {
+        "cmi_cross_ref_id": 102,
+        "master_customer_id": 4,
+        "source_system_code": "Tax"
+      },
+      {
+        "cmi_cross_ref_id": 103,
+        "master_customer_id": 9,
+        "source_system_code": "Tax"
+      },
+      {
+        "cmi_cross_ref_id": 104,
+        "master_customer_id": 2,
+        "source_system_code": "Tax"
+      },
+      {
+        "cmi_cross_ref_id": 105,
+        "master_customer_id": 2,
+        "source_system_code": "Tax"
+      },
+      {
+        "cmi_cross_ref_id": 106,
+        "master_customer_id": 1,
+        "source_system_code": "Tax"
+      }
+    ],
+    "Council_Tax": [
+      {
+        "council_tax_id": 1,
+        "cmi_cross_ref_id": 101
+      },
+      {
+        "council_tax_id": 2,
+        "cmi_cross_ref_id": 103
+      },
+      {
+        "council_tax_id": 3,
+        "cmi_cross_ref_id": 104
+      },
+      {
+        "council_tax_id": 7,
+        "cmi_cross_ref_id": 102
+      },
+      {
+        "council_tax_id": 8,
+        "cmi_cross_ref_id": 106
+      },
+      {
+        "council_tax_id": 9,
+        "cmi_cross_ref_id": 105
+      }
+    ],
+    "Customer_Master_Index": [
+      {
+        "master_customer_id": 1,
+        "cmi_details": "Schmitt-Lang"
+      },
+      {
+        "master_customer_id": 2,
+        "cmi_details": "Volkman, Mills and Ferry"
+      },
+      {
+        "master_customer_id": 3,
+        "cmi_details": "Gusikowski PLC"
+      },
+      {
+        "master_customer_id": 4,
+        "cmi_details": "Schmidt, Kertzmann and Lubowitz"
+      },
+      {
+        "master_customer_id": 5,
+        "cmi_details": "Gottlieb, Becker and Wyman"
+      },
+      {
+        "master_customer_id": 6,
+        "cmi_details": "Mayer-Hagenes"
+      },
+      {
+        "master_customer_id": 7,
+        "cmi_details": "Streich-Morissette"
+      },
+      {
+        "master_customer_id": 8,
+        "cmi_details": "Quigley-Paucek"
+      },
+      {
+        "master_customer_id": 9,
+        "cmi_details": "Reynolds-McClure"
+      }
+    ],
+    "Electoral_Register": [
+      {
+        "electoral_register_id": 2,
+        "cmi_cross_ref_id": 83
+      },
+      {
+        "electoral_register_id": 3,
+        "cmi_cross_ref_id": 65
+      },
+      {
+        "electoral_register_id": 4,
+        "cmi_cross_ref_id": 100
+      },
+      {
+        "electoral_register_id": 6,
+        "cmi_cross_ref_id": 95
+      },
+      {
+        "electoral_register_id": 7,
+        "cmi_cross_ref_id": 65
+      },
+      {
+        "electoral_register_id": 8,
+        "cmi_cross_ref_id": 75
+      }
+    ],
+    "Parking_Fines": [
+      {
+        "council_tax_id": 9,
+        "cmi_cross_ref_id": 4
+      },
+      {
+        "council_tax_id": 10,
+        "cmi_cross_ref_id": 81
+      }
+    ],
+    "Rent_Arrears": [
+      {
+        "council_tax_id": 1,
+        "cmi_cross_ref_id": 100
+      },
+      {
+        "council_tax_id": 2,
+        "cmi_cross_ref_id": 8
+      },
+      {
+        "council_tax_id": 6,
+        "cmi_cross_ref_id": 59
+      },
+      {
+        "council_tax_id": 7,
+        "cmi_cross_ref_id": 2
+      }
+    ]
+  }
+}

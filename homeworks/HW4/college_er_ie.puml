@@ -1,0 +1,60 @@
+@startuml
+' Information Engineering (IDEF1X-style) ER diagram: teaching database
+hide circle
+skinparam linetype ortho
+
+' ---------- Legend for attribute tags ----------
+' *      = mandatory (NOT NULL)
+' (PK)   = primary key, shown above the line
+' (FK)   = foreign key
+' (AK1)  = alternate key (unique)
+' (O)    = optional (NULL allowed)
+' solid line  (--) = identifying relationship
+' dashed line (..) = non-identifying relationship
+
+entity "COLLEGE" as college {
+  * college_name : VARCHAR(50) (PK)
+  --
+  location : VARCHAR(100) (O)
+  size : INT (O)
+}
+
+entity "COURSE" as course {
+  * course_no : VARCHAR(10) (PK)
+  --
+  * course_name : VARCHAR(100) (AK1)
+  * credit_hours : INT
+  * college_name : VARCHAR(50) (FK)
+  emp_id : INT (FK) (O)
+}
+
+entity "INSTRUCTOR" as instructor {
+  * emp_id : INT (PK)
+  --
+  * instructor_name : VARCHAR(50)
+  * qualification : VARCHAR(100)
+  experience : INT (O)
+  * college_name : VARCHAR(50) (FK)
+}
+
+entity "CAN_TEACH" as can_teach {
+  * emp_id : INT (PK)(FK)
+  * course_no : VARCHAR(10) (PK)(FK)
+  --
+}
+
+' ---------- Relationships ----------
+' A college offers one or more courses; each course belongs to exactly one college
+college ||..|{ course : offers
+
+' A college employs one or more instructors; each instructor works for exactly one college
+college ||..|{ instructor : employs
+
+' Each instructor teaches one or more courses; a course is taught by at most one instructor
+instructor |o..|{ course : teaches
+
+' Instructors are capable of teaching a variety of courses (M:N resolved by CAN_TEACH)
+instructor ||--o{ can_teach : is capable of
+course ||--o{ can_teach : can be taught by
+
+@enduml

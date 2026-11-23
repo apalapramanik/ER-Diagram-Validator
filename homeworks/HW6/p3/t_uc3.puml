@@ -1,0 +1,98 @@
+@startuml
+title UC3 - Check-Out Equipment
+
+actor "Student Researcher" as Student
+participant "LabEquipmentSystem" as System
+participant "Booking" as Booking
+participant "Certification" as Certification
+participant "UsageRecord" as UsageRecord
+participant "Payment" as Payment
+participant "Notification" as Notification
+actor "Principal Investigator" as PI
+
+autonumber
+
+Student -> System: checkIn(booking)
+activate System
+
+note left of System
+  Kiosk / QR / NFC
+  Equipment and time request
+end note
+
+System -> System: validateBooking(booking)
+
+System -> Certification: isValid()
+activate Certification
+Certification --> System: valid
+deactivate Certification
+
+System -> System: finalizeUsage(booking)
+
+System -> UsageRecord: finalizeUsage()
+activate UsageRecord
+UsageRecord --> System: usage finalized
+deactivate UsageRecord
+
+System -> UsageRecord: computeFees()
+activate UsageRecord
+UsageRecord --> System: fees and overrun
+deactivate UsageRecord
+
+System -> Notification: sendSessionSummary()
+activate Notification
+Notification -> Student: Session summary
+Notification -> PI: Session summary
+deactivate Notification
+
+System -> System: sendPaymentRequest(usage)
+
+System -> Payment: createPaymentRequest()
+activate Payment
+Payment --> System: payment request created
+deactivate Payment
+
+System -> Notification: sendNotification()
+activate Notification
+Notification -> Student: Payment request
+Notification -> PI: Payment request
+deactivate Notification
+
+deactivate System
+
+alt PI confirms
+PI -> System: confirmUsage(usage)
+activate System
+
+System -> System: checkOut(equipment)
+System --> Student: Checkout approved
+deactivate System
+
+Student -> System: Collect equipment
+activate System
+System --> Student: Equipment checked out
+deactivate System
+
+else PI declines
+PI -> System: declineUsage(usage)
+activate System
+
+System -> Booking: cancel()
+activate Booking
+Booking --> System: status = Cancelled
+deactivate Booking
+
+System -> Booking: releaseSlot()
+activate Booking
+Booking --> System: slot released
+deactivate Booking
+
+System -> Notification: sendNotification()
+activate Notification
+Notification -> Student: Checkout cancelled
+deactivate Notification
+
+deactivate System
+end
+
+@enduml

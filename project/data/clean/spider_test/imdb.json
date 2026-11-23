@@ -1,0 +1,545 @@
+{
+  "name": "imdb",
+  "entities": [
+    {
+      "name": "actor",
+      "attributes": [
+        {
+          "name": "aid",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "nationality",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "birth_city",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "birth_year",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "cast",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "msid",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "aid",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "role",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "classification",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "msid",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "gid",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "company",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "country_code",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "copyright",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "msid",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "cid",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "directed_by",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "msid",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "did",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "director",
+      "attributes": [
+        {
+          "name": "did",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "nationality",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "birth_city",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "birth_year",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "genre",
+      "attributes": [
+        {
+          "name": "gid",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "genre",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "keyword",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "keyword",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "made_by",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "msid",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "pid",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "movie",
+      "attributes": [
+        {
+          "name": "mid",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "release_year",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "title_aka",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "budget",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "producer",
+      "attributes": [
+        {
+          "name": "pid",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "nationality",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "birth_city",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "birth_year",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "msid",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "kid",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "tv_series",
+      "attributes": [
+        {
+          "name": "sid",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "release_year",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "num_of_seasons",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "num_of_episodes",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "title_aka",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "budget",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "writer",
+      "attributes": [
+        {
+          "name": "wid",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "gender",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "nationality",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "num_of_episodes",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "birth_city",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "birth_year",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "written_by",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "msid",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "wid",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "cast.msid->copyright.msid",
+      "from": "cast",
+      "from_attr": "msid",
+      "to": "copyright",
+      "to_attr": "msid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "cast.aid->actor.aid",
+      "from": "cast",
+      "from_attr": "aid",
+      "to": "actor",
+      "to_attr": "aid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "classification.msid->copyright.msid",
+      "from": "classification",
+      "from_attr": "msid",
+      "to": "copyright",
+      "to_attr": "msid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "classification.gid->genre.gid",
+      "from": "classification",
+      "from_attr": "gid",
+      "to": "genre",
+      "to_attr": "gid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "directed_by.did->director.did",
+      "from": "directed_by",
+      "from_attr": "did",
+      "to": "director",
+      "to_attr": "did",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "directed_by.msid->copyright.msid",
+      "from": "directed_by",
+      "from_attr": "msid",
+      "to": "copyright",
+      "to_attr": "msid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "made_by.pid->producer.pid",
+      "from": "made_by",
+      "from_attr": "pid",
+      "to": "producer",
+      "to_attr": "pid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "made_by.msid->copyright.msid",
+      "from": "made_by",
+      "from_attr": "msid",
+      "to": "copyright",
+      "to_attr": "msid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "tags.kid->keyword.kid",
+      "from": "tags",
+      "from_attr": "kid",
+      "to": "keyword",
+      "to_attr": "kid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "tags.msid->copyright.msid",
+      "from": "tags",
+      "from_attr": "msid",
+      "to": "copyright",
+      "to_attr": "msid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "written_by.wid->writer.wid",
+      "from": "written_by",
+      "from_attr": "wid",
+      "to": "writer",
+      "to_attr": "wid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "written_by.msid->copyright.msid",
+      "from": "written_by",
+      "from_attr": "msid",
+      "to": "copyright",
+      "to_attr": "msid",
+      "cardinality": "N:1"
+    }
+  ],
+  "m1_clean": false,
+  "source": "spider_test"
+}

@@ -1,0 +1,477 @@
+{
+  "name": "store_product",
+  "entities": [
+    {
+      "name": "district",
+      "attributes": [
+        {
+          "name": "District_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "District_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Headquartered_City",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "City_Population",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "City_Area",
+          "type": "real",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "product",
+      "attributes": [
+        {
+          "name": "product_id",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "product",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "dimensions",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "dpi",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "pages_per_minute_color",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "max_page_size",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "interface",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "store",
+      "attributes": [
+        {
+          "name": "Store_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Store_Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Type",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Area_size",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Number_of_product_category",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "Ranking",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "store_district",
+      "attributes": [
+        {
+          "name": "Store_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "District_ID",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "store_product",
+      "attributes": [
+        {
+          "name": "Store_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Product_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "store_district.District_ID->district.District_ID",
+      "from": "store_district",
+      "from_attr": "District_ID",
+      "to": "district",
+      "to_attr": "District_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "store_district.Store_ID->store.Store_ID",
+      "from": "store_district",
+      "from_attr": "Store_ID",
+      "to": "store",
+      "to_attr": "Store_ID",
+      "cardinality": "1:1"
+    },
+    {
+      "name": "store_product.Product_ID->product.Product_ID",
+      "from": "store_product",
+      "from_attr": "Product_ID",
+      "to": "product",
+      "to_attr": "Product_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "store_product.Store_ID->store.Store_ID",
+      "from": "store_product",
+      "from_attr": "Store_ID",
+      "to": "store",
+      "to_attr": "Store_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "district": [
+      {
+        "District_ID": 1,
+        "District_name": "Attock District",
+        "Headquartered_City": "Attock City",
+        "City_Population": 94620.0,
+        "City_Area": 20.0
+      },
+      {
+        "District_ID": 2,
+        "District_name": "Bahawalnagar District",
+        "Headquartered_City": "Bahawalnagar City",
+        "City_Population": 134936.0,
+        "City_Area": 13.0
+      },
+      {
+        "District_ID": 3,
+        "District_name": "Bahawalpur District",
+        "Headquartered_City": "Bahawalpur City",
+        "City_Population": 530438.0,
+        "City_Area": 38.0
+      },
+      {
+        "District_ID": 4,
+        "District_name": "Bhakkar District",
+        "Headquartered_City": "Bhakkar City",
+        "City_Population": 89380.0,
+        "City_Area": 15.0
+      },
+      {
+        "District_ID": 5,
+        "District_name": "Chakwal District",
+        "Headquartered_City": "Chakwal City",
+        "City_Population": 113524.0,
+        "City_Area": 10.0
+      },
+      {
+        "District_ID": 6,
+        "District_name": "Chiniot District",
+        "Headquartered_City": "Chiniot City",
+        "City_Population": 219254.0,
+        "City_Area": 12.0
+      },
+      {
+        "District_ID": 7,
+        "District_name": "Dera Ghazi Khan District",
+        "Headquartered_City": "Dera Ghazi Khan City",
+        "City_Population": 464742.0,
+        "City_Area": 22.0
+      },
+      {
+        "District_ID": 8,
+        "District_name": "Faisalabad District",
+        "Headquartered_City": "Faisalabad City",
+        "City_Population": 2793721.0,
+        "City_Area": 147.0
+      },
+      {
+        "District_ID": 9,
+        "District_name": "Gujranwala District",
+        "Headquartered_City": "Gujranwala City",
+        "City_Population": 1526168.0,
+        "City_Area": 75.0
+      },
+      {
+        "District_ID": 10,
+        "District_name": "Gujrat District",
+        "Headquartered_City": "Gujrat City",
+        "City_Population": 328512.0,
+        "City_Area": 25.0
+      },
+      {
+        "District_ID": 11,
+        "District_name": "Hafizabad District",
+        "Headquartered_City": "Hafizabad City",
+        "City_Population": 165936.0,
+        "City_Area": 10.0
+      },
+      {
+        "District_ID": 12,
+        "District_name": "Jhang District",
+        "Headquartered_City": "Jhang City",
+        "City_Population": 365198.0,
+        "City_Area": 28.0
+      },
+      {
+        "District_ID": 13,
+        "District_name": "Jhelum District",
+        "Headquartered_City": "Jhelum City",
+        "City_Population": 172073.0,
+        "City_Area": 22.0
+      },
+      {
+        "District_ID": 14,
+        "District_name": "Kasur District",
+        "Headquartered_City": "Kasur City",
+        "City_Population": 314617.0,
+        "City_Area": 18.0
+      },
+      {
+        "District_ID": 15,
+        "District_name": "Khanewal District",
+        "Headquartered_City": "Khanewal City",
+        "City_Population": 165038.0,
+        "City_Area": 17.0
+      }
+    ],
+    "product": [
+      {
+        "product_id": 1,
+        "product": "Fujitsu fi-6130 A4 Series Scanner",
+        "dimensions": "301 x 160 x 158",
+        "dpi": 600.0,
+        "pages_per_minute_color": 30.0,
+        "max_page_size": "A4",
+        "interface": "USB 2.0"
+      },
+      {
+        "product_id": 2,
+        "product": "Plustek MobileOffice D28 Corporate",
+        "dimensions": "303 x 94 x 60",
+        "dpi": 600.0,
+        "pages_per_minute_color": 28.0,
+        "max_page_size": "A4",
+        "interface": "USB 2.0"
+      },
+      {
+        "product_id": 3,
+        "product": "Xerox Travel Scanner 100",
+        "dimensions": "289 x 51 x 38",
+        "dpi": 600.0,
+        "pages_per_minute_color": 4.0,
+        "max_page_size": "A4",
+        "interface": "USB 2.0"
+      },
+      {
+        "product_id": 4,
+        "product": "ScanShell 3000DN",
+        "dimensions": "300 x 50 x 45",
+        "dpi": 600.0,
+        "pages_per_minute_color": 3.0,
+        "max_page_size": "A4",
+        "interface": "USB 2.0"
+      },
+      {
+        "product_id": 5,
+        "product": "Canon imageFORMULA P-150",
+        "dimensions": "280 x 95 x 40",
+        "dpi": 600.0,
+        "pages_per_minute_color": 10.0,
+        "max_page_size": "216mm x 356mm",
+        "interface": "USB 2.0"
+      },
+      {
+        "product_id": 6,
+        "product": "Canon DR-2080C",
+        "dimensions": "298 x 209 x 99",
+        "dpi": 600.0,
+        "pages_per_minute_color": 36.0,
+        "max_page_size": "216mm x 355mm",
+        "interface": "USB 2.0"
+      }
+    ],
+    "store": [
+      {
+        "Store_ID": 1,
+        "Store_Name": "Miramichi",
+        "Type": "City Mall",
+        "Area_size": 179.84,
+        "Number_of_product_category": 17811.0,
+        "Ranking": 2
+      },
+      {
+        "Store_ID": 2,
+        "Store_Name": "Neguac",
+        "Type": "Village Store",
+        "Area_size": 26.69,
+        "Number_of_product_category": 1678.0,
+        "Ranking": 3
+      },
+      {
+        "Store_ID": 3,
+        "Store_Name": "Rogersville",
+        "Type": "Village Store",
+        "Area_size": 7.23,
+        "Number_of_product_category": 1170.0,
+        "Ranking": 1
+      },
+      {
+        "Store_ID": 4,
+        "Store_Name": "Blackville",
+        "Type": "Village Store",
+        "Area_size": 21.73,
+        "Number_of_product_category": 990.0,
+        "Ranking": 10
+      },
+      {
+        "Store_ID": 5,
+        "Store_Name": "Doaktown",
+        "Type": "City Mall",
+        "Area_size": 28.74,
+        "Number_of_product_category": 793.0,
+        "Ranking": 9
+      }
+    ],
+    "store_district": [
+      {
+        "Store_ID": 1,
+        "District_ID": 15
+      },
+      {
+        "Store_ID": 2,
+        "District_ID": 15
+      },
+      {
+        "Store_ID": 3,
+        "District_ID": 11
+      },
+      {
+        "Store_ID": 4,
+        "District_ID": 4
+      },
+      {
+        "Store_ID": 5,
+        "District_ID": 3
+      }
+    ],
+    "store_product": [
+      {
+        "Store_ID": 1,
+        "Product_ID": 1
+      },
+      {
+        "Store_ID": 1,
+        "Product_ID": 2
+      },
+      {
+        "Store_ID": 1,
+        "Product_ID": 3
+      },
+      {
+        "Store_ID": 1,
+        "Product_ID": 4
+      },
+      {
+        "Store_ID": 1,
+        "Product_ID": 6
+      },
+      {
+        "Store_ID": 2,
+        "Product_ID": 1
+      },
+      {
+        "Store_ID": 3,
+        "Product_ID": 2
+      },
+      {
+        "Store_ID": 2,
+        "Product_ID": 3
+      },
+      {
+        "Store_ID": 3,
+        "Product_ID": 4
+      },
+      {
+        "Store_ID": 2,
+        "Product_ID": 6
+      },
+      {
+        "Store_ID": 5,
+        "Product_ID": 1
+      },
+      {
+        "Store_ID": 5,
+        "Product_ID": 2
+      },
+      {
+        "Store_ID": 5,
+        "Product_ID": 3
+      },
+      {
+        "Store_ID": 5,
+        "Product_ID": 4
+      },
+      {
+        "Store_ID": 5,
+        "Product_ID": 6
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_train_dev"
+}

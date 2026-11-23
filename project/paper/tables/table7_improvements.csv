@@ -1,0 +1,9 @@
+Variant,Names at test,Diagram acc.,Clean-diagram acc.,Detection F1,FK wrong-table F1
+Plain GNN (neither extra),visible,0.979 ± 0.006,0.927 ± 0.053,0.974 ± 0.005,0.804 ± 0.042
+Plain GNN (neither extra),hidden,0.936 ± 0.021,0.756 ± 0.175,0.908 ± 0.036,0.397 ± 0.061
++ threshold set on validation data,visible,0.982 ± 0.005,0.975 ± 0.023,0.978 ± 0.003,0.815 ± 0.052
++ threshold set on validation data,hidden,0.955 ± 0.006,0.969 ± 0.043,0.947 ± 0.005,0.411 ± 0.093
++ 'another table fits better' evidence,visible,0.991 ± 0.002,0.954 ± 0.012,0.983 ± 0.003,0.904 ± 0.024
++ 'another table fits better' evidence,hidden,0.942 ± 0.026,0.815 ± 0.224,0.929 ± 0.034,0.480 ± 0.075
+Both (the default),visible,0.992 ± 0.001,0.979 ± 0.022,0.985 ± 0.001,0.901 ± 0.017
+Both (the default),hidden,0.937 ± 0.026,0.800 ± 0.225,0.929 ± 0.032,0.433 ± 0.048

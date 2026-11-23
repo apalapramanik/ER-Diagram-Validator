@@ -1,0 +1,99 @@
+"""Score any method on the benchmark with the SAME code. Usage:
+  ./.venv/bin/python code/evaluate.py --methods rules gnn gnn_nonames [--split test]
+Metrics (fix correctness = share of detected errors given the right error type, i.e. the right fix template; per relationship; ground truth = manifest rel_labels, unlisted relationships are correct):
+  per error type: precision, recall, F1 of "predicted type == true type"
+  detection: is the relationship flagged at all when it truly has an error (recall) / when flagged is it truly wrong (precision)
+  diagram YES/NO accuracy: predicted valid == (severity 0)
+"""
+import argparse, json, os, time
+from collections import Counter, defaultdict
+from erval import model as M, rules, output
+from erval.mutate import CORE_TYPES
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--methods", nargs="+", default=["rules"])
+ap.add_argument("--split", default="test")
+ap.add_argument("--gnn", default="models/gnn.pt")
+ap.add_argument("--tag", default="", help="suffix for result file names")
+a = ap.parse_args()
+
+
+def make(method):
+    if method == "rules":
+        return lambda d: output.from_rules(d, rules.check(d))
+    if method in ("gnn", "gnn_nonames"):
+        from erval import gnn
+        net = gnn.load(a.gnn)
+        return lambda d: gnn.predict_report(net, d, mask_names=(method == "gnn_nonames"))
+    if method in ("hybrid", "hybrid_sem"):
+        # rules decide first (exact); the GNN only fills gaps. hybrid_sem lets it add ONLY the semantic error
+        # FK_WRONG_TARGET, because rules are already exact on the structural types.
+        from erval import gnn
+        net = gnn.load(a.gnn)
+        def hybrid(d):
+            r1 = output.from_rules(d, rules.check(d)); r2 = gnn.predict_report(net, d)
+            flags = []
+            for x, y in zip(r1["relationships"], r2["relationships"]):
+                if x["error_type"]:
+                    flags.append((x["name"], x["error_type"], x["fix"]))
+                elif y["error_type"] and (method == "hybrid" or y["error_type"] == "FK_WRONG_TARGET"):
+                    flags.append((y["name"], y["error_type"], y["fix"]))
+            return output.standard_report(d, flags)
+        return hybrid
+    if method == "llm":
+        from erval import llm_method
+        return llm_method.validate
+    raise SystemExit(f"unknown method {method}")
+
+
+def prf(tp, fp, fn):
+    p = tp / (tp + fp) if tp + fp else 0.0
+    r = tp / (tp + fn) if tp + fn else 0.0
+    return p, r, (2 * p * r / (p + r) if p + r else 0.0)
+
+
+man = [json.loads(l) for l in open("data/dataset/manifest.jsonl") if json.loads(l)["split"] == a.split]
+os.makedirs("results", exist_ok=True)
+summary = {}
+for method in a.methods:
+    predict = make(method)
+    tp, fp, fn = Counter(), Counter(), Counter()
+    det = Counter(); dia_ok = dia_n = 0; typed_ok = 0
+    sev_dia = defaultdict(lambda: [0, 0])
+    by_sev = defaultdict(lambda: [0, 0])                 # severity -> [error relationships found, total errors]
+    t0 = time.time()
+    for m in man:
+        d = M.load(f"data/dataset/{m['split']}/{m['id']}.json")
+        rep = predict(d)
+        for r in rep["relationships"]:
+            true = m["rel_labels"].get(r["name"])
+            pred = r["error_type"]
+            if true:
+                det["err"] += 1; by_sev[m["severity"]][1] += 1
+                if pred:
+                    det["tp"] += 1; by_sev[m["severity"]][0] += 1; typed_ok += (pred == true)
+            elif pred:
+                det["fp"] += 1
+            if true and pred == true: tp[true] += 1
+            if pred and pred != true: fp[pred] += 1
+            if true and pred != true: fn[true] += 1
+        ok_ = rep["valid"] == (m["severity"] == 0)
+        dia_n += 1; dia_ok += ok_; sev_dia[m["severity"]][0] += ok_; sev_dia[m["severity"]][1] += 1
+    secs = time.time() - t0
+    dp, dr, df = prf(det["tp"], det["fp"], det["err"] - det["tp"])
+    res = {"method": method, "split": a.split, "diagrams": dia_n, "seconds": round(secs, 2),
+           "diagram_yes_no_accuracy": round(dia_ok / dia_n, 4),
+           "diagram_acc_by_severity": {str(k): round(v[0] / v[1], 3) for k, v in sorted(sev_dia.items())},
+           "fix_correct_given_detected": round(typed_ok / max(1, det["tp"]), 4),
+           "macro_f1": round(sum(prf(tp[t], fp[t], fn[t])[2] for t in CORE_TYPES) / len(CORE_TYPES), 4),
+           "detection": {"precision": round(dp, 4), "recall": round(dr, 4), "f1": round(df, 4)},
+           "per_type": {t: dict(zip(("precision", "recall", "f1"), [round(x, 3) for x in prf(tp[t], fp[t], fn[t])]),
+                                support=tp[t] + fn[t]) for t in CORE_TYPES},
+           "detection_recall_by_severity": {str(s): round(v[0] / v[1], 3) for s, v in sorted(by_sev.items())}}
+    json.dump(res, open(f"results/{method}{a.tag}_{a.split}.json", "w"), indent=1)
+    summary[method] = res
+for method, r in summary.items():
+    print(f"\n== {method} on {r['split']} ({r['diagrams']} diagrams, {r['seconds']}s) | diagram YES/NO acc {r['diagram_yes_no_accuracy']}"
+          f" | detection P/R/F1 {r['detection']['precision']}/{r['detection']['recall']}/{r['detection']['f1']}")
+    for t, v in r["per_type"].items():
+        print(f"   {t:28s} P {v['precision']:.3f} R {v['recall']:.3f} F1 {v['f1']:.3f}  (n={v['support']})")

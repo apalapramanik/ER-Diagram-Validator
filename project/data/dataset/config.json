@@ -1,0 +1,19 @@
+{
+ "severities": [
+  1,
+  2,
+  3
+ ],
+ "variants": 2,
+ "seed": 0,
+ "types": [
+  "FK_TARGET_NOT_KEY",
+  "PK_FK_SWAPPED",
+  "FK_TYPE_MISMATCH",
+  "FK_WRONG_TARGET",
+  "PK_MISSING",
+  "MN_NO_JUNCTION",
+  "CARDINALITY_DATA_MISMATCH"
+ ],
+ "out": "data/dataset"
+}

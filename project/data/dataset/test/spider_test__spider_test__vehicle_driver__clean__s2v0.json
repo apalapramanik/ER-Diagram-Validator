@@ -1,0 +1,255 @@
+{
+  "name": "spider_test__spider_test__vehicle_driver__clean__s2v0",
+  "entities": [
+    {
+      "name": "driver",
+      "attributes": [
+        {
+          "name": "Driver_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Citizenship",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Racing_Series",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "vehicle",
+      "attributes": [
+        {
+          "name": "Vehicle_ID",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "Model",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Build_Year",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Top_Speed",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Power",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Builder",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Total_Production",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "vehicle_driver",
+      "attributes": [
+        {
+          "name": "Driver_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Vehicle_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "vehicle_driver.Vehicle_ID->vehicle.Vehicle_ID",
+      "from": "vehicle_driver",
+      "from_attr": "Vehicle_ID",
+      "to": "vehicle",
+      "to_attr": "Vehicle_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "vehicle_driver.Driver_ID->driver.Driver_ID",
+      "from": "vehicle_driver",
+      "from_attr": "Driver_ID",
+      "to": "driver",
+      "to_attr": "Name",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "driver": [
+      {
+        "Driver_ID": 1,
+        "Name": "Jeff Gordon",
+        "Citizenship": "United States",
+        "Racing_Series": "NASCAR"
+      },
+      {
+        "Driver_ID": 2,
+        "Name": "Jimmie Johnson",
+        "Citizenship": "United States",
+        "Racing_Series": "NASCAR"
+      },
+      {
+        "Driver_ID": 3,
+        "Name": "Tony Stewart",
+        "Citizenship": "United States",
+        "Racing_Series": "NASCAR"
+      },
+      {
+        "Driver_ID": 4,
+        "Name": "Ryan Hunter-Reay",
+        "Citizenship": "United States",
+        "Racing_Series": "IndyCar Series"
+      }
+    ],
+    "vehicle": [
+      {
+        "Vehicle_ID": 1,
+        "Model": "AC4000",
+        "Build_Year": "1996",
+        "Top_Speed": 120,
+        "Power": 4000,
+        "Builder": "Zhuzhou",
+        "Total_Production": "1"
+      },
+      {
+        "Vehicle_ID": 2,
+        "Model": "DJ ",
+        "Build_Year": "2000",
+        "Top_Speed": 200,
+        "Power": 4800,
+        "Builder": "Zhuzhou",
+        "Total_Production": "2"
+      },
+      {
+        "Vehicle_ID": 3,
+        "Model": "DJ1",
+        "Build_Year": "2000\u20132001",
+        "Top_Speed": 120,
+        "Power": 6400,
+        "Builder": "Zhuzhou Siemens , Germany",
+        "Total_Production": "20"
+      },
+      {
+        "Vehicle_ID": 4,
+        "Model": "DJ2",
+        "Build_Year": "2001",
+        "Top_Speed": 200,
+        "Power": 4800,
+        "Builder": "Zhuzhou",
+        "Total_Production": "3"
+      },
+      {
+        "Vehicle_ID": 5,
+        "Model": "Tiansuo",
+        "Build_Year": "2003",
+        "Top_Speed": 200,
+        "Power": 4800,
+        "Builder": "Datong",
+        "Total_Production": "1"
+      },
+      {
+        "Vehicle_ID": 6,
+        "Model": "HXD1",
+        "Build_Year": "2006\u20132010",
+        "Top_Speed": 120,
+        "Power": 9600,
+        "Builder": "Zhuzhou Siemens , Germany",
+        "Total_Production": "220"
+      },
+      {
+        "Vehicle_ID": 7,
+        "Model": "HXD1.1",
+        "Build_Year": "2012\u2013",
+        "Top_Speed": 120,
+        "Power": 9600,
+        "Builder": "Zhuzhou",
+        "Total_Production": "50"
+      },
+      {
+        "Vehicle_ID": 8,
+        "Model": "HXD1.6",
+        "Build_Year": "2012",
+        "Top_Speed": 120,
+        "Power": 9600,
+        "Builder": "Ziyang",
+        "Total_Production": "1"
+      }
+    ],
+    "vehicle_driver": [
+      {
+        "Driver_ID": 1,
+        "Vehicle_ID": 1
+      },
+      {
+        "Driver_ID": 1,
+        "Vehicle_ID": 3
+      },
+      {
+        "Driver_ID": 1,
+        "Vehicle_ID": 5
+      },
+      {
+        "Driver_ID": 2,
+        "Vehicle_ID": 2
+      },
+      {
+        "Driver_ID": 2,
+        "Vehicle_ID": 6
+      },
+      {
+        "Driver_ID": 2,
+        "Vehicle_ID": 7
+      },
+      {
+        "Driver_ID": 2,
+        "Vehicle_ID": 8
+      },
+      {
+        "Driver_ID": 3,
+        "Vehicle_ID": 1
+      },
+      {
+        "Driver_ID": 4,
+        "Vehicle_ID": 1
+      },
+      {
+        "Driver_ID": 4,
+        "Vehicle_ID": 2
+      },
+      {
+        "Driver_ID": 4,
+        "Vehicle_ID": 6
+      }
+    ]
+  }
+}

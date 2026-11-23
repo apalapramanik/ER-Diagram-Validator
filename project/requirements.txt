@@ -1,0 +1,5 @@
+# Method 2 needs torch and numpy; paper figures need matplotlib; everything else is the Python standard library.
+# Python 3.14, installed in .venv (see README.md)
+numpy==2.5.5
+torch==2.15.0
+matplotlib==3.11.2

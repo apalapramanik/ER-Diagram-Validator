@@ -1,0 +1,492 @@
+{
+  "name": "spider_train_dev__spider_train_dev__swimming__clean__s2v0",
+  "entities": [
+    {
+      "name": "event",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Stadium_ID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Year",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "record",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Result",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Swimmer_ID",
+          "type": "varchar",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Event_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "stadium",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Capacity",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "City",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Opening_year",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "swimmer",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Nationality",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "meter_100",
+          "type": "real",
+          "nullable": true
+        },
+        {
+          "name": "meter_200",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "meter_300",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "meter_400",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "meter_500",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "meter_600",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "meter_700",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Time",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "event.Stadium_ID->stadium.ID",
+      "from": "stadium",
+      "from_attr": "ID",
+      "to": "event",
+      "to_attr": "Stadium_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "record.Swimmer_ID->swimmer.ID",
+      "from": "record",
+      "from_attr": "Swimmer_ID",
+      "to": "swimmer",
+      "to_attr": "ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "record.Event_ID->event.ID",
+      "from": "record",
+      "from_attr": "Event_ID",
+      "to": "event",
+      "to_attr": "ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "event": [
+      {
+        "ID": 1,
+        "Name": "FINA",
+        "Stadium_ID": 1,
+        "Year": "2016"
+      },
+      {
+        "ID": 2,
+        "Name": "Pacific",
+        "Stadium_ID": 10,
+        "Year": "2011"
+      },
+      {
+        "ID": 3,
+        "Name": "World Master",
+        "Stadium_ID": 2,
+        "Year": "2012"
+      },
+      {
+        "ID": 4,
+        "Name": "World Junior",
+        "Stadium_ID": 3,
+        "Year": "2013"
+      },
+      {
+        "ID": 5,
+        "Name": "IPC",
+        "Stadium_ID": 4,
+        "Year": "2014"
+      },
+      {
+        "ID": 6,
+        "Name": "European FINA",
+        "Stadium_ID": 8,
+        "Year": "2017"
+      }
+    ],
+    "record": [
+      {
+        "ID": 1,
+        "Result": "NC",
+        "Swimmer_ID": 1,
+        "Event_ID": 1
+      },
+      {
+        "ID": 2,
+        "Result": "Win",
+        "Swimmer_ID": 1,
+        "Event_ID": 2
+      },
+      {
+        "ID": 3,
+        "Result": "Loss",
+        "Swimmer_ID": 3,
+        "Event_ID": 3
+      },
+      {
+        "ID": 4,
+        "Result": "Win",
+        "Swimmer_ID": 4,
+        "Event_ID": 3
+      },
+      {
+        "ID": 5,
+        "Result": "Loss",
+        "Swimmer_ID": 1,
+        "Event_ID": 3
+      },
+      {
+        "ID": 6,
+        "Result": "Win",
+        "Swimmer_ID": 6,
+        "Event_ID": 3
+      },
+      {
+        "ID": 7,
+        "Result": "Win",
+        "Swimmer_ID": 5,
+        "Event_ID": 3
+      },
+      {
+        "ID": 8,
+        "Result": "Win",
+        "Swimmer_ID": 2,
+        "Event_ID": 1
+      },
+      {
+        "ID": 9,
+        "Result": "Win",
+        "Swimmer_ID": 3,
+        "Event_ID": 1
+      },
+      {
+        "ID": 10,
+        "Result": "Win",
+        "Swimmer_ID": 4,
+        "Event_ID": 1
+      },
+      {
+        "ID": 11,
+        "Result": "Win",
+        "Swimmer_ID": 4,
+        "Event_ID": 2
+      },
+      {
+        "ID": 12,
+        "Result": "Win",
+        "Swimmer_ID": 3,
+        "Event_ID": 5
+      },
+      {
+        "ID": 13,
+        "Result": "Loss",
+        "Swimmer_ID": 4,
+        "Event_ID": 4
+      }
+    ],
+    "stadium": [
+      {
+        "ID": 1,
+        "name": "Nou Mestalla",
+        "Capacity": 75000,
+        "City": "Valencia",
+        "Country": "Spain",
+        "Opening_year": 2004
+      },
+      {
+        "ID": 2,
+        "name": "Gazprom Arena",
+        "Capacity": 69501,
+        "City": "Saint Petersburg",
+        "Country": "Russia",
+        "Opening_year": 2005
+      },
+      {
+        "ID": 3,
+        "name": "Baku Olympic Stadium",
+        "Capacity": 68000,
+        "City": "Baku",
+        "Country": "Azerbaijan",
+        "Opening_year": 2005
+      },
+      {
+        "ID": 4,
+        "name": "Estadio La Peineta",
+        "Capacity": 67500,
+        "City": "Madrid",
+        "Country": "Spain",
+        "Opening_year": 2005
+      },
+      {
+        "ID": 5,
+        "name": "Ferenc Pusk\u00e1s Stadion",
+        "Capacity": 65000,
+        "City": "Budapest",
+        "Country": "Hungary",
+        "Opening_year": 2006
+      },
+      {
+        "ID": 6,
+        "name": "Stade des Lumi\u00e8res",
+        "Capacity": 61556,
+        "City": "Lyon",
+        "Country": "France",
+        "Opening_year": 2004
+      },
+      {
+        "ID": 7,
+        "name": "Northumberland Development Project",
+        "Capacity": 56250,
+        "City": "London",
+        "Country": "England",
+        "Opening_year": 2006
+      },
+      {
+        "ID": 8,
+        "name": "Fisht Olympic Stadium",
+        "Capacity": 47659,
+        "City": "Sochi",
+        "Country": "Russia",
+        "Opening_year": 2004
+      },
+      {
+        "ID": 9,
+        "name": "Arena Baltika",
+        "Capacity": 45015,
+        "City": "Kaliningrad",
+        "Country": "Russia",
+        "Opening_year": 2007
+      },
+      {
+        "ID": 10,
+        "name": "Yubileyniy Stadium",
+        "Capacity": 45015,
+        "City": "Saransk",
+        "Country": "Russia",
+        "Opening_year": 2005
+      }
+    ],
+    "swimmer": [
+      {
+        "ID": 7,
+        "name": "Przemys\u0142aw Sta\u0144czyk",
+        "Nationality": "Poland",
+        "meter_100": 57.31,
+        "meter_200": "1:57.10",
+        "meter_300": "2:56.02",
+        "meter_400": "3:55.36",
+        "meter_500": "4:54.21",
+        "meter_600": "5:52.59",
+        "meter_700": "6:50.91",
+        "Time": "7:47.91"
+      },
+      {
+        "ID": 4,
+        "name": "Craig Stevens",
+        "Nationality": "Australia",
+        "meter_100": 57.35,
+        "meter_200": "1:56.34",
+        "meter_300": "2:55.90",
+        "meter_400": "3:55.72",
+        "meter_500": "4:55.08",
+        "meter_600": "5:54.45",
+        "meter_700": "6:52.69",
+        "Time": "7:48.67"
+      },
+      {
+        "ID": 5,
+        "name": "Federico Colbertaldo",
+        "Nationality": "Italy",
+        "meter_100": 57.66,
+        "meter_200": "1:56.77",
+        "meter_300": "2:56.04",
+        "meter_400": "3:55.37",
+        "meter_500": "4:54.48",
+        "meter_600": "5:53.53",
+        "meter_700": "6:52.58",
+        "Time": "7:49.98"
+      },
+      {
+        "ID": 8,
+        "name": "S\u00e9bastien Rouault",
+        "Nationality": "France",
+        "meter_100": 55.67,
+        "meter_200": "1:54.40",
+        "meter_300": "2:53.46",
+        "meter_400": "3:52.93",
+        "meter_500": "4:52.85",
+        "meter_600": "5:53.03",
+        "meter_700": "6:53.34",
+        "Time": "7:52.04"
+      },
+      {
+        "ID": 1,
+        "name": "Sergiy Fesenko",
+        "Nationality": "Ukraine",
+        "meter_100": 57.34,
+        "meter_200": "1:57.26",
+        "meter_300": "2:57.10",
+        "meter_400": "3:57.12",
+        "meter_500": "4:57.03",
+        "meter_600": "5:56.31",
+        "meter_700": "6:55.07",
+        "Time": "7:53.43"
+      },
+      {
+        "ID": 2,
+        "name": "Grant Hackett",
+        "Nationality": "Australia",
+        "meter_100": 57.34,
+        "meter_200": "1:57.21",
+        "meter_300": "2:56.95",
+        "meter_400": "3:57.00",
+        "meter_500": "4:56.96",
+        "meter_600": "5:57.10",
+        "meter_700": "6:57.44",
+        "Time": "7:55.39"
+      },
+      {
+        "ID": 6,
+        "name": "Ryan Cochrane",
+        "Nationality": "Canada",
+        "meter_100": 57.84,
+        "meter_200": "1:57.26",
+        "meter_300": "2:56.64",
+        "meter_400": "3:56.34",
+        "meter_500": "4:56.15",
+        "meter_600": "5:56.99",
+        "meter_700": "6:57.69",
+        "Time": "7:56.56"
+      },
+      {
+        "ID": 3,
+        "name": "Oussama Mellouli",
+        "Nationality": "Tunisia",
+        "meter_100": 57.31,
+        "meter_200": "1:56.44",
+        "meter_300": "2:55.94",
+        "meter_400": "3:55.49",
+        "meter_500": "4:54.19",
+        "meter_600": "5:52.92",
+        "meter_700": "6:50.80",
+        "Time": "7:46.95"
+      }
+    ]
+  }
+}

@@ -1,0 +1,392 @@
+{
+  "name": "shop_membership",
+  "entities": [
+    {
+      "name": "branch",
+      "attributes": [
+        {
+          "name": "Branch_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Open_year",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Address_road",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "City",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "membership_amount",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "member",
+      "attributes": [
+        {
+          "name": "Member_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Card_Number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Hometown",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Level",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "membership_register_branch",
+      "attributes": [
+        {
+          "name": "Member_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Branch_ID",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Register_Year",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "purchase",
+      "attributes": [
+        {
+          "name": "Member_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Branch_ID",
+          "type": "text",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Year",
+          "type": "text",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Total_pounds",
+          "type": "real",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "membership_register_branch.Branch_ID->branch.Branch_ID",
+      "from": "membership_register_branch",
+      "from_attr": "Branch_ID",
+      "to": "branch",
+      "to_attr": "Branch_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "membership_register_branch.Member_ID->member.Member_ID",
+      "from": "membership_register_branch",
+      "from_attr": "Member_ID",
+      "to": "member",
+      "to_attr": "Member_ID",
+      "cardinality": "1:1"
+    },
+    {
+      "name": "purchase.Branch_ID->branch.Branch_ID",
+      "from": "purchase",
+      "from_attr": "Branch_ID",
+      "to": "branch",
+      "to_attr": "Branch_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "purchase.Member_ID->member.Member_ID",
+      "from": "purchase",
+      "from_attr": "Member_ID",
+      "to": "member",
+      "to_attr": "Member_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "branch": [
+      {
+        "Branch_ID": 1,
+        "Name": "Alexandre",
+        "Open_year": "2001",
+        "Address_road": "Valleys Place",
+        "City": "London",
+        "membership_amount": "112"
+      },
+      {
+        "Branch_ID": 2,
+        "Name": "Popert",
+        "Open_year": "2009",
+        "Address_road": "Oaks Crescent",
+        "City": "London",
+        "membership_amount": "11"
+      },
+      {
+        "Branch_ID": 3,
+        "Name": "Stanley",
+        "Open_year": "2013",
+        "Address_road": "Abbott Street",
+        "City": "London",
+        "membership_amount": "6"
+      },
+      {
+        "Branch_ID": 4,
+        "Name": "Zytogorski",
+        "Open_year": "2009",
+        "Address_road": "Abbey Rise",
+        "City": "Oxford",
+        "membership_amount": "7"
+      },
+      {
+        "Branch_ID": 5,
+        "Name": "Cochrane",
+        "Open_year": "2012",
+        "Address_road": "Brampton Road",
+        "City": "London",
+        "membership_amount": "1418"
+      },
+      {
+        "Branch_ID": 6,
+        "Name": "Taverner",
+        "Open_year": "2014",
+        "Address_road": "Cecilia Avenue",
+        "City": "Oxford",
+        "membership_amount": "56"
+      },
+      {
+        "Branch_ID": 7,
+        "Name": "Saint Amant",
+        "Open_year": "2015",
+        "Address_road": "Concord Road",
+        "City": "London",
+        "membership_amount": "91"
+      },
+      {
+        "Branch_ID": 8,
+        "Name": "Brooke Greville",
+        "Open_year": "2009",
+        "Address_road": "Glebe Street",
+        "City": "Oxford",
+        "membership_amount": "31"
+      }
+    ],
+    "member": [
+      {
+        "Member_ID": 1,
+        "Card_Number": "LE99",
+        "Name": "Jeremy Jarmon",
+        "Hometown": "Collierville, Tennessee",
+        "Level": 6
+      },
+      {
+        "Member_ID": 2,
+        "Card_Number": "LT98",
+        "Name": "Myron Pryor",
+        "Hometown": "Louisville, Kentucky",
+        "Level": 6
+      },
+      {
+        "Member_ID": 3,
+        "Card_Number": "RT91",
+        "Name": "Corey Peters",
+        "Hometown": "Louisville, Kentucky",
+        "Level": 6
+      },
+      {
+        "Member_ID": 4,
+        "Card_Number": "RE95",
+        "Name": "Ventrell Jenkins",
+        "Hometown": "Columbia, South Carolina",
+        "Level": 6
+      },
+      {
+        "Member_ID": 5,
+        "Card_Number": "OLB56",
+        "Name": "Braxton Kelley",
+        "Hometown": "LaGrange, Georgia",
+        "Level": 6
+      },
+      {
+        "Member_ID": 6,
+        "Card_Number": "MLB4",
+        "Name": "Micah Johnson",
+        "Hometown": "Fort Campbell, Kentucky",
+        "Level": 4
+      },
+      {
+        "Member_ID": 7,
+        "Card_Number": "SLB51",
+        "Name": "Johnny Williams",
+        "Hometown": "Jacksonville, Florida",
+        "Level": 6
+      },
+      {
+        "Member_ID": 8,
+        "Card_Number": "RCB32",
+        "Name": "Trevard Lindley",
+        "Hometown": "Hiram, Georgia",
+        "Level": 6
+      },
+      {
+        "Member_ID": 9,
+        "Card_Number": "LCB7",
+        "Name": "David Jones",
+        "Hometown": "Red Jacket, West Virginia",
+        "Level": 6
+      },
+      {
+        "Member_ID": 10,
+        "Card_Number": "FS10",
+        "Name": "Matt Lentz",
+        "Hometown": "Simpsonville, South Carolina",
+        "Level": 2
+      }
+    ],
+    "membership_register_branch": [
+      {
+        "Member_ID": 1,
+        "Branch_ID": "1",
+        "Register_Year": "2016"
+      },
+      {
+        "Member_ID": 2,
+        "Branch_ID": "4",
+        "Register_Year": "2016"
+      },
+      {
+        "Member_ID": 3,
+        "Branch_ID": "1",
+        "Register_Year": "2017"
+      },
+      {
+        "Member_ID": 4,
+        "Branch_ID": "1",
+        "Register_Year": "2016"
+      },
+      {
+        "Member_ID": 5,
+        "Branch_ID": "5",
+        "Register_Year": "2016"
+      },
+      {
+        "Member_ID": 6,
+        "Branch_ID": "6",
+        "Register_Year": "2017"
+      },
+      {
+        "Member_ID": 7,
+        "Branch_ID": "2",
+        "Register_Year": "2016"
+      },
+      {
+        "Member_ID": 8,
+        "Branch_ID": "8",
+        "Register_Year": "2016"
+      }
+    ],
+    "purchase": [
+      {
+        "Member_ID": 1,
+        "Branch_ID": "3",
+        "Year": "2018",
+        "Total_pounds": 2013.32
+      },
+      {
+        "Member_ID": 2,
+        "Branch_ID": "5",
+        "Year": "2018",
+        "Total_pounds": 321.13
+      },
+      {
+        "Member_ID": 3,
+        "Branch_ID": "1",
+        "Year": "2017",
+        "Total_pounds": 988.09
+      },
+      {
+        "Member_ID": 4,
+        "Branch_ID": "1",
+        "Year": "2018",
+        "Total_pounds": 20.99
+      },
+      {
+        "Member_ID": 3,
+        "Branch_ID": "5",
+        "Year": "2018",
+        "Total_pounds": 343.76
+      },
+      {
+        "Member_ID": 6,
+        "Branch_ID": "6",
+        "Year": "2018",
+        "Total_pounds": 232.09
+      },
+      {
+        "Member_ID": 2,
+        "Branch_ID": "2",
+        "Year": "2018",
+        "Total_pounds": 402.1
+      },
+      {
+        "Member_ID": 2,
+        "Branch_ID": "3",
+        "Year": "2018",
+        "Total_pounds": 430.29
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_train_dev"
+}

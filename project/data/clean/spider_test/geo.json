@@ -1,0 +1,249 @@
+{
+  "name": "geo",
+  "entities": [
+    {
+      "name": "border_info",
+      "attributes": [
+        {
+          "name": "state_name",
+          "type": "text",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "border",
+          "type": "text",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "city",
+      "attributes": [
+        {
+          "name": "city_name",
+          "type": "text",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "population",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "country_name",
+          "type": "varchar(3)",
+          "nullable": false
+        },
+        {
+          "name": "state_name",
+          "type": "text",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "highlow",
+      "attributes": [
+        {
+          "name": "state_name",
+          "type": "text",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "highest_elevation",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "lowest_point",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "highest_point",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "lowest_elevation",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "lake",
+      "attributes": [
+        {
+          "name": "lake_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "area",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "country_name",
+          "type": "varchar(3)",
+          "nullable": false
+        },
+        {
+          "name": "state_name",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "mountain",
+      "attributes": [
+        {
+          "name": "mountain_name",
+          "type": "text",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "mountain_altitude",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "country_name",
+          "type": "varchar(3)",
+          "nullable": false
+        },
+        {
+          "name": "state_name",
+          "type": "text",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "river",
+      "attributes": [
+        {
+          "name": "river_name",
+          "type": "text",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "length",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "country_name",
+          "type": "varchar(3)",
+          "nullable": false
+        },
+        {
+          "name": "traverse",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "state",
+      "attributes": [
+        {
+          "name": "state_name",
+          "type": "text",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "population",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "area",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "country_name",
+          "type": "varchar(3)",
+          "nullable": false
+        },
+        {
+          "name": "capital",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "density",
+          "type": "double",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "border_info.border->state.state_name",
+      "from": "border_info",
+      "from_attr": "border",
+      "to": "state",
+      "to_attr": "state_name",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "border_info.state_name->state.state_name",
+      "from": "border_info",
+      "from_attr": "state_name",
+      "to": "state",
+      "to_attr": "state_name",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "city.state_name->state.state_name",
+      "from": "city",
+      "from_attr": "state_name",
+      "to": "state",
+      "to_attr": "state_name",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "highlow.state_name->state.state_name",
+      "from": "highlow",
+      "from_attr": "state_name",
+      "to": "state",
+      "to_attr": "state_name",
+      "cardinality": "1:1"
+    },
+    {
+      "name": "mountain.state_name->state.state_name",
+      "from": "mountain",
+      "from_attr": "state_name",
+      "to": "state",
+      "to_attr": "state_name",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "river.traverse->state.state_name",
+      "from": "river",
+      "from_attr": "traverse",
+      "to": "state",
+      "to_attr": "state_name",
+      "cardinality": "N:1"
+    }
+  ],
+  "m1_clean": false,
+  "source": "spider_test"
+}

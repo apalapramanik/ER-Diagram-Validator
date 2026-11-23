@@ -1,0 +1,443 @@
+{
+  "name": "spider_test__spider_test__cre_Doc_and_collections__clean__s1v0",
+  "entities": [
+    {
+      "name": "Collection_Subset_Members",
+      "attributes": [
+        {
+          "name": "Collection_ID",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Related_Collection_ID",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Collection_Subset_ID",
+          "type": "integer",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Collection_Subsets",
+      "attributes": [
+        {
+          "name": "Collection_Subset_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Collection_Subset_Name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "Collecrtion_Subset_Details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Collections",
+      "attributes": [
+        {
+          "name": "Collection_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Parent_Collection_ID",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Collection_Name",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "Collection_Description",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Document_Objects",
+      "attributes": [
+        {
+          "name": "Document_Object_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Parent_Document_Object_ID",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "Owner",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "Description",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "Other_Details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Document_Subset_Members",
+      "attributes": [
+        {
+          "name": "Document_Object_ID",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Related_Document_Object_ID",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Document_Subset_ID",
+          "type": "integer",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Document_Subsets",
+      "attributes": [
+        {
+          "name": "Document_Subset_ID",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Document_Subset_Name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "Document_Subset_Details",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Documents_in_Collections",
+      "attributes": [
+        {
+          "name": "Document_Object_ID",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Collection_ID",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Collection_Subset_Members.Collection_Subset_ID->Collection_Subsets.Collection_Subset_ID",
+      "from": "Collection_Subset_Members",
+      "from_attr": "Collection_Subset_ID",
+      "to": "Collection_Subsets",
+      "to_attr": "Collection_Subset_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Collection_Subset_Members.Related_Collection_ID->Collections.Collection_ID",
+      "from": "Collection_Subset_Members",
+      "from_attr": "Related_Collection_ID",
+      "to": "Collections",
+      "to_attr": "Collection_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Collection_Subset_Members.Collection_ID->Collections.Collection_ID",
+      "from": "Collection_Subset_Members",
+      "from_attr": "Collection_ID",
+      "to": "Collections",
+      "to_attr": "Collection_ID",
+      "cardinality": "M:N"
+    },
+    {
+      "name": "Document_Subset_Members.Document_Subset_ID->Document_Subsets.Document_Subset_ID",
+      "from": "Document_Subset_Members",
+      "from_attr": "Document_Subset_ID",
+      "to": "Document_Subsets",
+      "to_attr": "Document_Subset_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Document_Subset_Members.Related_Document_Object_ID->Document_Objects.Document_Object_ID",
+      "from": "Document_Subset_Members",
+      "from_attr": "Related_Document_Object_ID",
+      "to": "Document_Objects",
+      "to_attr": "Document_Object_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Document_Subset_Members.Document_Object_ID->Document_Objects.Document_Object_ID",
+      "from": "Document_Subset_Members",
+      "from_attr": "Document_Object_ID",
+      "to": "Document_Objects",
+      "to_attr": "Document_Object_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Documents_in_Collections.Collection_ID->Collections.Collection_ID",
+      "from": "Documents_in_Collections",
+      "from_attr": "Collection_ID",
+      "to": "Collections",
+      "to_attr": "Collection_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Documents_in_Collections.Document_Object_ID->Document_Objects.Document_Object_ID",
+      "from": "Documents_in_Collections",
+      "from_attr": "Document_Object_ID",
+      "to": "Document_Objects",
+      "to_attr": "Document_Object_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Collection_Subset_Members": [
+      {
+        "Collection_ID": 6,
+        "Related_Collection_ID": 6,
+        "Collection_Subset_ID": 717
+      },
+      {
+        "Collection_ID": 6,
+        "Related_Collection_ID": 7,
+        "Collection_Subset_ID": 981
+      },
+      {
+        "Collection_ID": 7,
+        "Related_Collection_ID": 6,
+        "Collection_Subset_ID": 851
+      },
+      {
+        "Collection_ID": 7,
+        "Related_Collection_ID": 7,
+        "Collection_Subset_ID": 851
+      }
+    ],
+    "Collection_Subsets": [
+      {
+        "Collection_Subset_ID": 684,
+        "Collection_Subset_Name": "UK album",
+        "Collecrtion_Subset_Details": ""
+      },
+      {
+        "Collection_Subset_ID": 717,
+        "Collection_Subset_Name": "US album",
+        "Collecrtion_Subset_Details": ""
+      },
+      {
+        "Collection_Subset_ID": 741,
+        "Collection_Subset_Name": "Canadian album",
+        "Collecrtion_Subset_Details": ""
+      },
+      {
+        "Collection_Subset_ID": 813,
+        "Collection_Subset_Name": "History collection",
+        "Collecrtion_Subset_Details": ""
+      },
+      {
+        "Collection_Subset_ID": 851,
+        "Collection_Subset_Name": "Art collection",
+        "Collecrtion_Subset_Details": ""
+      },
+      {
+        "Collection_Subset_ID": 981,
+        "Collection_Subset_Name": "Top collection",
+        "Collecrtion_Subset_Details": ""
+      },
+      {
+        "Collection_Subset_ID": 997,
+        "Collection_Subset_Name": "Fine set",
+        "Collecrtion_Subset_Details": ""
+      }
+    ],
+    "Collections": [
+      {
+        "Collection_ID": 6,
+        "Parent_Collection_ID": 6,
+        "Collection_Name": "Best",
+        "Collection_Description": null
+      },
+      {
+        "Collection_ID": 7,
+        "Parent_Collection_ID": 6,
+        "Collection_Name": "Nice",
+        "Collection_Description": null
+      }
+    ],
+    "Document_Objects": [
+      {
+        "Document_Object_ID": 5,
+        "Parent_Document_Object_ID": 5,
+        "Owner": "Ransom",
+        "Description": "Ransom Collection",
+        "Other_Details": null
+      },
+      {
+        "Document_Object_ID": 8,
+        "Parent_Document_Object_ID": 9,
+        "Owner": "Marlin",
+        "Description": "Marlin Collection",
+        "Other_Details": null
+      },
+      {
+        "Document_Object_ID": 9,
+        "Parent_Document_Object_ID": 9,
+        "Owner": "Braeden",
+        "Description": "Braeden Collection",
+        "Other_Details": null
+      }
+    ],
+    "Document_Subset_Members": [
+      {
+        "Document_Object_ID": 5,
+        "Related_Document_Object_ID": 5,
+        "Document_Subset_ID": 547
+      },
+      {
+        "Document_Object_ID": 5,
+        "Related_Document_Object_ID": 8,
+        "Document_Subset_ID": 183
+      },
+      {
+        "Document_Object_ID": 5,
+        "Related_Document_Object_ID": 9,
+        "Document_Subset_ID": 653
+      },
+      {
+        "Document_Object_ID": 8,
+        "Related_Document_Object_ID": 5,
+        "Document_Subset_ID": 183
+      },
+      {
+        "Document_Object_ID": 8,
+        "Related_Document_Object_ID": 8,
+        "Document_Subset_ID": 653
+      },
+      {
+        "Document_Object_ID": 8,
+        "Related_Document_Object_ID": 9,
+        "Document_Subset_ID": 216
+      },
+      {
+        "Document_Object_ID": 9,
+        "Related_Document_Object_ID": 5,
+        "Document_Subset_ID": 171
+      },
+      {
+        "Document_Object_ID": 9,
+        "Related_Document_Object_ID": 8,
+        "Document_Subset_ID": 171
+      }
+    ],
+    "Document_Subsets": [
+      {
+        "Document_Subset_ID": 171,
+        "Document_Subset_Name": "Best for 2000",
+        "Document_Subset_Details": ""
+      },
+      {
+        "Document_Subset_ID": 183,
+        "Document_Subset_Name": "Best for 2001",
+        "Document_Subset_Details": ""
+      },
+      {
+        "Document_Subset_ID": 216,
+        "Document_Subset_Name": "Best for 2002",
+        "Document_Subset_Details": ""
+      },
+      {
+        "Document_Subset_ID": 488,
+        "Document_Subset_Name": "Best for 2003",
+        "Document_Subset_Details": ""
+      },
+      {
+        "Document_Subset_ID": 535,
+        "Document_Subset_Name": "Best for 2004",
+        "Document_Subset_Details": ""
+      },
+      {
+        "Document_Subset_ID": 547,
+        "Document_Subset_Name": "Best for 2005",
+        "Document_Subset_Details": ""
+      },
+      {
+        "Document_Subset_ID": 640,
+        "Document_Subset_Name": "Best for 2006",
+        "Document_Subset_Details": ""
+      },
+      {
+        "Document_Subset_ID": 653,
+        "Document_Subset_Name": "Best for 2007",
+        "Document_Subset_Details": ""
+      }
+    ],
+    "Documents_in_Collections": [
+      {
+        "Document_Object_ID": 5,
+        "Collection_ID": 6
+      },
+      {
+        "Document_Object_ID": 5,
+        "Collection_ID": 7
+      },
+      {
+        "Document_Object_ID": 8,
+        "Collection_ID": 6
+      },
+      {
+        "Document_Object_ID": 8,
+        "Collection_ID": 7
+      },
+      {
+        "Document_Object_ID": 9,
+        "Collection_ID": 6
+      },
+      {
+        "Document_Object_ID": 9,
+        "Collection_ID": 7
+      }
+    ]
+  }
+}

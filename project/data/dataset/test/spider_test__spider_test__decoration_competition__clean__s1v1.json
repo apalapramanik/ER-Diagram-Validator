@@ -1,0 +1,236 @@
+{
+  "name": "spider_test__spider_test__decoration_competition__clean__s1v1",
+  "entities": [
+    {
+      "name": "college",
+      "attributes": [
+        {
+          "name": "College_ID",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Leader_Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "College_Location",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "member",
+      "attributes": [
+        {
+          "name": "Member_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Country",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "College_ID",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "round",
+      "attributes": [
+        {
+          "name": "Round_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Member_ID",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Decoration_Theme",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Rank_in_Round",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "member.College_ID->college.College_ID",
+      "from": "member",
+      "from_attr": "College_ID",
+      "to": "college",
+      "to_attr": "College_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "round.Member_ID->member.Member_ID",
+      "from": "round",
+      "from_attr": "Member_ID",
+      "to": "member",
+      "to_attr": "Member_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "college": [
+      {
+        "College_ID": 1,
+        "Name": "Saskatchewan School",
+        "Leader_Name": "Ousame Tounkara",
+        "College_Location": "Ottawa"
+      },
+      {
+        "College_ID": 2,
+        "Name": "B.C. School",
+        "Leader_Name": "Ryan Thelwell",
+        "College_Location": "Minnesota"
+      },
+      {
+        "College_ID": 3,
+        "Name": "Calgary School",
+        "Leader_Name": "Andre Arlain",
+        "College_Location": "St. Francis Xavier"
+      },
+      {
+        "College_ID": 4,
+        "Name": "Edmonton School",
+        "Leader_Name": "Samir Chahine",
+        "College_Location": "McGill"
+      },
+      {
+        "College_ID": 5,
+        "Name": "Toronto School",
+        "Leader_Name": "Roger Dunbrack",
+        "College_Location": "Western Ontario"
+      }
+    ],
+    "member": [
+      {
+        "Member_ID": 1,
+        "Name": "Jack Nicklaus",
+        "Country": "United States",
+        "College_ID": 1
+      },
+      {
+        "Member_ID": 2,
+        "Name": "Billy Casper",
+        "Country": "United States",
+        "College_ID": 1
+      },
+      {
+        "Member_ID": 3,
+        "Name": "Arnold Palmer",
+        "Country": "Canada",
+        "College_ID": 4
+      },
+      {
+        "Member_ID": 4,
+        "Name": "Tom Watson",
+        "Country": "United States",
+        "College_ID": 4
+      },
+      {
+        "Member_ID": 5,
+        "Name": "Homero Blancas",
+        "Country": "United States",
+        "College_ID": 2
+      },
+      {
+        "Member_ID": 6,
+        "Name": "Pat Fitzsimons",
+        "Country": "Canada",
+        "College_ID": 5
+      },
+      {
+        "Member_ID": 7,
+        "Name": "Bobby Nichols",
+        "Country": "Canada",
+        "College_ID": 5
+      },
+      {
+        "Member_ID": 8,
+        "Name": "J. C. Snead",
+        "Country": "Canada",
+        "College_ID": 4
+      },
+      {
+        "Member_ID": 9,
+        "Name": "Lee Trevino",
+        "Country": "United States",
+        "College_ID": 3
+      },
+      {
+        "Member_ID": 10,
+        "Name": "Tom Weiskopf",
+        "Country": "United States",
+        "College_ID": 3
+      }
+    ],
+    "round": [
+      {
+        "Round_ID": 1,
+        "Member_ID": 1,
+        "Decoration_Theme": "Walk on the Moon",
+        "Rank_in_Round": 1
+      },
+      {
+        "Round_ID": 1,
+        "Member_ID": 2,
+        "Decoration_Theme": "Soft Dream",
+        "Rank_in_Round": 2
+      },
+      {
+        "Round_ID": 1,
+        "Member_ID": 10,
+        "Decoration_Theme": "Dark Nights",
+        "Rank_in_Round": 4
+      },
+      {
+        "Round_ID": 2,
+        "Member_ID": 4,
+        "Decoration_Theme": "Sweetie",
+        "Rank_in_Round": 3
+      },
+      {
+        "Round_ID": 2,
+        "Member_ID": 6,
+        "Decoration_Theme": "Summer",
+        "Rank_in_Round": 2
+      },
+      {
+        "Round_ID": 2,
+        "Member_ID": 9,
+        "Decoration_Theme": "Happiness",
+        "Rank_in_Round": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+@startuml
+entity "Customer" as c {
+  * id : int <<PK>>
+  --
+  name : varchar
+  email : varchar <<UK>>
+}
+entity "Order" as o {
+  * id : int <<PK>>
+  --
+  customer_id : int <<FK>>
+  placed_on : date
+}
+entity Product {
+  * id : int <<PK>>
+  title : varchar
+}
+entity OrderLine {
+  * order_id : int <<PK>> <<FK>>
+  * product_id : int <<PK>> <<FK>>
+  qty : int
+}
+c ||--o{ o : places
+o ||--|{ OrderLine : contains
+Product ||--o{ OrderLine : appears_in
+@enduml

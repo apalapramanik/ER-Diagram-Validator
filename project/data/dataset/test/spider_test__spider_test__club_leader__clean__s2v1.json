@@ -1,0 +1,269 @@
+{
+  "name": "spider_test__spider_test__club_leader__clean__s2v1",
+  "entities": [
+    {
+      "name": "club",
+      "attributes": [
+        {
+          "name": "Club_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Overall_Ranking",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Team_Leader",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Club_Name",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "club_leader",
+      "attributes": [
+        {
+          "name": "Club_ID",
+          "type": "varchar",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Member_ID",
+          "type": "varchar",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "Year_Join",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "member",
+      "attributes": [
+        {
+          "name": "Member_ID",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Nationality",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "Age",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "club_leader.Member_ID->member.Member_ID",
+      "from": "club_leader",
+      "from_attr": "Member_ID",
+      "to": "member",
+      "to_attr": "Member_ID",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "club_leader.Club_ID->club.Club_ID",
+      "from": "club_leader",
+      "from_attr": "Club_ID",
+      "to": "club",
+      "to_attr": "Club_ID",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "club": [
+      {
+        "Club_ID": 1,
+        "Overall_Ranking": 5,
+        "Team_Leader": "Mack Mitchell",
+        "Club_Name": "Houston"
+      },
+      {
+        "Club_ID": 3,
+        "Overall_Ranking": 57,
+        "Team_Leader": "Oscar Roan",
+        "Club_Name": "SMU"
+      },
+      {
+        "Club_ID": 4,
+        "Overall_Ranking": 82,
+        "Team_Leader": "Tony Peters",
+        "Club_Name": "Oklahoma"
+      },
+      {
+        "Club_ID": 5,
+        "Overall_Ranking": 109,
+        "Team_Leader": "John Zimba",
+        "Club_Name": "Villanova"
+      },
+      {
+        "Club_ID": 2,
+        "Overall_Ranking": 119,
+        "Team_Leader": "Jim Cope",
+        "Club_Name": "Ohio State"
+      },
+      {
+        "Club_ID": 6,
+        "Overall_Ranking": 150,
+        "Team_Leader": "Charles Miller",
+        "Club_Name": "West Virginia"
+      },
+      {
+        "Club_ID": 16,
+        "Overall_Ranking": 154,
+        "Team_Leader": "Henry Hynoski",
+        "Club_Name": "Temple"
+      },
+      {
+        "Club_ID": 7,
+        "Overall_Ranking": 161,
+        "Team_Leader": "Merle Wang",
+        "Club_Name": "TCU"
+      },
+      {
+        "Club_ID": 8,
+        "Overall_Ranking": 186,
+        "Team_Leader": "Barry Santini",
+        "Club_Name": "Purdue"
+      },
+      {
+        "Club_ID": 9,
+        "Overall_Ranking": 213,
+        "Team_Leader": "Larry Poole",
+        "Club_Name": "Kent State"
+      },
+      {
+        "Club_ID": 19,
+        "Overall_Ranking": 215,
+        "Team_Leader": "Floyd Hogan",
+        "Club_Name": "Arkansas"
+      },
+      {
+        "Club_ID": 10,
+        "Overall_Ranking": 238,
+        "Team_Leader": "Stan Lewis",
+        "Club_Name": "Wayne"
+      }
+    ],
+    "club_leader": [
+      {
+        "Club_ID": 1,
+        "Member_ID": 1988,
+        "Year_Join": "2018"
+      },
+      {
+        "Club_ID": 8,
+        "Member_ID": 1984,
+        "Year_Join": "2017"
+      },
+      {
+        "Club_ID": 6,
+        "Member_ID": 1985,
+        "Year_Join": "2015"
+      },
+      {
+        "Club_ID": 4,
+        "Member_ID": 1990,
+        "Year_Join": "2018"
+      },
+      {
+        "Club_ID": 10,
+        "Member_ID": 1991,
+        "Year_Join": "2017"
+      },
+      {
+        "Club_ID": 6,
+        "Member_ID": 1999,
+        "Year_Join": "2018"
+      }
+    ],
+    "member": [
+      {
+        "Member_ID": 1984,
+        "Name": "Wally Lewis",
+        "Nationality": "Australia",
+        "Age": 23
+      },
+      {
+        "Member_ID": 1985,
+        "Name": "Brett Kenny",
+        "Nationality": "Australia",
+        "Age": 19
+      },
+      {
+        "Member_ID": 1986,
+        "Name": "Garry Jack",
+        "Nationality": "Australia",
+        "Age": 18
+      },
+      {
+        "Member_ID": 1987,
+        "Name": "Hugh McGahan Peter Sterling",
+        "Nationality": "New Zealand Australia",
+        "Age": 24
+      },
+      {
+        "Member_ID": 1988,
+        "Name": "Ellery Hanley",
+        "Nationality": "England",
+        "Age": 19
+      },
+      {
+        "Member_ID": 1989,
+        "Name": "Mal Meninga",
+        "Nationality": "Australia",
+        "Age": 22
+      },
+      {
+        "Member_ID": 1990,
+        "Name": "Garry Schofield",
+        "Nationality": "England",
+        "Age": 21
+      },
+      {
+        "Member_ID": 1991,
+        "Name": "No award given",
+        "Nationality": "No award given",
+        "Age": 20
+      },
+      {
+        "Member_ID": 1999,
+        "Name": "Andrew Johns",
+        "Nationality": "Australia",
+        "Age": 19
+      },
+      {
+        "Member_ID": 2000,
+        "Name": "Brad Fittler",
+        "Nationality": "Australia",
+        "Age": 17
+      }
+    ]
+  }
+}

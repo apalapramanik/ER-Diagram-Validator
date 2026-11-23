@@ -1,0 +1,466 @@
+{
+  "name": "academic",
+  "entities": [
+    {
+      "name": "author",
+      "attributes": [
+        {
+          "name": "aid",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "homepage",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "oid",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "cite",
+      "attributes": [
+        {
+          "name": "cited",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "citing",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "conference",
+      "attributes": [
+        {
+          "name": "cid",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "homepage",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "domain",
+      "attributes": [
+        {
+          "name": "did",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "domain_author",
+      "attributes": [
+        {
+          "name": "aid",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "did",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "domain_conference",
+      "attributes": [
+        {
+          "name": "cid",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "did",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "domain_journal",
+      "attributes": [
+        {
+          "name": "did",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "jid",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "domain_keyword",
+      "attributes": [
+        {
+          "name": "did",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "kid",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "domain_publication",
+      "attributes": [
+        {
+          "name": "did",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "pid",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "journal",
+      "attributes": [
+        {
+          "name": "homepage",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "jid",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "keyword",
+      "attributes": [
+        {
+          "name": "keyword",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "kid",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "organization",
+      "attributes": [
+        {
+          "name": "continent",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "homepage",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "oid",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "publication",
+      "attributes": [
+        {
+          "name": "abstract",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "cid",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "citation_num",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "jid",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "pid",
+          "type": "int",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "reference_num",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "year",
+          "type": "int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "publication_keyword",
+      "attributes": [
+        {
+          "name": "pid",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "kid",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "writes",
+      "attributes": [
+        {
+          "name": "aid",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "pid",
+          "type": "int",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "cite.citing->publication.pid",
+      "from": "cite",
+      "from_attr": "citing",
+      "to": "publication",
+      "to_attr": "pid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "cite.cited->publication.pid",
+      "from": "cite",
+      "from_attr": "cited",
+      "to": "publication",
+      "to_attr": "pid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "domain_author.did->domain.did",
+      "from": "domain_author",
+      "from_attr": "did",
+      "to": "domain",
+      "to_attr": "did",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "domain_author.aid->author.aid",
+      "from": "domain_author",
+      "from_attr": "aid",
+      "to": "author",
+      "to_attr": "aid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "domain_conference.did->domain.did",
+      "from": "domain_conference",
+      "from_attr": "did",
+      "to": "domain",
+      "to_attr": "did",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "domain_conference.cid->conference.cid",
+      "from": "domain_conference",
+      "from_attr": "cid",
+      "to": "conference",
+      "to_attr": "cid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "domain_journal.did->domain.did",
+      "from": "domain_journal",
+      "from_attr": "did",
+      "to": "domain",
+      "to_attr": "did",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "domain_journal.jid->journal.jid",
+      "from": "domain_journal",
+      "from_attr": "jid",
+      "to": "journal",
+      "to_attr": "jid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "domain_keyword.did->domain.did",
+      "from": "domain_keyword",
+      "from_attr": "did",
+      "to": "domain",
+      "to_attr": "did",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "domain_keyword.kid->keyword.kid",
+      "from": "domain_keyword",
+      "from_attr": "kid",
+      "to": "keyword",
+      "to_attr": "kid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "domain_publication.did->domain.did",
+      "from": "domain_publication",
+      "from_attr": "did",
+      "to": "domain",
+      "to_attr": "did",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "domain_publication.pid->publication.pid",
+      "from": "domain_publication",
+      "from_attr": "pid",
+      "to": "publication",
+      "to_attr": "pid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "publication.cid->conference.cid",
+      "from": "publication",
+      "from_attr": "cid",
+      "to": "conference",
+      "to_attr": "cid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "publication.jid->journal.jid",
+      "from": "publication",
+      "from_attr": "jid",
+      "to": "journal",
+      "to_attr": "jid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "publication_keyword.kid->keyword.kid",
+      "from": "publication_keyword",
+      "from_attr": "kid",
+      "to": "keyword",
+      "to_attr": "kid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "publication_keyword.pid->publication.pid",
+      "from": "publication_keyword",
+      "from_attr": "pid",
+      "to": "publication",
+      "to_attr": "pid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "writes.aid->author.aid",
+      "from": "writes",
+      "from_attr": "aid",
+      "to": "author",
+      "to_attr": "aid",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "writes.pid->publication.pid",
+      "from": "writes",
+      "from_attr": "pid",
+      "to": "publication",
+      "to_attr": "pid",
+      "cardinality": "N:1"
+    }
+  ],
+  "m1_clean": false,
+  "source": "spider_train_dev"
+}

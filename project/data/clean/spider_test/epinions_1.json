@@ -1,0 +1,291 @@
+{
+  "name": "epinions_1",
+  "entities": [
+    {
+      "name": "item",
+      "attributes": [
+        {
+          "name": "i_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "varchar(20)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "review",
+      "attributes": [
+        {
+          "name": "a_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "u_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "i_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "rating",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "rank",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "trust",
+      "attributes": [
+        {
+          "name": "source_u_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "target_u_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "trust",
+          "type": "integer",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "useracct",
+      "attributes": [
+        {
+          "name": "u_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(128)",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "review.i_id->item.i_id",
+      "from": "review",
+      "from_attr": "i_id",
+      "to": "item",
+      "to_attr": "i_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "review.u_id->useracct.u_id",
+      "from": "review",
+      "from_attr": "u_id",
+      "to": "useracct",
+      "to_attr": "u_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "trust.target_u_id->useracct.u_id",
+      "from": "trust",
+      "from_attr": "target_u_id",
+      "to": "useracct",
+      "to_attr": "u_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "trust.source_u_id->useracct.u_id",
+      "from": "trust",
+      "from_attr": "source_u_id",
+      "to": "useracct",
+      "to_attr": "u_id",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "item": [
+      {
+        "i_id": 0,
+        "title": "pear"
+      },
+      {
+        "i_id": 1,
+        "title": "orange"
+      },
+      {
+        "i_id": 2,
+        "title": "apple"
+      },
+      {
+        "i_id": 3,
+        "title": "shampoo"
+      },
+      {
+        "i_id": 4,
+        "title": "avocado"
+      },
+      {
+        "i_id": 5,
+        "title": "comb"
+      },
+      {
+        "i_id": 6,
+        "title": "blue hoodie"
+      },
+      {
+        "i_id": 7,
+        "title": "cup"
+      }
+    ],
+    "review": [
+      {
+        "a_id": 1,
+        "u_id": 1,
+        "i_id": 1,
+        "rating": 10,
+        "rank": 1
+      },
+      {
+        "a_id": 2,
+        "u_id": 2,
+        "i_id": 1,
+        "rating": 5,
+        "rank": 2
+      },
+      {
+        "a_id": 3,
+        "u_id": 1,
+        "i_id": 4,
+        "rating": 7,
+        "rank": 3
+      },
+      {
+        "a_id": 4,
+        "u_id": 2,
+        "i_id": 7,
+        "rating": 10,
+        "rank": 7
+      },
+      {
+        "a_id": 5,
+        "u_id": 2,
+        "i_id": 5,
+        "rating": 7,
+        "rank": 4
+      },
+      {
+        "a_id": 6,
+        "u_id": 1,
+        "i_id": 3,
+        "rating": 5,
+        "rank": 5
+      },
+      {
+        "a_id": 7,
+        "u_id": 2,
+        "i_id": 7,
+        "rating": 6,
+        "rank": 6
+      }
+    ],
+    "trust": [
+      {
+        "source_u_id": 1,
+        "target_u_id": 2,
+        "trust": 10
+      },
+      {
+        "source_u_id": 1,
+        "target_u_id": 3,
+        "trust": 6
+      },
+      {
+        "source_u_id": 2,
+        "target_u_id": 4,
+        "trust": 8
+      },
+      {
+        "source_u_id": 3,
+        "target_u_id": 6,
+        "trust": 10
+      },
+      {
+        "source_u_id": 7,
+        "target_u_id": 2,
+        "trust": 3
+      },
+      {
+        "source_u_id": 7,
+        "target_u_id": 5,
+        "trust": 2
+      },
+      {
+        "source_u_id": 7,
+        "target_u_id": 3,
+        "trust": 4
+      },
+      {
+        "source_u_id": 6,
+        "target_u_id": 2,
+        "trust": 1
+      },
+      {
+        "source_u_id": 1,
+        "target_u_id": 5,
+        "trust": 7
+      }
+    ],
+    "useracct": [
+      {
+        "u_id": 1,
+        "name": "Helen"
+      },
+      {
+        "u_id": 2,
+        "name": "Mark"
+      },
+      {
+        "u_id": 3,
+        "name": "Terry"
+      },
+      {
+        "u_id": 4,
+        "name": "Nancy"
+      },
+      {
+        "u_id": 5,
+        "name": "Rosie"
+      },
+      {
+        "u_id": 6,
+        "name": "Roxi"
+      },
+      {
+        "u_id": 7,
+        "name": "Emily"
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_test"
+}

@@ -1,0 +1,877 @@
+{
+  "name": "cre_Doc_Control_Systems",
+  "entities": [
+    {
+      "name": "Addresses",
+      "attributes": [
+        {
+          "name": "address_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "address_details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Circulation_History",
+      "attributes": [
+        {
+          "name": "document_id",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "draft_number",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "copy_number",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "employee_id",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Document_Drafts",
+      "attributes": [
+        {
+          "name": "document_id",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "draft_number",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "draft_details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "attributes": [
+        {
+          "name": "document_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "document_status_code",
+          "type": "char(15)",
+          "nullable": false
+        },
+        {
+          "name": "document_type_code",
+          "type": "char(15)",
+          "nullable": false
+        },
+        {
+          "name": "shipping_agent_code",
+          "type": "char(15)",
+          "nullable": true
+        },
+        {
+          "name": "receipt_date",
+          "type": "datetime",
+          "nullable": true
+        },
+        {
+          "name": "receipt_number",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "other_details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Documents_Mailed",
+      "attributes": [
+        {
+          "name": "document_id",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "mailed_to_address_id",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "mailing_date",
+          "type": "datetime",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Draft_Copies",
+      "attributes": [
+        {
+          "name": "document_id",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "draft_number",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        },
+        {
+          "name": "copy_number",
+          "type": "integer",
+          "pk": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "attributes": [
+        {
+          "name": "employee_id",
+          "type": "integer",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "role_code",
+          "type": "char(15)",
+          "nullable": false
+        },
+        {
+          "name": "employee_name",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "other_details",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Ref_Document_Status",
+      "attributes": [
+        {
+          "name": "document_status_code",
+          "type": "char(15)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "document_status_description",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Ref_Document_Types",
+      "attributes": [
+        {
+          "name": "document_type_code",
+          "type": "char(15)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "document_type_description",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Ref_Shipping_Agents",
+      "attributes": [
+        {
+          "name": "shipping_agent_code",
+          "type": "char(15)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "shipping_agent_name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "shipping_agent_description",
+          "type": "varchar(255)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Roles",
+      "attributes": [
+        {
+          "name": "role_code",
+          "type": "char(15)",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "role_description",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Circulation_History.employee_id->Employees.employee_id",
+      "from": "Circulation_History",
+      "from_attr": "employee_id",
+      "to": "Employees",
+      "to_attr": "employee_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Circulation_History.document_id->Draft_Copies.document_id",
+      "from": "Circulation_History",
+      "from_attr": "document_id",
+      "to": "Draft_Copies",
+      "to_attr": "document_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Circulation_History.draft_number->Draft_Copies.draft_number",
+      "from": "Circulation_History",
+      "from_attr": "draft_number",
+      "to": "Draft_Copies",
+      "to_attr": "draft_number",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Circulation_History.copy_number->Draft_Copies.copy_number",
+      "from": "Circulation_History",
+      "from_attr": "copy_number",
+      "to": "Draft_Copies",
+      "to_attr": "copy_number",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Document_Drafts.document_id->Documents.document_id",
+      "from": "Document_Drafts",
+      "from_attr": "document_id",
+      "to": "Documents",
+      "to_attr": "document_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Documents.shipping_agent_code->Ref_Shipping_Agents.shipping_agent_code",
+      "from": "Documents",
+      "from_attr": "shipping_agent_code",
+      "to": "Ref_Shipping_Agents",
+      "to_attr": "shipping_agent_code",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Documents.document_status_code->Ref_Document_Status.document_status_code",
+      "from": "Documents",
+      "from_attr": "document_status_code",
+      "to": "Ref_Document_Status",
+      "to_attr": "document_status_code",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Documents.document_type_code->Ref_Document_Types.document_type_code",
+      "from": "Documents",
+      "from_attr": "document_type_code",
+      "to": "Ref_Document_Types",
+      "to_attr": "document_type_code",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Documents_Mailed.mailed_to_address_id->Addresses.address_id",
+      "from": "Documents_Mailed",
+      "from_attr": "mailed_to_address_id",
+      "to": "Addresses",
+      "to_attr": "address_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Documents_Mailed.document_id->Documents.document_id",
+      "from": "Documents_Mailed",
+      "from_attr": "document_id",
+      "to": "Documents",
+      "to_attr": "document_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Draft_Copies.document_id->Document_Drafts.document_id",
+      "from": "Draft_Copies",
+      "from_attr": "document_id",
+      "to": "Document_Drafts",
+      "to_attr": "document_id",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Draft_Copies.draft_number->Document_Drafts.draft_number",
+      "from": "Draft_Copies",
+      "from_attr": "draft_number",
+      "to": "Document_Drafts",
+      "to_attr": "draft_number",
+      "cardinality": "N:1"
+    },
+    {
+      "name": "Employees.role_code->Roles.role_code",
+      "from": "Employees",
+      "from_attr": "role_code",
+      "to": "Roles",
+      "to_attr": "role_code",
+      "cardinality": "N:1"
+    }
+  ],
+  "data": {
+    "Addresses": [
+      {
+        "address_id": 0,
+        "address_details": "IT"
+      },
+      {
+        "address_id": 1,
+        "address_details": "MX"
+      },
+      {
+        "address_id": 2,
+        "address_details": "DE"
+      },
+      {
+        "address_id": 3,
+        "address_details": "ES"
+      },
+      {
+        "address_id": 4,
+        "address_details": "ES"
+      },
+      {
+        "address_id": 5,
+        "address_details": "IE"
+      },
+      {
+        "address_id": 6,
+        "address_details": "US"
+      },
+      {
+        "address_id": 7,
+        "address_details": "PT"
+      },
+      {
+        "address_id": 8,
+        "address_details": "IE"
+      },
+      {
+        "address_id": 9,
+        "address_details": "MX"
+      }
+    ],
+    "Circulation_History": [
+      {
+        "document_id": 20,
+        "draft_number": 17,
+        "copy_number": 15,
+        "employee_id": 8
+      },
+      {
+        "document_id": 1,
+        "draft_number": 2,
+        "copy_number": 5,
+        "employee_id": 1
+      },
+      {
+        "document_id": 2,
+        "draft_number": 1,
+        "copy_number": 4,
+        "employee_id": 2
+      },
+      {
+        "document_id": 10,
+        "draft_number": 20,
+        "copy_number": 10,
+        "employee_id": 2
+      }
+    ],
+    "Document_Drafts": [
+      {
+        "document_id": 1,
+        "draft_number": 0,
+        "draft_details": "e"
+      },
+      {
+        "document_id": 1,
+        "draft_number": 2,
+        "draft_details": "k"
+      },
+      {
+        "document_id": 2,
+        "draft_number": 1,
+        "draft_details": "v"
+      },
+      {
+        "document_id": 2,
+        "draft_number": 8,
+        "draft_details": "v"
+      },
+      {
+        "document_id": 4,
+        "draft_number": 9,
+        "draft_details": "r"
+      },
+      {
+        "document_id": 7,
+        "draft_number": 10,
+        "draft_details": "m"
+      },
+      {
+        "document_id": 10,
+        "draft_number": 20,
+        "draft_details": "k"
+      },
+      {
+        "document_id": 12,
+        "draft_number": 11,
+        "draft_details": "b"
+      },
+      {
+        "document_id": 12,
+        "draft_number": 12,
+        "draft_details": "r"
+      },
+      {
+        "document_id": 13,
+        "draft_number": 4,
+        "draft_details": "w"
+      },
+      {
+        "document_id": 13,
+        "draft_number": 16,
+        "draft_details": "p"
+      },
+      {
+        "document_id": 14,
+        "draft_number": 14,
+        "draft_details": "x"
+      },
+      {
+        "document_id": 17,
+        "draft_number": 19,
+        "draft_details": "a"
+      },
+      {
+        "document_id": 20,
+        "draft_number": 17,
+        "draft_details": "l"
+      },
+      {
+        "document_id": 23,
+        "draft_number": 9,
+        "draft_details": "r"
+      }
+    ],
+    "Documents": [
+      {
+        "document_id": 1,
+        "document_status_code": "working",
+        "document_type_code": "CD",
+        "shipping_agent_code": "UP",
+        "receipt_date": "2008-04-21 20:42:25",
+        "receipt_number": "19",
+        "other_details": "z"
+      },
+      {
+        "document_id": 2,
+        "document_status_code": "done",
+        "document_type_code": "Paper",
+        "shipping_agent_code": "US",
+        "receipt_date": "1974-05-08 00:00:46",
+        "receipt_number": "34",
+        "other_details": "h"
+      },
+      {
+        "document_id": 3,
+        "document_status_code": "done",
+        "document_type_code": "Paper",
+        "shipping_agent_code": "UP",
+        "receipt_date": "2014-12-25 17:22:44",
+        "receipt_number": "93",
+        "other_details": "h"
+      },
+      {
+        "document_id": 4,
+        "document_status_code": "done",
+        "document_type_code": "Paper",
+        "shipping_agent_code": "US",
+        "receipt_date": "1973-11-05 21:48:53",
+        "receipt_number": "80",
+        "other_details": "q"
+      },
+      {
+        "document_id": 7,
+        "document_status_code": "working",
+        "document_type_code": "CD",
+        "shipping_agent_code": "SH",
+        "receipt_date": "1982-09-27 14:52:15",
+        "receipt_number": "61",
+        "other_details": "w"
+      },
+      {
+        "document_id": 10,
+        "document_status_code": "overdue",
+        "document_type_code": "Paper",
+        "shipping_agent_code": "UP",
+        "receipt_date": "1976-09-15 19:24:17",
+        "receipt_number": "8",
+        "other_details": "m"
+      },
+      {
+        "document_id": 12,
+        "document_status_code": "overdue",
+        "document_type_code": "Hard Drive",
+        "shipping_agent_code": "US",
+        "receipt_date": "1996-05-31 06:51:58",
+        "receipt_number": "69",
+        "other_details": "n"
+      },
+      {
+        "document_id": 13,
+        "document_status_code": "working",
+        "document_type_code": "CD",
+        "shipping_agent_code": "UP",
+        "receipt_date": "2015-04-03 09:36:19",
+        "receipt_number": "79",
+        "other_details": "y"
+      },
+      {
+        "document_id": 14,
+        "document_status_code": "working",
+        "document_type_code": "CD",
+        "shipping_agent_code": "FE",
+        "receipt_date": "2017-07-02 17:39:09",
+        "receipt_number": "117",
+        "other_details": "u"
+      },
+      {
+        "document_id": 15,
+        "document_status_code": "overdue",
+        "document_type_code": "CD",
+        "shipping_agent_code": "UP",
+        "receipt_date": "1986-12-14 14:18:59",
+        "receipt_number": "37",
+        "other_details": "r"
+      },
+      {
+        "document_id": 17,
+        "document_status_code": "done",
+        "document_type_code": "Paper",
+        "shipping_agent_code": "FE",
+        "receipt_date": "1983-09-26 09:32:56",
+        "receipt_number": "55",
+        "other_details": "p"
+      },
+      {
+        "document_id": 20,
+        "document_status_code": "working",
+        "document_type_code": "Paper",
+        "shipping_agent_code": "UP",
+        "receipt_date": "1996-07-27 03:30:40",
+        "receipt_number": "189",
+        "other_details": "x"
+      },
+      {
+        "document_id": 23,
+        "document_status_code": "working",
+        "document_type_code": "Hard Drive",
+        "shipping_agent_code": "FE",
+        "receipt_date": "1999-04-17 14:19:32",
+        "receipt_number": "124",
+        "other_details": "b"
+      },
+      {
+        "document_id": 24,
+        "document_status_code": "working",
+        "document_type_code": "Hard Drive",
+        "shipping_agent_code": "FE",
+        "receipt_date": "2005-09-30 00:10:02",
+        "receipt_number": "114",
+        "other_details": "j"
+      },
+      {
+        "document_id": 25,
+        "document_status_code": "overdue",
+        "document_type_code": "Hard Drive",
+        "shipping_agent_code": "AL",
+        "receipt_date": "1985-11-05 17:59:34",
+        "receipt_number": "83",
+        "other_details": "u"
+      }
+    ],
+    "Documents_Mailed": [
+      {
+        "document_id": 2,
+        "mailed_to_address_id": 8,
+        "mailing_date": "1977-04-01 17:03:50"
+      },
+      {
+        "document_id": 4,
+        "mailed_to_address_id": 3,
+        "mailing_date": "1992-11-07 15:03:41"
+      },
+      {
+        "document_id": 4,
+        "mailed_to_address_id": 9,
+        "mailing_date": "1973-02-21 10:17:01"
+      },
+      {
+        "document_id": 7,
+        "mailed_to_address_id": 5,
+        "mailing_date": "1979-09-21 10:30:52"
+      },
+      {
+        "document_id": 10,
+        "mailed_to_address_id": 3,
+        "mailing_date": "1993-05-24 22:13:48"
+      },
+      {
+        "document_id": 12,
+        "mailed_to_address_id": 0,
+        "mailing_date": "1999-05-22 23:21:07"
+      },
+      {
+        "document_id": 12,
+        "mailed_to_address_id": 7,
+        "mailing_date": "2007-01-01 22:32:11"
+      },
+      {
+        "document_id": 12,
+        "mailed_to_address_id": 8,
+        "mailing_date": "2007-03-20 05:22:01"
+      },
+      {
+        "document_id": 13,
+        "mailed_to_address_id": 4,
+        "mailing_date": "1991-05-27 14:17:37"
+      },
+      {
+        "document_id": 14,
+        "mailed_to_address_id": 5,
+        "mailing_date": "1986-05-16 06:25:33"
+      },
+      {
+        "document_id": 20,
+        "mailed_to_address_id": 2,
+        "mailing_date": "2010-11-04 04:00:16"
+      },
+      {
+        "document_id": 20,
+        "mailed_to_address_id": 7,
+        "mailing_date": "1982-01-14 05:50:54"
+      },
+      {
+        "document_id": 23,
+        "mailed_to_address_id": 8,
+        "mailing_date": "1971-11-03 12:32:14"
+      },
+      {
+        "document_id": 24,
+        "mailed_to_address_id": 0,
+        "mailing_date": "2013-01-27 03:29:31"
+      }
+    ],
+    "Draft_Copies": [
+      {
+        "document_id": 2,
+        "draft_number": 8,
+        "copy_number": 5
+      },
+      {
+        "document_id": 4,
+        "draft_number": 9,
+        "copy_number": 6
+      },
+      {
+        "document_id": 23,
+        "draft_number": 9,
+        "copy_number": 15
+      },
+      {
+        "document_id": 10,
+        "draft_number": 20,
+        "copy_number": 10
+      },
+      {
+        "document_id": 2,
+        "draft_number": 1,
+        "copy_number": 4
+      },
+      {
+        "document_id": 1,
+        "draft_number": 2,
+        "copy_number": 5
+      },
+      {
+        "document_id": 20,
+        "draft_number": 17,
+        "copy_number": 15
+      },
+      {
+        "document_id": 12,
+        "draft_number": 12,
+        "copy_number": 10
+      }
+    ],
+    "Employees": [
+      {
+        "employee_id": 1,
+        "role_code": "ED",
+        "employee_name": "Koby",
+        "other_details": "h"
+      },
+      {
+        "employee_id": 2,
+        "role_code": "ED",
+        "employee_name": "Kenyon",
+        "other_details": "f"
+      },
+      {
+        "employee_id": 3,
+        "role_code": "PR",
+        "employee_name": "Haley",
+        "other_details": "b"
+      },
+      {
+        "employee_id": 5,
+        "role_code": "PT",
+        "employee_name": "Clemens",
+        "other_details": "b"
+      },
+      {
+        "employee_id": 7,
+        "role_code": "PT",
+        "employee_name": "Jordyn",
+        "other_details": "v"
+      },
+      {
+        "employee_id": 8,
+        "role_code": "MG",
+        "employee_name": "Erling",
+        "other_details": "u"
+      }
+    ],
+    "Ref_Document_Status": [
+      {
+        "document_status_code": "working",
+        "document_status_description": "currently working on"
+      },
+      {
+        "document_status_code": "done",
+        "document_status_description": "mailed"
+      },
+      {
+        "document_status_code": "overdue",
+        "document_status_description": "mailed late"
+      }
+    ],
+    "Ref_Document_Types": [
+      {
+        "document_type_code": "CD",
+        "document_type_description": "b"
+      },
+      {
+        "document_type_code": "Paper",
+        "document_type_description": "u"
+      },
+      {
+        "document_type_code": "Hard Drive",
+        "document_type_description": "f"
+      }
+    ],
+    "Ref_Shipping_Agents": [
+      {
+        "shipping_agent_code": "UP",
+        "shipping_agent_name": "UPS",
+        "shipping_agent_description": "g"
+      },
+      {
+        "shipping_agent_code": "US",
+        "shipping_agent_name": "USPS",
+        "shipping_agent_description": "q"
+      },
+      {
+        "shipping_agent_code": "AL",
+        "shipping_agent_name": "Airline",
+        "shipping_agent_description": "w"
+      },
+      {
+        "shipping_agent_code": "FE",
+        "shipping_agent_name": "Fedex",
+        "shipping_agent_description": "k"
+      },
+      {
+        "shipping_agent_code": "SH",
+        "shipping_agent_name": "Ship",
+        "shipping_agent_description": "t"
+      }
+    ],
+    "Roles": [
+      {
+        "role_code": "ED",
+        "role_description": "Editor"
+      },
+      {
+        "role_code": "PT",
+        "role_description": "Photo"
+      },
+      {
+        "role_code": "MG",
+        "role_description": "Manager"
+      },
+      {
+        "role_code": "PR",
+        "role_description": "Proof Manager"
+      }
+    ]
+  },
+  "m1_clean": false,
+  "source": "spider_test"
+}

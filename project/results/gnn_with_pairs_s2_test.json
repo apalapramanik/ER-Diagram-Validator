@@ -1,0 +1,69 @@
+{
+ "method": "gnn",
+ "split": "test",
+ "diagrams": 569,
+ "seconds": 1.21,
+ "diagram_yes_no_accuracy": 0.9895,
+ "diagram_acc_by_severity": {
+  "0": 1.0,
+  "1": 0.969,
+  "2": 1.0,
+  "3": 1.0
+ },
+ "fix_correct_given_detected": 0.9957,
+ "macro_f1": 0.9742,
+ "detection": {
+  "precision": 0.9968,
+  "recall": 0.9719,
+  "f1": 0.9842
+ },
+ "per_type": {
+  "FK_TARGET_NOT_KEY": {
+   "precision": 1.0,
+   "recall": 0.987,
+   "f1": 0.994,
+   "support": 158
+  },
+  "PK_FK_SWAPPED": {
+   "precision": 0.96,
+   "recall": 1.0,
+   "f1": 0.98,
+   "support": 48
+  },
+  "FK_TYPE_MISMATCH": {
+   "precision": 0.995,
+   "recall": 0.958,
+   "f1": 0.976,
+   "support": 190
+  },
+  "FK_WRONG_TARGET": {
+   "precision": 0.975,
+   "recall": 0.804,
+   "f1": 0.881,
+   "support": 97
+  },
+  "PK_MISSING": {
+   "precision": 0.996,
+   "recall": 0.992,
+   "f1": 0.994,
+   "support": 263
+  },
+  "MN_NO_JUNCTION": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 118
+  },
+  "CARDINALITY_DATA_MISMATCH": {
+   "precision": 0.989,
+   "recall": 1.0,
+   "f1": 0.994,
+   "support": 88
+  }
+ },
+ "detection_recall_by_severity": {
+  "1": 0.973,
+  "2": 0.986,
+  "3": 0.954
+ }
+}

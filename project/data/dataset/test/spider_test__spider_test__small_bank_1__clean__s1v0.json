@@ -1,0 +1,162 @@
+{
+  "name": "spider_test__spider_test__small_bank_1__clean__s1v0",
+  "entities": [
+    {
+      "name": "ACCOUNTS",
+      "attributes": [
+        {
+          "name": "custid",
+          "type": "bigint",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(64)",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "CHECKING",
+      "attributes": [
+        {
+          "name": "custid",
+          "type": "bigint",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "balance",
+          "type": "float",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "SAVINGS",
+      "attributes": [
+        {
+          "name": "custid",
+          "type": "bigint",
+          "pk": true,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "balance",
+          "type": "float",
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "CHECKING.custid->ACCOUNTS.custid",
+      "from": "CHECKING",
+      "from_attr": "custid",
+      "to": "ACCOUNTS",
+      "to_attr": "custid",
+      "cardinality": "1:1"
+    },
+    {
+      "name": "SAVINGS.custid->ACCOUNTS.custid",
+      "from": "SAVINGS",
+      "from_attr": "custid",
+      "to": "ACCOUNTS",
+      "to_attr": "name",
+      "cardinality": "1:1"
+    }
+  ],
+  "data": {
+    "ACCOUNTS": [
+      {
+        "custid": 1,
+        "name": "Brown"
+      },
+      {
+        "custid": 2,
+        "name": "Wang"
+      },
+      {
+        "custid": 3,
+        "name": "O'mahony"
+      },
+      {
+        "custid": 4,
+        "name": "Weeks"
+      },
+      {
+        "custid": 5,
+        "name": "Granger"
+      },
+      {
+        "custid": 6,
+        "name": "Porter"
+      },
+      {
+        "custid": 7,
+        "name": "Wesley"
+      }
+    ],
+    "CHECKING": [
+      {
+        "custid": 1,
+        "balance": 10000.0
+      },
+      {
+        "custid": 2,
+        "balance": 2000.0
+      },
+      {
+        "custid": 3,
+        "balance": 3000.0
+      },
+      {
+        "custid": 4,
+        "balance": 7000.0
+      },
+      {
+        "custid": 5,
+        "balance": 10000.0
+      },
+      {
+        "custid": 6,
+        "balance": 77.0
+      },
+      {
+        "custid": 7,
+        "balance": 7.0
+      }
+    ],
+    "SAVINGS": [
+      {
+        "custid": 1,
+        "balance": 200000.0
+      },
+      {
+        "custid": 2,
+        "balance": 999999999.0
+      },
+      {
+        "custid": 3,
+        "balance": 230000.0
+      },
+      {
+        "custid": 4,
+        "balance": 60.0
+      },
+      {
+        "custid": 5,
+        "balance": 80000.0
+      },
+      {
+        "custid": 6,
+        "balance": 240.0
+      }
+    ]
+  }
+}
