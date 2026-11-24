@@ -76,7 +76,7 @@ Extra types (outside the core task, off by default): `CIRCULAR_DEPENDENCY`, `NEA
 1. **Scope:** PK/FK correctness per relationship (core types only in the main results).
 2. **Same input and output for all methods** (sections 2 and 3), so one script can score all.
 3. **Three methods, compared** (CSCE 811): rules (Method 1, done), graph neural network (Method 2, done; default = extra evidence + validation threshold, no consistency loss), LLM prompting
-   (Method 3, implemented later by the group; stub in `code/erval/llm_method.py`).
+   (Method 3, done 2026-11-24: `code/erval/llm_method.py`, run by `code/run_llm.py`; Claude Haiku / Sonnet through Claude Code; NRP open models supported).
 4. **Metrics** (per relationship, per error type, test split only; computed by `code/evaluate.py`, identical for all methods): precision, recall, F1; localization
    (right relationship flagged); diagram-level YES/NO accuracy; fix correctness; runtime. Definitions in the glossary.
 5. **Honesty rules:** report results on the test split only; never tune on test; state that errors are
@@ -143,4 +143,16 @@ and the homework statements; please check this column against your notes.*
 | Name similarity, name fingerprint | a number for how alike two names are (`customer_id` vs `Customer`); a fixed-length list of numbers built from a name's 3-letter pieces | new, to be explained |
 | Counterfactual pair, name masking | a correct diagram and its broken twin used together; hiding names so the model cannot rely on them | new, to be explained |
 | LLM, zero-shot / few-shot | an AI text model; asking with no examples / with a few examples | LLM use: yes (HW); the named variants: new |
+| Prompt, system prompt | the text sent to the LLM; the part that sets its task and rules | yes (HW prompting) |
+| Chain-of-thought (checklist prompt) | asking the model to answer check questions step by step before its verdict | new, to be explained |
+| Prompt verbosity | how much detail the instructions give (terse / medium / detailed) | new |
+| Temperature | how random the model's wording is; 0 = always the most likely answer | new |
+| Token | the unit LLM text is counted and billed in, roughly 4 characters | new |
+| API | a web address a program sends requests to (here: the Anthropic model service) | new (tooling) |
+| Structured output (answer form / tool) | the model must fill a fixed JSON form, so the answer can be read by a program | new |
+| Hallucination | the model reports something that is not there (here: a structural error the rules do not confirm) | new |
+| Name prior, prior-driven answer | an answer based on what names suggest rather than the drawn structure; found by hiding names and seeing if the answer changes | new (Paper 4) |
+| Open model; NRP | an LLM whose weights are public (Qwen, gpt-oss, Gemma, GLM); the National Research Platform hosts them free for research | new (tooling) |
+| Reasoning (thinking) mode | the model writes hidden step-by-step working before answering; slower, sometimes more accurate | new |
+| Answer cache | stored model answers, so results can be re-scored without new API calls | new (tooling) |
 | Virtual environment (`.venv`) | a private folder of installed Python packages | new (tooling only) |

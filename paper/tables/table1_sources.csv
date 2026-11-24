@@ -1,7 +1,7 @@
 Source,Databases found,>= 2 FKs,Clean bases (pass Method 1)
-Spider train/dev,166,143,73
-Spider test,206,175,94
+Spider train/dev,164,143,73
+Spider test,204,175,94
 Chinook,1,1,1
 Northwind,1,1,1
 Sakila,1,1,0
-Total,375,321,169
+Total,371,321,169

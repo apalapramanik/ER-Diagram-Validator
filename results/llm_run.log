@@ -1,0 +1,211 @@
+== started Tue Nov 24 11:30:17 CST 2026
+
+== llm on train (60 diagrams, 314.33s) | diagram YES/NO acc 1.0 | detection P/R/F1 1.0/0.9417/0.97
+   FK_TARGET_NOT_KEY            P 1.000 R 0.818 F1 0.900  (n=22)
+   PK_FK_SWAPPED                P 1.000 R 1.000 F1 1.000  (n=4)
+   FK_TYPE_MISMATCH             P 0.909 R 1.000 F1 0.952  (n=20)
+   FK_WRONG_TARGET              P 0.867 R 1.000 F1 0.929  (n=13)
+   PK_MISSING                   P 1.000 R 0.895 F1 0.944  (n=19)
+   MN_NO_JUNCTION               P 0.923 R 0.706 F1 0.800  (n=17)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=8)
+
+== llm on train (60 diagrams, 333.2s) | diagram YES/NO acc 1.0 | detection P/R/F1 1.0/0.9417/0.97
+   FK_TARGET_NOT_KEY            P 0.955 R 0.955 F1 0.955  (n=22)
+   PK_FK_SWAPPED                P 1.000 R 1.000 F1 1.000  (n=4)
+   FK_TYPE_MISMATCH             P 0.952 R 1.000 F1 0.976  (n=20)
+   FK_WRONG_TARGET              P 1.000 R 1.000 F1 1.000  (n=13)
+   PK_MISSING                   P 1.000 R 0.842 F1 0.914  (n=19)
+   MN_NO_JUNCTION               P 0.923 R 0.706 F1 0.800  (n=17)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=8)
+
+== llm on train (60 diagrams, 326.2s) | diagram YES/NO acc 1.0 | detection P/R/F1 1.0/0.9709/0.9852
+   FK_TARGET_NOT_KEY            P 1.000 R 0.955 F1 0.977  (n=22)
+   PK_FK_SWAPPED                P 1.000 R 1.000 F1 1.000  (n=4)
+   FK_TYPE_MISMATCH             P 0.952 R 1.000 F1 0.976  (n=20)
+   FK_WRONG_TARGET              P 1.000 R 1.000 F1 1.000  (n=13)
+   PK_MISSING                   P 1.000 R 0.947 F1 0.973  (n=19)
+   MN_NO_JUNCTION               P 0.933 R 0.824 F1 0.875  (n=17)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=8)
+
+== llm on train (60 diagrams, 360.62s) | diagram YES/NO acc 1.0 | detection P/R/F1 1.0/0.9709/0.9852
+   FK_TARGET_NOT_KEY            P 1.000 R 1.000 F1 1.000  (n=22)
+   PK_FK_SWAPPED                P 1.000 R 1.000 F1 1.000  (n=4)
+   FK_TYPE_MISMATCH             P 1.000 R 1.000 F1 1.000  (n=20)
+   FK_WRONG_TARGET              P 1.000 R 1.000 F1 1.000  (n=13)
+   PK_MISSING                   P 1.000 R 0.947 F1 0.973  (n=19)
+   MN_NO_JUNCTION               P 0.933 R 0.824 F1 0.875  (n=17)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=8)
+
+== llm on train (60 diagrams, 359.99s) | diagram YES/NO acc 1.0 | detection P/R/F1 1.0/0.9903/0.9951
+   FK_TARGET_NOT_KEY            P 1.000 R 1.000 F1 1.000  (n=22)
+   PK_FK_SWAPPED                P 1.000 R 1.000 F1 1.000  (n=4)
+   FK_TYPE_MISMATCH             P 1.000 R 1.000 F1 1.000  (n=20)
+   FK_WRONG_TARGET              P 1.000 R 1.000 F1 1.000  (n=13)
+   PK_MISSING                   P 1.000 R 0.947 F1 0.973  (n=19)
+   MN_NO_JUNCTION               P 0.941 R 0.941 F1 0.941  (n=17)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=8)
+
+== llm on train (60 diagrams, 338.13s) | diagram YES/NO acc 1.0 | detection P/R/F1 1.0/0.9903/0.9951
+   FK_TARGET_NOT_KEY            P 1.000 R 1.000 F1 1.000  (n=22)
+   PK_FK_SWAPPED                P 1.000 R 1.000 F1 1.000  (n=4)
+   FK_TYPE_MISMATCH             P 1.000 R 1.000 F1 1.000  (n=20)
+   FK_WRONG_TARGET              P 1.000 R 1.000 F1 1.000  (n=13)
+   PK_MISSING                   P 1.000 R 1.000 F1 1.000  (n=19)
+   MN_NO_JUNCTION               P 1.000 R 0.941 F1 0.970  (n=17)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=8)
+
+== llm on train (60 diagrams, 559.06s) | diagram YES/NO acc 1.0 | detection P/R/F1 1.0/0.9806/0.9902
+   FK_TARGET_NOT_KEY            P 1.000 R 0.955 F1 0.977  (n=22)
+   PK_FK_SWAPPED                P 0.800 R 1.000 F1 0.889  (n=4)
+   FK_TYPE_MISMATCH             P 1.000 R 1.000 F1 1.000  (n=20)
+   FK_WRONG_TARGET              P 1.000 R 1.000 F1 1.000  (n=13)
+   PK_MISSING                   P 1.000 R 0.947 F1 0.973  (n=19)
+   MN_NO_JUNCTION               P 0.938 R 0.882 F1 0.909  (n=17)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=8)
+
+== llm on train (60 diagrams, 578.36s) | diagram YES/NO acc 1.0 | detection P/R/F1 1.0/0.9709/0.9852
+   FK_TARGET_NOT_KEY            P 1.000 R 0.955 F1 0.977  (n=22)
+   PK_FK_SWAPPED                P 0.800 R 1.000 F1 0.889  (n=4)
+   FK_TYPE_MISMATCH             P 1.000 R 1.000 F1 1.000  (n=20)
+   FK_WRONG_TARGET              P 1.000 R 1.000 F1 1.000  (n=13)
+   PK_MISSING                   P 1.000 R 0.947 F1 0.973  (n=19)
+   MN_NO_JUNCTION               P 0.933 R 0.824 F1 0.875  (n=17)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=8)
+
+== llm on train (60 diagrams, 558.43s) | diagram YES/NO acc 1.0 | detection P/R/F1 1.0/0.9806/0.9902
+   FK_TARGET_NOT_KEY            P 1.000 R 0.955 F1 0.977  (n=22)
+   PK_FK_SWAPPED                P 0.800 R 1.000 F1 0.889  (n=4)
+   FK_TYPE_MISMATCH             P 1.000 R 1.000 F1 1.000  (n=20)
+   FK_WRONG_TARGET              P 1.000 R 1.000 F1 1.000  (n=13)
+   PK_MISSING                   P 1.000 R 1.000 F1 1.000  (n=19)
+   MN_NO_JUNCTION               P 1.000 R 0.882 F1 0.938  (n=17)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=8)
+
+== llm on train (60 diagrams, 347.81s) | diagram YES/NO acc 1.0 | detection P/R/F1 1.0/0.9709/0.9852
+   FK_TARGET_NOT_KEY            P 0.957 R 1.000 F1 0.978  (n=22)
+   PK_FK_SWAPPED                P 1.000 R 1.000 F1 1.000  (n=4)
+   FK_TYPE_MISMATCH             P 1.000 R 1.000 F1 1.000  (n=20)
+   FK_WRONG_TARGET              P 1.000 R 1.000 F1 1.000  (n=13)
+   PK_MISSING                   P 1.000 R 0.947 F1 0.973  (n=19)
+   MN_NO_JUNCTION               P 1.000 R 0.294 F1 0.455  (n=17)
+   CARDINALITY_DATA_MISMATCH    P 0.471 R 1.000 F1 0.640  (n=8)
+
+== llm on train (60 diagrams, 355.02s) | diagram YES/NO acc 1.0 | detection P/R/F1 1.0/0.9903/0.9951
+   FK_TARGET_NOT_KEY            P 0.955 R 0.955 F1 0.955  (n=22)
+   PK_FK_SWAPPED                P 1.000 R 1.000 F1 1.000  (n=4)
+   FK_TYPE_MISMATCH             P 1.000 R 1.000 F1 1.000  (n=20)
+   FK_WRONG_TARGET              P 0.929 R 1.000 F1 0.963  (n=13)
+   PK_MISSING                   P 1.000 R 0.947 F1 0.973  (n=19)
+   MN_NO_JUNCTION               P 1.000 R 0.412 F1 0.583  (n=17)
+   CARDINALITY_DATA_MISMATCH    P 0.471 R 1.000 F1 0.640  (n=8)
+
+== llm on train (60 diagrams, 346.28s) | diagram YES/NO acc 1.0 | detection P/R/F1 1.0/0.9903/0.9951
+   FK_TARGET_NOT_KEY            P 0.957 R 1.000 F1 0.978  (n=22)
+   PK_FK_SWAPPED                P 1.000 R 1.000 F1 1.000  (n=4)
+   FK_TYPE_MISMATCH             P 1.000 R 1.000 F1 1.000  (n=20)
+   FK_WRONG_TARGET              P 1.000 R 1.000 F1 1.000  (n=13)
+   PK_MISSING                   P 1.000 R 0.947 F1 0.973  (n=19)
+   MN_NO_JUNCTION               P 1.000 R 0.294 F1 0.455  (n=17)
+   CARDINALITY_DATA_MISMATCH    P 0.421 R 1.000 F1 0.593  (n=8)
+
+== llm on train (60 diagrams, 317.51s) | diagram YES/NO acc 1.0 | detection P/R/F1 1.0/0.9612/0.9802
+   FK_TARGET_NOT_KEY            P 1.000 R 1.000 F1 1.000  (n=22)
+   PK_FK_SWAPPED                P 1.000 R 1.000 F1 1.000  (n=4)
+   FK_TYPE_MISMATCH             P 1.000 R 1.000 F1 1.000  (n=20)
+   FK_WRONG_TARGET              P 1.000 R 1.000 F1 1.000  (n=13)
+   PK_MISSING                   P 1.000 R 1.000 F1 1.000  (n=19)
+   MN_NO_JUNCTION               P 1.000 R 0.765 F1 0.867  (n=17)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=8)
+
+== llm on train (60 diagrams, 6046.04s) | diagram YES/NO acc 0.9833 | detection P/R/F1 1.0/0.9417/0.97
+   FK_TARGET_NOT_KEY            P 1.000 R 0.955 F1 0.977  (n=22)
+   PK_FK_SWAPPED                P 0.800 R 1.000 F1 0.889  (n=4)
+   FK_TYPE_MISMATCH             P 1.000 R 1.000 F1 1.000  (n=20)
+   FK_WRONG_TARGET              P 1.000 R 1.000 F1 1.000  (n=13)
+   PK_MISSING                   P 1.000 R 0.947 F1 0.973  (n=19)
+   MN_NO_JUNCTION               P 1.000 R 0.706 F1 0.828  (n=17)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=8)
+
+== llm on train (60 diagrams, 316.69s) | diagram YES/NO acc 1.0 | detection P/R/F1 1.0/0.9515/0.9751
+   FK_TARGET_NOT_KEY            P 1.000 R 1.000 F1 1.000  (n=22)
+   PK_FK_SWAPPED                P 1.000 R 1.000 F1 1.000  (n=4)
+   FK_TYPE_MISMATCH             P 1.000 R 1.000 F1 1.000  (n=20)
+   FK_WRONG_TARGET              P 1.000 R 1.000 F1 1.000  (n=13)
+   PK_MISSING                   P 1.000 R 1.000 F1 1.000  (n=19)
+   MN_NO_JUNCTION               P 1.000 R 0.706 F1 0.828  (n=17)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=8)
+chosen prompt (on train only): few/medium
+
+== llm on test (569 diagrams, 7571.81s) | diagram YES/NO acc 0.9859 | detection P/R/F1 0.9989/0.9636/0.981
+   FK_TARGET_NOT_KEY            P 0.940 R 0.987 F1 0.963  (n=158)
+   PK_FK_SWAPPED                P 0.938 R 0.938 F1 0.938  (n=48)
+   FK_TYPE_MISMATCH             P 0.995 R 0.958 F1 0.976  (n=190)
+   FK_WRONG_TARGET              P 0.979 R 0.979 F1 0.979  (n=97)
+   PK_MISSING                   P 1.000 R 0.951 F1 0.975  (n=263)
+   MN_NO_JUNCTION               P 0.979 R 0.797 F1 0.879  (n=118)
+   CARDINALITY_DATA_MISMATCH    P 0.989 R 0.989 F1 0.989  (n=88)
+
+== llm_nonames on test (569 diagrams, 0.17s) | diagram YES/NO acc 0.9719 | detection P/R/F1 0.9823/0.921/0.9506
+   FK_TARGET_NOT_KEY            P 0.898 R 0.835 F1 0.866  (n=158)
+   PK_FK_SWAPPED                P 0.972 R 0.729 F1 0.833  (n=48)
+   FK_TYPE_MISMATCH             P 0.862 R 0.889 F1 0.876  (n=190)
+   FK_WRONG_TARGET              P 0.738 R 0.495 F1 0.593  (n=97)
+   PK_MISSING                   P 1.000 R 0.958 F1 0.979  (n=263)
+   MN_NO_JUNCTION               P 0.975 R 0.983 F1 0.979  (n=118)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 0.989 F1 0.994  (n=88)
+
+== llm_verified on test (569 diagrams, 0.19s) | diagram YES/NO acc 0.9859 | detection P/R/F1 0.9989/0.9636/0.981
+   FK_TARGET_NOT_KEY            P 0.994 R 0.968 F1 0.981  (n=158)
+   PK_FK_SWAPPED                P 0.922 R 0.979 F1 0.949  (n=48)
+   FK_TYPE_MISMATCH             P 1.000 R 0.958 F1 0.978  (n=190)
+   FK_WRONG_TARGET              P 0.979 R 0.979 F1 0.979  (n=97)
+   PK_MISSING                   P 1.000 R 1.000 F1 1.000  (n=263)
+   MN_NO_JUNCTION               P 1.000 R 0.797 F1 0.887  (n=118)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 0.989 F1 0.994  (n=88)
+
+== llm on test (100 diagrams, 1159.5s) | diagram YES/NO acc 0.99 | detection P/R/F1 1.0/0.9748/0.9873
+   FK_TARGET_NOT_KEY            P 1.000 R 0.897 F1 0.945  (n=29)
+   PK_FK_SWAPPED                P 1.000 R 1.000 F1 1.000  (n=6)
+   FK_TYPE_MISMATCH             P 0.939 R 0.939 F1 0.939  (n=33)
+   FK_WRONG_TARGET              P 0.938 R 1.000 F1 0.968  (n=15)
+   PK_MISSING                   P 1.000 R 0.973 F1 0.986  (n=37)
+   MN_NO_JUNCTION               P 1.000 R 0.952 F1 0.976  (n=21)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=18)
+
+== llm_nonames on test (100 diagrams, 0.03s) | diagram YES/NO acc 0.93 | detection P/R/F1 0.9264/0.9497/0.9379
+   FK_TARGET_NOT_KEY            P 1.000 R 0.897 F1 0.945  (n=29)
+   PK_FK_SWAPPED                P 1.000 R 1.000 F1 1.000  (n=6)
+   FK_TYPE_MISMATCH             P 0.889 R 0.970 F1 0.928  (n=33)
+   FK_WRONG_TARGET              P 0.429 R 0.600 F1 0.500  (n=15)
+   PK_MISSING                   P 1.000 R 0.946 F1 0.972  (n=37)
+   MN_NO_JUNCTION               P 1.000 R 1.000 F1 1.000  (n=21)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=18)
+
+== llm_verified on test (100 diagrams, 0.03s) | diagram YES/NO acc 0.99 | detection P/R/F1 1.0/0.9748/0.9873
+   FK_TARGET_NOT_KEY            P 1.000 R 0.897 F1 0.945  (n=29)
+   PK_FK_SWAPPED                P 0.857 R 1.000 F1 0.923  (n=6)
+   FK_TYPE_MISMATCH             P 1.000 R 0.939 F1 0.969  (n=33)
+   FK_WRONG_TARGET              P 0.938 R 1.000 F1 0.968  (n=15)
+   PK_MISSING                   P 1.000 R 1.000 F1 1.000  (n=37)
+   MN_NO_JUNCTION               P 1.000 R 0.952 F1 0.976  (n=21)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=18)
+
+== llm on test (100 diagrams, 0.02s) | diagram YES/NO acc 0.99 | detection P/R/F1 1.0/0.9434/0.9709
+   FK_TARGET_NOT_KEY            P 0.906 R 1.000 F1 0.951  (n=29)
+   PK_FK_SWAPPED                P 1.000 R 1.000 F1 1.000  (n=6)
+   FK_TYPE_MISMATCH             P 1.000 R 0.970 F1 0.985  (n=33)
+   FK_WRONG_TARGET              P 1.000 R 1.000 F1 1.000  (n=15)
+   PK_MISSING                   P 1.000 R 0.919 F1 0.958  (n=37)
+   MN_NO_JUNCTION               P 1.000 R 0.619 F1 0.765  (n=21)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=18)
+torch not installed: GNN not rescored on the subset (set up .venv as in README.md and rerun --stage strong)
+
+== rules on test (100 diagrams, 0.01s) | diagram YES/NO acc 1.0 | detection P/R/F1 1.0/0.956/0.9775
+   FK_TARGET_NOT_KEY            P 1.000 R 0.966 F1 0.982  (n=29)
+   PK_FK_SWAPPED                P 0.857 R 1.000 F1 0.923  (n=6)
+   FK_TYPE_MISMATCH             P 1.000 R 0.970 F1 0.985  (n=33)
+   FK_WRONG_TARGET              P 1.000 R 0.600 F1 0.750  (n=15)
+   PK_MISSING                   P 1.000 R 1.000 F1 1.000  (n=37)
+   MN_NO_JUNCTION               P 1.000 R 1.000 F1 1.000  (n=21)
+   CARDINALITY_DATA_MISMATCH    P 1.000 R 1.000 F1 1.000  (n=18)
+== exit code 0  finished Tue Nov 24 13:02:14 CST 2026

@@ -1,0 +1,6 @@
+Prompt (style / verbosity),Diagram acc.,Detection F1,Macro F1 (7 types),FK wrong-table F1
+zero-shot / medium,1.000,0.975 ± 0.007,0.951 ± 0.016,0.976 ± 0.034
+few-shot (3 examples) / medium (chosen),1.000,0.992 ± 0.005,0.987 ± 0.007,1.000
+checklist (chain-of-thought) / medium,1.000,0.989 ± 0.002,0.965 ± 0.005,1.000
+zero-shot / terse,1.000,0.992 ± 0.005,0.865 ± 0.007,0.988 ± 0.017
+zero-shot / detailed,0.994 ± 0.008,0.975 ± 0.004,0.970 ± 0.012,1.000

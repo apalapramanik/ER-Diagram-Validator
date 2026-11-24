@@ -162,3 +162,39 @@
 | Results (test, 5 seeds) | rules 0.965 / det F1 0.963 / wrong-table 0.552; **GNN 0.992 / 0.985 / 0.901**; names hidden 0.937 / 0.929 / 0.433; hybrid adds nothing (0.992 / 0.986 / 0.901); ablation A (no masking) hidden-names det F1 0.748; ablation B (consistency loss) no gain. |
 | Caveat to state | Extra evidence was designed after diagnostics on test diagrams; threshold uses validation only. Cleanest confirmation: fresh database split or cross-validation. |
 | Remaining TODO | poster (6+ slides), toy-data zip subset, paper text (5-7 pages, 10 pt Times, use the template), Method 3 (group), image route (later), check glossary "in class?" flags, optional: confirm on fresh split. |
+
+## Method 3 built (2026-11-24, Avhi + Claude)
+| Item | What was done / decided |
+|---|---|
+| Method 3 code | `code/erval/llm_method.py` implements the 2026-11-18 plan: text serialization, one request per diagram with a fixed answer form (tool, JSON schema), styles zero / few / cot, verbosity terse / medium / detailed, name-blind run + `prior_driven` flag, rule-verified hybrid, answer cache. Standard library only; key from `ANTHROPIC_API_KEY`. |
+| Leak avoided | Benchmark relationship names (`A.x->B.y`) keep the ORIGINAL FK after mutation, so they reveal wrong-table and swap errors. The LLM sees neutral ids R1, R2 ... instead. (Methods 1 and 2 never read relationship names, so their results are unaffected.) |
+| Prompt choice | Chosen on 60 TRAIN diagrams (3 runs per prompt, best detection F1), never on test. |
+| Evaluation | `code/evaluate.py` gained `llm`, `llm_nonames`, `llm_verified`, `--llm-*` options and `--sample` (fixed random subset). `code/run_llm.py` runs the plan (`--estimate` first). |
+| Models | `claude-haiku-5-5` on the full test split; `claude-sonnet-5-5` on a 100-diagram test subset (rules and GNN rescored on the same subset). |
+| Status | Tested with simulated replies only. **Open: approve API spend and run** (`--estimate`: ~2240 requests, ~3.8 M input / ~0.8 M output tokens). |
+| Remaining TODO | run Method 3; add LLM rows to `code/make_paper_assets.py` (Tables 4-5, Fig 3-4) once results exist; poster (6+ slides), toy-data zip subset, paper text, glossary class flags, image route (later). |
+
+## Method 3 moves to NRP open models (2026-11-24)
+| Item | Decision |
+|---|---|
+| Backend | Free open models on the National Research Platform (NRP), OpenAI-compatible API, key in `NRP_API_KEY`. No API spend needed. Anthropic kept as an option (`--llm-backend anthropic`). |
+| Models | `qwen3` on the full test split; `glm-5` (larger) on a 100-diagram test subset. Thinking mode off by default. |
+| Fair use | 8 parallel requests by default (2 for glm-5 / kimi); retries with growing waits on 429 / overload. |
+| Status | Code tested with simulated replies. **Open: create an NRP LLM key** (https://nrp.ai/llmtoken; needs an NRP account and a namespace with LLM access), then run `code/run_llm.py`. |
+
+## Method 3 can run through Claude Code / Codex on the laptop (2026-11-24)
+- NRP key not available yet (account has no LLM group). Added backends `claude-cli` (`claude -p`) and `codex-cli` (`codex exec`): they use the tool's own login, no API key. Must be run on Avhi's Mac (where the tools are logged in). Default models with claude-cli: `haiku` (full test), `sonnet` (100-diagram subset).
+- `run_llm.py` no longer needs numpy (uses the standard library); the GNN rescoring on the subset is skipped if torch is not installed.
+- Next: smoke test on 3 train diagrams, then `code/run_llm.py --backend claude-cli`.
+
+## Method 3 results (2026-11-24)
+| Item | Result / decision |
+|---|---|
+| How run | `code/run_llm.py --backend claude-cli` on Avhi's Mac (Claude Code 2.1, Haiku; Sonnet on a 100-diagram subset), 2,177 requests, ~1.5 h. Claude Code overhead cut ~20x with `--tools '' --strict-mcp-config --setting-sources ''`. |
+| Prompt (chosen on train) | few-shot / medium (detection F1 0.992, macro 0.987); tie with zero-shot / terse on detection, terse much worse on error type. |
+| Test results | LLM: acc 0.986, det F1 0.981, macro 0.957, wrong-table **0.979** (best single method on it). Names hidden: wrong-table 0.593. 0 of 928 structural claims rejected by rules. |
+| New best method | **Rules + LLM (wrong-table only)**: acc 0.995, det F1 0.994, macro 0.985, wrong-table 0.984 (`hybrid_llm`, from stored answers, no extra calls). |
+| Sonnet vs Haiku (100 diagrams) | det F1 0.987 vs 0.971; GNN 0.992 on the same subset. |
+| Paper assets | Tables 4-5 gain LLM rows/columns; new Table 8 (prompt choice) and Table 9 (models on the subset); Figures 3-5 now compare rules, GNN and LLM. Figures regenerated on the Mac (Times New Roman). |
+| Recommendation for the paper | Rules + LLM for accuracy; GNN when speed/offline matters (0.992 acc in ~1 s, no model service). |
+| Remaining TODO | poster (6+ slides), paper text, toy-data zip subset, glossary class flags, image route (later); optional: NRP open-model run once the NRP key exists. |
