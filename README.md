@@ -1,8 +1,46 @@
-# ER diagram validation: are the PK and FK defined correctly in every relationship?
+# ER Diagram Validator: are the PK and FK defined correctly in every relationship?
 
-CSCE 811 final project (Defense line). Given an ER diagram, the program checks **each relationship** and reports whether its
-primary key / foreign key is defined correctly, which kind of error it is, and a suggested fix. Three methods are compared:
-(1) hand-written rules, (2) a graph neural network, (3) LLM prompting (Claude Haiku via Claude Code; NRP open models and the Anthropic API are also supported). All three return the same report and are scored by the same code on the same test diagrams.
+<p align="center"><img src="paper/figures/fig1_pipeline.png" width="620" alt="Pipeline: real databases to ER JSON, clean diagrams, injected errors, three methods, one report"></p>
+
+CSCE 811 final project (Defense line). **Given an ER diagram, the program checks each relationship and reports whether its primary key /
+foreign key is defined correctly, which kind of error it is, and a suggested fix, plus a YES/NO verdict for the whole diagram.**
+
+## Overview
+- **Problem.** A wrong key in an ER diagram (a foreign key pointing at a non-key column, a type mismatch, a missing primary key, a key pointing at
+  the wrong table, ...) leads to a broken database. Checking by eye does not scale.
+- **Input.** A diagram as text (SQL DDL, SQLite, PlantUML, Mermaid or JSON), converted to one standard ER JSON. Images are a later extension.
+- **Output.** For every relationship: valid or not, one of 7 error types, and a fix; for the diagram: YES or NO.
+- **Data.** 1000 labeled diagrams built from 169 clean schemas (out of 375 real databases from Spider, Chinook, Northwind, Sakila) by injecting known errors, split by database
+  (431 train, 569 test).
+- **Three methods, one scorer.** (1) hand-written **rules**, (2) a **graph neural network**, (3) **LLM prompting**. All return the same report and are
+  scored on the same test diagrams.
+- **Main finding.** Rules are exact on structural errors but miss a foreign key pointing at the wrong table (F1 0.55). The GNN (0.90) and LLM (0.98) catch it
+  by reading names and values, and rules first plus the LLM for that one case is best (diagram accuracy 0.995). Both learned methods lean on names (see Results).
+
+## Tech stack
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=plotly&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![JSON](https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white)
+![Mermaid](https://img.shields.io/badge/Mermaid-FF3670?style=for-the-badge&logo=mermaid&logoColor=white)
+![PlantUML](https://img.shields.io/badge/PlantUML-A80030?style=for-the-badge)
+![Anthropic](https://img.shields.io/badge/LLM%20(Claude)-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+
+| Part | Used for |
+|---|---|
+| Python 3 (standard library) | rule checker, importers, error injection, evaluation |
+| PyTorch | Method 2: relational graph neural network (message passing over the diagram) |
+| NumPy | numeric helpers for training and scoring |
+| Matplotlib | all paper figures |
+| SQLite | reading the real databases (via `PRAGMA`) |
+| SQL DDL, PlantUML, Mermaid, JSON | diagram input formats |
+| Spider, Chinook, Northwind, Sakila | source databases for the benchmark |
+| LLM (Claude Haiku / Sonnet via Claude Code; NRP open models and the Anthropic API also supported) | Method 3: prompting |
+| Git and GitHub | version control, two-person team |
 
 ## Folder map (every folder has its own README; run every command from this folder, the project root)
 | Folder | What is in it |
@@ -135,10 +173,6 @@ differences of one or two diagrams are noise. Giving rules and GNN the same 20 s
 - Caveats: the errors are injected by us (synthetic); clean diagrams were selected to pass the rules, which flatters the rules; wrong-table has about 100 test cases, so that column is noisy.
 
 ### Figures (`paper/figures/`; no captions on purpose, they are written in the report)
-
-**Pipeline:** real databases to the benchmark, the three methods, one report.
-
-<img src="paper/figures/fig1_pipeline.png" width="560" alt="Pipeline">
 
 **Method 2 (GNN):** diagram to graph, message passing, a verdict for each relationship.
 
