@@ -2,12 +2,12 @@
 
 CSCE 811 final project (Defense line). Given an ER diagram, the program checks **each relationship** and reports whether its
 primary key / foreign key is defined correctly, which kind of error it is, and a suggested fix. Three methods are compared:
-(1) hand-written rules, (2) a graph neural network, (3) LLM prompting (to be added by the group; interface stub only).
+(1) hand-written rules, (2) a graph neural network, (3) LLM prompting (Claude Haiku via Claude Code; NRP open models and the Anthropic API are also supported).
 
 ## Folder map (every folder has its own README; run every command from this folder, the project root)
 | Folder | What is in it |
 |---|---|
-| `code/` | all programs: scripts and the `erval/` package (Method 1 rules, Method 2 GNN, Method 3 stub, importers, error injection) |
+| `code/` | all programs: scripts and the `erval/` package (Method 1 rules, Method 2 GNN, Method 3 LLM, importers, error injection) |
 | `data/` | `toy/` small examples, `dataset/` the labeled benchmark, `clean/` converted real schemas, `raw/` downloaded databases |
 | `models/` | trained GNNs (30 models, with configs and training curves) |
 | `results/` | metrics of every evaluation run (JSON) |
@@ -63,6 +63,10 @@ Download Spider (https://yale-lily.github.io/spider) and the Chinook / Northwind
 ./.venv/bin/python code/evaluate.py --methods rules gnn gnn_nonames hybrid_sem
 ./.venv/bin/python code/run_ablations.py                # final experiment, 3 variants x 5 seeds, about 2 minutes
 ./.venv/bin/python code/run_improvements.py            # the two improvements added one at a time (run after run_ablations), about 4 minutes
+export NRP_API_KEY=...                                  # Method 3 only: personal key from https://nrp.ai/llmtoken (never in a file)
+                                                        #   or add --backend claude-cli (Claude Code login, no key) to run_llm.py below
+./.venv/bin/python code/run_llm.py --estimate          # Method 3: requests and tokens of the plan, no API calls
+./.venv/bin/python code/run_llm.py                     # Method 3: pick prompt on train, run test, stronger model on a subset
 ./.venv/bin/python code/make_paper_assets.py            # tables and figures for the paper (training curves need models/*_history.json)
 ```
 
@@ -85,17 +89,35 @@ Download Spider (https://yale-lily.github.io/spider) and the Chinook / Northwind
 | | `--no-alt` | off | turn OFF the "another table fits better" evidence (on by default) |
 | | `--no-calibrate` | off | turn OFF the flagging threshold chosen on validation databases (on by default) |
 | | `--bases-per-batch`, `--seed`, `--out` | 6, 0, `models/gnn.pt` | batch size in databases, random seed, model file |
-| `code/evaluate.py` | `--methods` | rules | any of `rules gnn gnn_nonames hybrid hybrid_sem llm` |
+| `code/evaluate.py` | `--methods` | rules | any of `rules gnn gnn_nonames hybrid hybrid_sem llm llm_nonames llm_verified hybrid_llm` |
 | | `--split`, `--gnn`, `--tag` | test, `models/gnn.pt`, none | which split, which model file, result file suffix |
+| | `hybrid_llm` | | rules first; the LLM may only add wrong-table errors (from the stored LLM answers) |
+| | `--sample`, `--sample-seed` | 0 (all), 0 | score only a fixed random subset of this many diagrams |
+| | `--llm-backend` | nrp | `nrp` (open models on NRP, key `NRP_API_KEY`), `anthropic` (key `ANTHROPIC_API_KEY`), `claude-cli` / `codex-cli` (the Claude Code / Codex tool on this computer, its own login, no key; command line overridable with `ERVAL_CLI_CMD`) |
+| | `--llm-model` | `qwen3` | which LLM (Method 3); NRP ids: `qwen3`, `gpt-oss`, `gemma`, `glm-5`, `kimi`, ... |
+| | `--llm-reasoning` | off | `off` = answer directly; `low` / `default` = let the model think first (slower) |
+| | `--llm-style` | zero | `zero` (zero-shot), `few` (3 worked examples from train), `cot` (checklist before the verdict) |
+| | `--llm-verbosity` | medium | `terse`, `medium`, `detailed` definitions of the error types |
+| | `--llm-rows` | 20 | sample rows shown per table |
+| | `--llm-run` | 0 | repeat number (each run is cached separately) |
+| | `--llm-consistency` | off | also run with names hidden; marks relationships whose verdict changes (`prior_driven`) |
+| | `--llm-offline`, `--llm-workers` | off, 8 | answer from the cache only; parallel API requests |
+| `code/run_llm.py` | `--estimate` | off | print requests and approximate tokens, no API calls |
+| | `--stage` | all | `select` (prompt choice on train), `test`, `strong`, or `all` |
+| | `--backend`, `--model`, `--strong-model` | nrp, by backend | where models run; main model (full test), larger model (subset). Defaults: nrp `qwen3`/`glm-5`, claude-cli `haiku`/`sonnet`, anthropic `claude-haiku-5-5`/`claude-sonnet-5-5`, codex-cli the tool's default |
+| | `--workers`, `--strong-workers` | 8, 2 | parallel requests (NRP fair use allows 2 for `glm-5` and `kimi`) |
+| | `--select-n`, `--strong-n`, `--runs` | 60, 100, 3 | train diagrams for prompt choice, test subset for the strong model, repeats per prompt |
 
-## 7. Results (test split; GNN = mean over 5 seeds)
+## 7. Results (test split; GNN = mean over 5 seeds; LLM = one run)
 | Method | Diagram YES/NO acc. | Detection F1 | FK wrong-table F1 |
 |---|---|---|---|
 | Rules | 0.965 | 0.963 | 0.552 |
 | GNN (default: extra evidence + validation threshold) | 0.992 | 0.985 | 0.901 |
 | Rules + GNN (wrong-table only) | 0.992 | 0.986 | 0.901 |
+| LLM (Claude Haiku, few-shot; one run) | 0.986 | 0.981 | 0.979 |
+| **Rules + LLM (wrong-table only)** | **0.995** | **0.994** | **0.984** |
 
 Errors are injected by us (synthetic), and clean diagrams were selected to pass the rules, which flatters the rules on
-structural errors. Details, ablations, training curves, diagnosis and improvements: `METHODS.md`; caveats: `DATASET.md`. Training is repeatable (single thread, fixed seeds).
+structural errors. With table and column names hidden, wrong-table F1 drops to 0.43 (GNN) and 0.59 (LLM): both lean on names. Details, ablations, training curves, diagnosis, improvements and the LLM experiments: `METHODS.md`; caveats: `DATASET.md`. Training is repeatable (single thread, fixed seeds).
 
 Not shipped in the submission zip: `data/raw`, `data/clean`, `.venv`.

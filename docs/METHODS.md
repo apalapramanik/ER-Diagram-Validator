@@ -134,29 +134,109 @@ is, so small relationship errors add up. Every false flag was borderline (the mo
 All 30 trained models are kept in `models/` (8 MB): `{default,no_mask,with_pairs,plain,cal,alt}_s{0-4}.pt`, each with a
 `_config.json` and a `_history.json` (per-epoch training curves). `models/gnn.pt` = `default_s0.pt` (used by `code/evaluate.py` by default).
 
-## Method 3 (proposed, implemented LATER BY THE GROUP): LLM audit with name-blind consistency check
-Status: interface stub only (`code/erval/llm_method.py`); must return the standard report (`code/erval/output.py`). No API calls or spend until the group implements it.
-1. **Serialize** the diagram (tables, columns, types, PK/FK lines, cardinality, up to N sample rows).
-2. **Per-relationship audit prompt:** for each relationship the model answers a fixed checklist (target is a key?
-   direction? types? cardinality vs rows? is the referenced table the *semantically* right one?) and returns JSON
-   `{relationship, valid, error_type, fix}`. Structured output, temperature 0.
-3. **Variants:** zero-shot, few-shot (examples chosen from train), chain-of-thought; plus a **prompt-verbosity
-   ablation** (terse / medium / detailed, per P1) and 3 runs per prompt for variance.
-4. **Name-blind consistency (new, from P4):** run every diagram twice, original names vs. anonymized names
-   (`T1`, `c3`). A relationship whose verdict changes is flagged as **prior-driven (low confidence)**. Report how
-   often names flip answers.
-5. **Hybrid:** the LLM proposes; Method 1 verifies structural claims (rejects hallucinated ones); the LLM alone
-   decides semantic claims (`FK_WRONG_TARGET`).
-- **Model:** a small, cheap Claude model for the full test set; a stronger one on a subset for comparison.
-- **Needs:** API spend. The environment has an `ANTHROPIC_API_KEY`; I will not run paid calls until you approve.
-  Estimate before running: test set 580 diagrams x 2 name variants x prompts, token counts logged.
+## Method 3 (DONE 2026-11-24): LLM audit with name-blind consistency check
+Code: `code/erval/llm_method.py` (method), `code/run_llm.py` (experiments), scored by the same `code/evaluate.py`.
+Same input (ER JSON) and output (`code/erval/output.py`) as Methods 1 and 2. Standard library only (urllib); the API key is
+read from `ANTHROPIC_API_KEY`, never stored. The plan below is the one written on 2026-11-18, now built as follows.
+
+1. **Serialize** the diagram as text: tables, columns with type and PK / UNIQUE / NOT NULL, one line per foreign key
+   (`R1: Order.customer_id -> Customer.id [N:1]`), then up to 20 sample rows per table (`--llm-rows`; values cut to 24
+   characters; the note "the table has more rows" when the stored rows are only a sample).
+   **Leak found and avoided:** the benchmark's relationship names spell out the ORIGINAL foreign key
+   (`A.x->B.y`, set by the importer) and mutations do not rename them, so for `FK_WRONG_TARGET` and `PK_FK_SWAPPED` the
+   name gives the answer away. Methods 1 and 2 never read relationship names; the LLM would, so relationships are shown only
+   as neutral ids R1, R2, ... and mapped back afterwards.
+2. **One request per diagram** with a per-relationship verdict. The model must answer by filling a fixed answer form (a
+   "tool" with a JSON schema: `id, valid, error_type, fix` per relationship; `error_type` limited to the 7 types), at
+   temperature 0. A relationship is flagged if the model gives an error type (or says `valid: false`, then type
+   `UNSPECIFIED`); ids it skips count as valid and are counted (`llm_stats.unanswered`).
+3. **Prompt variants:** `zero` (zero-shot), `few` (3 worked examples: the smallest one-error TRAIN diagrams covering 3
+   different types, picked deterministically, never test), `cot` (checklist: the model first answers 6 check questions per
+   relationship in a `checks` field, then the verdict). **Prompt-verbosity ablation** (Paper 1): `terse`, `medium`,
+   `detailed` definitions of the error types. **3 runs per prompt** for run-to-run variance.
+   **The prompt is chosen on TRAIN diagrams only** (60, fixed subset; best mean detection F1 over 3 runs), so the test split
+   is never used for tuning (honesty rule).
+4. **Name-blind consistency (Paper 4):** every test diagram is also sent with tables renamed T1, T2 ... and columns c1, c2
+   ... (types, keys and sample values unchanged). A relationship whose verdict changes is marked `prior_driven`; the result
+   file reports the share (`prior_driven_share`). `llm_nonames` scores the name-blind run on its own (compare with `gnn_nonames`).
+5. **Rule-verified hybrid** (`llm_verified`): the LLM proposes; a structural claim is kept only if Method 1 also flags that
+   relationship (Method 1's exact type and fix are then used), otherwise it is dropped as a hallucination; wrong-table
+   claims are kept as the LLM gave them. The result reports proposed / kept / rejected claims (hallucination rate).
+- **Where the models run (decided 2026-11-24):** open models hosted free for research by the **National Research Platform
+  (NRP)**, OpenAI-compatible API `https://ellm.nrp-nautilus.io/v1`, personal key in `NRP_API_KEY`. No per-token cost (replaces
+  the paid-API plan); Claude stays available with `--llm-backend anthropic`. NRP fair use: at most 8 to 16 parallel requests
+  per model (2 for `glm-5` and `kimi`), 48,000 output tokens per minute; the code retries with growing waits as NRP asks.
+- **Without an NRP key (added 2026-11-24):** backends `claude-cli` and `codex-cli` run the same prompt through the Claude Code
+  (`claude -p`, models `haiku` / `sonnet`) or Codex (`codex exec`) command-line tool on the user's laptop, using its login (no
+  API key; counts against that plan's usage limits). Tools are switched off and the tool runs in an empty temporary folder,
+  so the model sees only the prompt. These tools do not let us set the temperature (state this in the paper). The answer form
+  is requested as a JSON object in the prompt (schema included) instead of a forced tool call.
+- **Models:** main `qwen3` (Qwen3.8 Flash, 180B total / 6B active, NRP "main" status) on the full test split; larger
+  `glm-5` (GLM-5.3, 753B; NRP status "evaluating") on a fixed 100-diagram test subset, with rules, GNN and `qwen3` scored on
+  the same subset. Thinking mode off by default (`--llm-reasoning off`) for speed; it can be switched on as an extra variant.
+- **Size of the plan** (`code/run_llm.py --estimate`, about 4 characters per token): selection 900 requests (~1.7 M input,
+  ~0.4 M output tokens), test 1138 requests (~1.8 M input, ~0.4 M output), larger-model subset 200 requests (~0.3 M input,
+  ~0.05 M output). At NRP's output limit this is at least about 17 minutes of generation. Actual tokens are logged (`llm_stats`).
+- **Answer cache:** every answer is stored in `results/llm_cache.jsonl` (keyed by model, settings, exact prompt and run
+  number), so results can be re-scored and checked without the API (`--llm-offline`).
+- **Run 2026-11-24** with `claude-cli` (Claude Haiku on the full test split, Claude Sonnet on a 100-diagram subset); the NRP key was
+  not available yet (account had no LLM group). Results below.
+- Expected (to check): rules win on structural errors; the LLM is flexible but prior-driven (large drop with names hidden)
+  and may hallucinate structural errors, which the hybrid removes.
+
+
+### Method 3 results (2026-11-24; `code/run_llm.py --backend claude-cli`; test split unless stated)
+**How it was run.** Claude Code 2.1 (`claude -p`) on Avhi's Mac, Haiku for the selection and test stages, Sonnet for the subset.
+Claude Code's own added text was cut from ~22,000 to ~1,200 tokens per request with `--tools '' --strict-mcp-config
+--setting-sources ''` (also keeps user settings out, so runs are repeatable). The temperature cannot be set through Claude Code,
+so repeated runs differ slightly (measured in the selection stage). 2,177 requests in total, none unanswered on the test split.
+
+**Prompt choice (Table 8, 60 TRAIN diagrams, 3 runs each).** Few-shot / medium was chosen (detection F1 0.992 ± 0.005, macro F1
+0.987). It tied with zero-shot / terse on detection F1 (the tie went to the first listed), but terse names the wrong error type far
+more often (macro F1 0.865), so few-shot is the better prompt either way. Paper 1's "the least descriptive prompt is best" holds only
+half: terse finds errors as well, but labels them worse. Zero-shot / medium was weakest (0.975).
+
+**Main comparison (Table 4).**
+| Method | Diagram acc. | Detection F1 | Macro F1 | Wrong-table F1 | Model time |
+|---|---|---|---|---|---|
+| Method 1: rules | 0.965 | 0.963 | 0.923 | 0.552 | < 1 s |
+| Method 2: GNN (5 seeds) | 0.992 | 0.985 | 0.976 | 0.901 | ~1 s |
+| Method 3: LLM (Haiku, few-shot) | 0.986 | 0.981 | 0.957 | **0.979** | ~2.1 h of model time (4 at a time), both name runs |
+| LLM, names hidden | 0.972 | 0.951 | 0.874 | 0.593 | (included above) |
+| LLM, structural claims checked by rules | 0.986 | 0.981 | 0.967 | 0.979 | from stored answers |
+| **Rules + LLM (wrong-table only)** | **0.995** | **0.994** | **0.985** | **0.984** | from stored answers |
+
+**Reading:**
+1. **The LLM is the best single method on the semantic error** (wrong-table F1 0.979 vs GNN 0.901 and rules 0.552): it reads what
+   a column name means (for example `customer_id` belongs with `Customer`) without being trained for it. Paper 3 expected LLMs to be
+   weakest on semantic errors; here, with the structure given as text, it is the opposite.
+2. **It is weaker on simple structural checks** that rules do exactly: M:N without a junction table F1 0.879 (it misses some
+   directly drawn M:N links), PK/FK swap 0.938, PK missing 0.975. Overall diagram accuracy 0.986 (GNN 0.992).
+3. **No hallucinated structural errors:** all 928 structural claims were confirmed by Method 1 (0 rejected). The rule check helps only
+   by correcting the error TYPE (macro F1 0.957 to 0.967, fix correct 0.981 to 0.994).
+4. **Best overall: rules + LLM, the LLM adding only wrong-table errors** (diagram acc 0.995, detection F1 0.994, macro F1 0.985),
+   better than every other variant including rules + GNN (0.992 / 0.986 / 0.973). Each part does what it is good at: rules are exact
+   on structure, the LLM sees meaning. Cost: one LLM call per diagram (seconds) instead of milliseconds.
+5. **Names matter for both learned methods** (Paper 4): hiding names drops wrong-table F1 from 0.979 to 0.593 (GNN: 0.901 to 0.433).
+   The LLM keeps more without names (it can still compare sample values). Name-blind consistency: the verdict changed on 5.9% of
+   relationships when names were hidden (`prior_driven`); Sonnet: 6.9% on its subset.
+6. **Larger model (Table 9, same 100 test diagrams):** Sonnet detection F1 0.987 vs Haiku 0.971, macro 0.974 vs 0.951; GNN on the
+   subset 0.992. Wrong-table: Haiku 1.000, Sonnet 0.968 (only 15 cases, noise). Sonnet left 7 relationships unanswered. The larger
+   model helps on structure, not on the semantic error; the cheap model is enough for the hybrid.
+
+**Caveats (state in the paper).** One test run per setting (selection used 3); the temperature is not controllable through Claude
+Code. Spider, Chinook and Northwind are public, so the model may have seen these schemas in training; the names-hidden result
+bounds how much it relies on recognizing them. Errors are synthetic (as for all methods). Wall-clock cost is far higher than for the
+GNN, and it needs a model service or a logged-in CLI. 64 test requests were identical to earlier ones (identical diagrams in the
+benchmark) and reused the stored answer.
 
 ## Evaluation (all three methods, same code)
 Per relationship: precision, recall, F1 per error type; localization accuracy; diagram-level YES/NO accuracy;
 fix correctness (fix matches the injected inverse); breakdown by severity; runtime / cost. Plus: name-blind drop
 (Methods 2 and 3), and optional Offense-team escape rate.
-Expected story: rules win on structural errors, miss `FK_WRONG_TARGET`; GNN learns it from names + inclusion
-dependency; LLM is flexible but prior-driven; the hybrid is best.
+Expected story (written before the runs): rules win on structural errors, miss `FK_WRONG_TARGET`; GNN learns it from names + inclusion
+dependency; LLM is flexible but prior-driven; the hybrid is best. Outcome: confirmed, except that the LLM is the strongest single
+method on `FK_WRONG_TARGET`, and the best hybrid is rules + LLM (see Method 3 results).
 
 ## Plain-language guide to the results (what each score and variant means)
 Think of the test as 569 diagrams, each with relationships that are either correct or broken in a way we know.

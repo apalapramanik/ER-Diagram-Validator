@@ -1,0 +1,6 @@
+Method,Diagram acc.,Detection F1,Macro F1 (7 types),FK wrong-table F1
+Method 1: rules,1.000,0.978,0.949,0.750
+Method 2: GNN (5 seeds),1.000,0.992 ± 0.002,0.986 ± 0.006,0.952 ± 0.018
+"Method 3: LLM, Claude Haiku",0.990,0.971,0.951,1.000
+"Method 3: LLM, Claude Sonnet (larger)",0.990,0.987,0.974,0.968
+"Method 3: Claude Sonnet, names hidden",0.930,0.938,0.906,0.500

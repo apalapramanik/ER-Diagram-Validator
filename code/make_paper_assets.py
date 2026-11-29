@@ -24,6 +24,8 @@ runs = lambda meth, v: [J(f"results/{meth}_{v}_s{s}_test.json") for s in SEEDS]
 R = {"gnn": runs("gnn", "default"), "gnn_nn": runs("gnn_nonames", "default"), "hyb": runs("hybrid_sem", "default"),
      "nm": runs("gnn", "no_mask"), "nm_nn": runs("gnn_nonames", "no_mask"),
      "wp": runs("gnn", "with_pairs"), "wp_nn": runs("gnn_nonames", "with_pairs")}
+LLM = {k: J(f"results/{k}_test.json") for k in ("llm", "llm_nonames", "llm_verified", "hybrid_llm")}   # Method 3 (code/run_llm.py)
+LLM_SUM = J("results/llm_summary.json")
 ms = lambda L, f: (float(np.mean([f(r) for r in L])), float(np.std([f(r) for r in L])))
 fmt = lambda t: f"{t[0]:.3f} ± {t[1]:.3f}" if t[1] > 0 else f"{t[0]:.3f}"
 SHORT = {"FK_TARGET_NOT_KEY": "FK target\nnot a key", "PK_FK_SWAPPED": "PK/FK\nswapped", "FK_TYPE_MISMATCH": "FK type\nmismatch",
@@ -66,12 +68,18 @@ def mrow(name, L):
             fmt(g(lambda r: r["per_type"]["FK_WRONG_TARGET"]["f1"])), fmt(g(lambda r: r["fix_correct_given_detected"])),
             f"{g(lambda r: r['seconds'])[0]:.2f}"]
 rows += [mrow("Method 1: rules", [rules]), mrow("Method 2: GNN", R["gnn"]), mrow("Method 2: GNN, names hidden at test", R["gnn_nn"]),
-         mrow("Rules + GNN (wrong-table only)", R["hyb"])]
-tabs["table4_main_results"] = ("Table 4. Main results on the test split (GNN rows: mean ± std over 5 seeds).", rows)
-rows = [["Type"] + ["Rules", "GNN", "Rules + GNN"] + ["Test cases"]]
+         mrow("Rules + GNN (wrong-table only)", R["hyb"]), mrow("Method 3: LLM (Claude Haiku, few-shot)", [LLM["llm"]]),
+         mrow("Method 3: LLM, names hidden", [LLM["llm_nonames"]]), mrow("LLM, structural claims checked by rules", [LLM["llm_verified"]]),
+         mrow("Rules + LLM (wrong-table only)", [LLM["hybrid_llm"]])]
+tabs["table4_main_results"] = ("Table 4. Main results on the test split (GNN rows: mean ± std over 5 seeds; LLM rows: one run of Claude "
+                               "Haiku through Claude Code. Time of the first LLM row = model time for all 1,138 LLM requests, names "
+                               "visible and hidden, 4 at a time; the other LLM rows reuse those stored answers).", rows)
+rows = [["Type"] + ["Rules", "GNN", "Rules + GNN", "LLM", "LLM + rules check", "Rules + LLM"] + ["Test cases"]]
 for t in CORE_TYPES:
     rows.append([t, f"{rules['per_type'][t]['f1']:.3f}", fmt(ms(R['gnn'], lambda r: r['per_type'][t]['f1'])),
-                 fmt(ms(R['hyb'], lambda r: r['per_type'][t]['f1'])), rules["per_type"][t]["support"]])
+                 fmt(ms(R['hyb'], lambda r: r['per_type'][t]['f1'])), f"{LLM['llm']['per_type'][t]['f1']:.3f}",
+                 f"{LLM['llm_verified']['per_type'][t]['f1']:.3f}", f"{LLM['hybrid_llm']['per_type'][t]['f1']:.3f}",
+                 rules["per_type"][t]["support"]])
 tabs["table5_per_type_f1"] = ("Table 5. F1 per error type on the test split.", rows)
 rows = [["Variant", "Names at test", "Diagram acc.", "Detection F1", "FK wrong-table F1"]]
 for lab, a, b in (("Default (names masked in 50% of training)", "gnn", "gnn_nn"), ("A: names never masked in training", "nm", "nm_nn"),
@@ -87,6 +95,26 @@ for lab, k in (("Plain GNN (neither extra)", "plain"), ("+ threshold set on vali
         v = IMP[f"{k} {m}"]
         rows.append([lab, tag] + [f"{v[x][0]:.3f} ± {v[x][1]:.3f}" for x in ("acc", "clean", "det", "wt")])
 tabs["table7_improvements"] = ("Table 7. The two Method 2 improvements, added one at a time (mean ± std over 5 seeds, test split).", rows)
+rows = [["Prompt (style / verbosity)", "Diagram acc.", "Detection F1", "Macro F1 (7 types)", "FK wrong-table F1"]]
+NAMES = {"zero": "zero-shot", "few": "few-shot (3 examples)", "cot": "checklist (chain-of-thought)"}
+for k, v in LLM_SUM["selection_train"].items():
+    st_, vb_ = k.split("/")
+    rows.append([f"{NAMES[st_]} / {vb_}" + (" (chosen)" if [st_, vb_] == LLM_SUM["chosen_prompt"] else "")] +
+                [fmt(v[x]) for x in ("diagram_acc", "detection_f1", "macro_f1", "wrong_table_f1")])
+tabs["table8_llm_prompts"] = (f"Table 8. Method 3 prompt choice on {LLM_SUM['select_n']} TRAIN diagrams (Claude Haiku, mean ± std over "
+                              f"{LLM_SUM['runs']} runs). The prompt with the best detection F1 is used on the test split.", rows)
+N = LLM_SUM.get("strong_n", 100)
+SUB = {"rules": [J(f"results/rules_n{N}_test.json")], "gnn": [J(f"results/gnn_n{N}_s{s}_test.json") for s in SEEDS],
+       "haiku": [J(f"results/llm_cheap_n{N}_test.json")], "sonnet": [J(f"results/llm_strong_n{N}_test.json")],
+       "sonnet_nn": [J(f"results/llm_nonames_strong_n{N}_test.json")]}
+rows = [["Method", "Diagram acc.", "Detection F1", "Macro F1 (7 types)", "FK wrong-table F1"]]
+for lab, k in (("Method 1: rules", "rules"), ("Method 2: GNN (5 seeds)", "gnn"), ("Method 3: LLM, Claude Haiku", "haiku"),
+               ("Method 3: LLM, Claude Sonnet (larger)", "sonnet"), ("Method 3: Claude Sonnet, names hidden", "sonnet_nn")):
+    L_ = SUB[k]
+    rows.append([lab] + [fmt(ms(L_, f_)) for f_ in (lambda r: r["diagram_yes_no_accuracy"], lambda r: r["detection"]["f1"],
+                                                    lambda r: r["macro_f1"], lambda r: r["per_type"]["FK_WRONG_TARGET"]["f1"])])
+tabs["table9_llm_subset"] = (f"Table 9. A smaller and a larger LLM on the same fixed {N}-diagram test subset, with rules and GNN on that "
+                             f"subset ({SUB['rules'][0]['per_type']['FK_WRONG_TARGET']['support']} wrong-table cases, so that column is noisy).", rows)
 with open("paper/tables.md", "w") as f:
     f.write("# Paper tables (generated by code/make_paper_assets.py; do not edit by hand)\n\n")
     for k, (cap, rows) in tabs.items():
@@ -119,7 +147,7 @@ box(ax, 54, 17.5, 13.5, 10, f"{n_all}\ndiagrams", fc="#e3edf9", ec=BLUE, fs=12)
 arrow(ax, (60.75, 33), (60.75, 27.7))
 box(ax, 30, 22.5, 15, 7.5, "1 Rules", ec=BLUE, fs=12)
 box(ax, 30, 12.5, 15, 7.5, "2 GNN", ec=ORANGE, fs=12, bold=True)
-box(ax, 30, 2.5, 15, 7.5, "3 LLM", ec=AQUA, fs=12, dashed=True)
+box(ax, 30, 2.5, 15, 7.5, "3 LLM", ec=AQUA, fs=12)
 for y_ in (26.2, 16.2, 6.2):
     arrow(ax, (54, 22.5), (45.2, y_))
 box(ax, 0, 12, 22, 12, "Report:\nvalid? error?\nfix", fc="#fdf0ea", ec=ORANGE, fs=12)
@@ -170,8 +198,7 @@ yy = np.arange(len(CORE_TYPES))[::-1]; w = 0.26
 series = [("Rules", BLUE, [rules["per_type"][t]["f1"] for t in CORE_TYPES], None),
           ("GNN", ORANGE, [ms(R["gnn"], lambda r, t=t: r["per_type"][t]["f1"])[0] for t in CORE_TYPES],
            [ms(R["gnn"], lambda r, t=t: r["per_type"][t]["f1"])[1] for t in CORE_TYPES]),
-          ("Rules + GNN", AQUA, [ms(R["hyb"], lambda r, t=t: r["per_type"][t]["f1"])[0] for t in CORE_TYPES],
-           [ms(R["hyb"], lambda r, t=t: r["per_type"][t]["f1"])[1] for t in CORE_TYPES])]
+          ("LLM", AQUA, [LLM["llm"]["per_type"][t]["f1"] for t in CORE_TYPES], None)]   # the three methods (hybrid: Table 5)
 for i, (lab, col, vals, err) in enumerate(series):
     ys = yy + (1 - i) * (w + 0.02)
     ax.barh(ys, vals, w, color=col, label=lab, edgecolor="white", linewidth=1)
@@ -185,16 +212,18 @@ fig.savefig("paper/figures/fig3_per_type_f1.png"); plt.close(fig)
 
 # ---------------------------------------------------------------- Fig 4: name reliance
 fig, axs = plt.subplots(1, 2, figsize=(6.5, 4.4), sharey=True); fig.subplots_adjust(wspace=0.08, bottom=0.2)
-V = [("Default", "gnn", "gnn_nn"), ("No\nmasking", "nm", "nm_nn"), ("Pair\nloss", "wp", "wp_nn")]
+V = [("GNN", "gnn", "gnn_nn"), ("GNN\nabl. A", "nm", "nm_nn"), ("GNN\nabl. B", "wp", "wp_nn"), ("LLM", "llm", "llm_nn")]   # A, B as in Table 6
+R["llm"], R["llm_nn"] = [LLM["llm"]], [LLM["llm_nonames"]]
 for ax, (title, f) in zip(axs, (("Detection F1", lambda r: r["detection"]["f1"]),
                                  ("Wrong-table F1", lambda r: r["per_type"]["FK_WRONG_TARGET"]["f1"]))):
     for j, (lab, a_, b_) in enumerate(V):
         for k_, (key, col, name) in enumerate(((a_, BLUE, "Names visible"), (b_, ORANGE, "Names hidden"))):
             m_, sd = ms(R[key], f); xx = j + (k_ - 0.5) * 0.38
             ax.bar(xx, m_, 0.36, color=col, edgecolor="white", linewidth=1, label=name if j == 0 else None)
-            ax.errorbar(xx, m_, yerr=sd, fmt="none", ecolor=INK2, elinewidth=1, capsize=2)
-            ax.text(xx, m_ + sd + 0.02, f"{m_:.2f}", ha="center", fontsize=10)
-    ax.set_xticks(range(3)); ax.set_xticklabels([v[0] for v in V], fontsize=12)
+            if sd: ax.errorbar(xx, m_, yerr=sd, fmt="none", ecolor=INK2, elinewidth=1, capsize=2)
+            ax.text(xx, m_ + sd + 0.02 + (0.05 if k_ == 0 and abs(m_ - ms(R[b_], f)[0]) < 0.08 else 0), f"{m_:.2f}",
+                    ha="center", fontsize=9)        # lift the left label when both bars are about the same height
+    ax.set_xticks(range(len(V))); ax.set_xticklabels([v[0] for v in V], fontsize=11)
     ax.set_title(title, loc="left", fontweight="bold"); ax.set_ylim(0, 1.18); ax.set_yticks([0, .25, .5, .75, 1]); hgrid(ax)
 axs[0].set_ylabel("F1 on the test split")
 h_, l_ = axs[0].get_legend_handles_labels()
@@ -205,7 +234,7 @@ fig.savefig("paper/figures/fig4_name_reliance.png"); plt.close(fig)
 fig, ax = plt.subplots(figsize=(6.5, 4.4))
 sev = ["0", "1", "2", "3"]
 def curve(L): return [float(np.mean([r["diagram_acc_by_severity"][s_] for r in L])) for s_ in sev]
-for lab, col, y_, mk in (("Rules", BLUE, curve([rules]), "o"), ("GNN", ORANGE, curve(R["gnn"]), "s"), ("Rules + GNN", AQUA, curve(R["hyb"]), "^")):
+for lab, col, y_, mk in (("Rules", BLUE, curve([rules]), "o"), ("GNN", ORANGE, curve(R["gnn"]), "s"), ("LLM", AQUA, curve([LLM["llm"]]), "^")):
     ax.plot(range(4), y_, color=col, marker=mk, ms=9, lw=2.4, mec="white", mew=1.2, label=lab)
 ax.set_xticks(range(4)); ax.set_xticklabels(["0\n(clean)", "1", "2", "3"]); ax.set_xlim(-0.25, 3.25)
 ax.set_xlabel("Errors injected in the diagram"); ax.set_ylabel("Diagram YES/NO accuracy")

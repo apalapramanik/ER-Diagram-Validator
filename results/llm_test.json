@@ -1,0 +1,92 @@
+{
+ "method": "llm",
+ "split": "test",
+ "diagrams": 569,
+ "seconds": 7571.81,
+ "diagram_yes_no_accuracy": 0.9859,
+ "diagram_acc_by_severity": {
+  "0": 0.99,
+  "1": 0.964,
+  "2": 1.0,
+  "3": 1.0
+ },
+ "fix_correct_given_detected": 0.9806,
+ "macro_f1": 0.9568,
+ "detection": {
+  "precision": 0.9989,
+  "recall": 0.9636,
+  "f1": 0.981
+ },
+ "per_type": {
+  "FK_TARGET_NOT_KEY": {
+   "precision": 0.94,
+   "recall": 0.987,
+   "f1": 0.963,
+   "support": 158
+  },
+  "PK_FK_SWAPPED": {
+   "precision": 0.938,
+   "recall": 0.938,
+   "f1": 0.938,
+   "support": 48
+  },
+  "FK_TYPE_MISMATCH": {
+   "precision": 0.995,
+   "recall": 0.958,
+   "f1": 0.976,
+   "support": 190
+  },
+  "FK_WRONG_TARGET": {
+   "precision": 0.979,
+   "recall": 0.979,
+   "f1": 0.979,
+   "support": 97
+  },
+  "PK_MISSING": {
+   "precision": 1.0,
+   "recall": 0.951,
+   "f1": 0.975,
+   "support": 263
+  },
+  "MN_NO_JUNCTION": {
+   "precision": 0.979,
+   "recall": 0.797,
+   "f1": 0.879,
+   "support": 118
+  },
+  "CARDINALITY_DATA_MISMATCH": {
+   "precision": 0.989,
+   "recall": 0.989,
+   "f1": 0.989,
+   "support": 88
+  }
+ },
+ "detection_recall_by_severity": {
+  "1": 0.968,
+  "2": 0.983,
+  "3": 0.936
+ },
+ "sample": null,
+ "llm": {
+  "backend": "claude-cli",
+  "model": "haiku",
+  "reasoning": "off",
+  "style": "few",
+  "verbosity": "medium",
+  "rows": 20,
+  "temperature": 0.0,
+  "run": 0
+ },
+ "llm_stats": {
+  "calls": 1074,
+  "cache_hits": 1138,
+  "input_tokens": 6635044,
+  "output_tokens": 1468169,
+  "api_seconds": 7571.8102440834045,
+  "unanswered": 0,
+  "bad_answers": 0,
+  "truncated": 0
+ },
+ "verify": null,
+ "prior_driven_share": 0.059
+}

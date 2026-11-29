@@ -13,6 +13,7 @@ Setup: see `../README.md`. Parameters of every script: `../README.md` section 6.
 | `evaluate.py` | scores any method with the same metrics | `data/dataset/`, `models/` | `results/*.json`, printed table |
 | `run_ablations.py` | final experiment: default GNN and two ablations, 5 seeds each | | `models/`, `results/` |
 | `run_improvements.py` | compares the GNN with and without its two improvements | | `models/`, `results/` |
+| `run_llm.py` | Method 3 experiments: cost estimate, prompt choice on train, test run, stronger model on a subset | `data/dataset/`, API | `results/llm_*`, `results/llm_cache.jsonl`, `results/llm_summary.json` |
 | `make_paper_assets.py` | builds the paper tables and figures from the results | `results/`, `models/*_history.json` | `paper/` |
 
 ## Package `erval/` (the reusable parts)
@@ -21,11 +22,16 @@ Setup: see `../README.md`. Parameters of every script: `../README.md` section 6.
 | `model.py` | ER JSON format and small helpers |
 | `rules.py` | Method 1: rule-based checker |
 | `gnn.py` | Method 2: graph neural network (graph building, model, prediction) |
-| `llm_method.py` | Method 3: stub for the group to implement (same input and output as the others) |
+| `llm_method.py` | Method 3: LLM prompting (diagram to text, answer form, name-blind check, rule-verified hybrid, answer cache) |
 | `mutate.py` | error injection (the 7 core types and 2 extras) with ground-truth labels |
 | `output.py` | the one report format every method returns |
 | `importers/` | SQL/SQLite (`sql.py`) and PlantUML/Mermaid (`text.py`) readers, `load_any` picks by file extension |
 
-## Adding Method 3 (LLM)
-Implement `validate(diagram)` in `erval/llm_method.py` so it returns the standard report (see `output.py`), then run
-`./.venv/bin/python code/evaluate.py --methods llm`. Design notes: `../docs/METHODS.md`.
+## Method 3 (LLM)
+`erval/llm_method.py` has `validate(diagram)` (plain LLM), `validate_nonames` (names hidden) and `validate_verified`
+(LLM proposes, rules verify structural claims). By default it uses free open models on the National Research Platform (NRP, OpenAI-compatible API; key in
+`NRP_API_KEY` from https://nrp.ai/llmtoken); `--llm-backend anthropic` uses Claude (`ANTHROPIC_API_KEY`); `claude-cli` and `codex-cli` call the Claude Code / Codex
+command-line tool on this computer with its own login (no key). Standard
+library only. Every answer is cached in `results/llm_cache.jsonl`, so `--llm-offline` re-scores without the API.
+Quick check: `./.venv/bin/python code/evaluate.py --methods llm --sample 20`. Full plan: `code/run_llm.py --estimate`, then
+`code/run_llm.py`. Design and status: `../docs/METHODS.md`.
