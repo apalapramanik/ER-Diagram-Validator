@@ -2,7 +2,7 @@
 
 CSCE 811 final project (Defense line). Given an ER diagram, the program checks **each relationship** and reports whether its
 primary key / foreign key is defined correctly, which kind of error it is, and a suggested fix. Three methods are compared:
-(1) hand-written rules, (2) a graph neural network, (3) LLM prompting (Claude Haiku via Claude Code; NRP open models and the Anthropic API are also supported).
+(1) hand-written rules, (2) a graph neural network, (3) LLM prompting (Claude Haiku via Claude Code; NRP open models and the Anthropic API are also supported). All three return the same report and are scored by the same code on the same test diagrams.
 
 ## Folder map (every folder has its own README; run every command from this folder, the project root)
 | Folder | What is in it |
@@ -15,7 +15,7 @@ primary key / foreign key is defined correctly, which kind of error it is, and a
 | `docs/` | project specification, dataset notes, methods and results, decisions log |
 | `references/` | the assignment, the grading rubric and the four papers |
 
-Start with `docs/README.md` for what to read first.
+Start with `docs/README.md` for what to read first, and `docs/RESULTS_REPORT.md` for the combined results of the three methods.
 
 ## 1. Setup (once)
 ```
@@ -51,11 +51,11 @@ A relationship is a foreign key: `from.from_attr` references `to.to_attr`. Cardi
                       "fix": "change Order.customer_id to int"}, ... ] }
 ```
 Error types: `FK_TARGET_NOT_KEY`, `PK_MISSING`, `PK_FK_SWAPPED`, `FK_TYPE_MISMATCH`, `FK_WRONG_TARGET`, `MN_NO_JUNCTION`,
-`CARDINALITY_DATA_MISMATCH` (definitions in `PROJECT_SPEC.md`).
+`CARDINALITY_DATA_MISMATCH` (definitions in `docs/PROJECT_SPEC.md`).
 
 ## 5. Full pipeline (needs the raw data, about 1.7 GB, not included)
 Download Spider (https://yale-lily.github.io/spider) and the Chinook / Northwind / Sakila SQLite files into `data/raw/`
-(exact sources in `DATASET.md`). A ready-made benchmark is in `data/dataset/`, so steps 1 and 2 can be skipped.
+(exact sources in `docs/DATASET.md`). A ready-made benchmark is in `data/dataset/`, so steps 1 and 2 can be skipped.
 ```
 ./.venv/bin/python code/build_clean.py                  # raw SQLite -> data/clean
 ./.venv/bin/python code/build_dataset.py                # data/clean -> data/dataset (labeled benchmark)
@@ -68,6 +68,7 @@ export NRP_API_KEY=...                                  # Method 3 only: persona
 ./.venv/bin/python code/run_llm.py --estimate          # Method 3: requests and tokens of the plan, no API calls
 ./.venv/bin/python code/run_llm.py                     # Method 3: pick prompt on train, run test, stronger model on a subset
 ./.venv/bin/python code/make_paper_assets.py            # tables and figures for the paper (training curves need models/*_history.json)
+./.venv/bin/python code/make_combined_report.py         # docs/RESULTS_REPORT.md: all three methods on the same test diagrams
 ```
 
 ## 6. Parameters
@@ -93,6 +94,7 @@ export NRP_API_KEY=...                                  # Method 3 only: persona
 | | `--split`, `--gnn`, `--tag` | test, `models/gnn.pt`, none | which split, which model file, result file suffix |
 | | `hybrid_llm` | | rules first; the LLM may only add wrong-table errors (from the stored LLM answers) |
 | | `--sample`, `--sample-seed` | 0 (all), 0 | score only a fixed random subset of this many diagrams |
+| | `--rows` | 0 (as stored, up to 50) | rules/GNN only: keep at most this many sample rows per table; 20 gives them the same data as the LLM prompt |
 | | `--llm-backend` | nrp | `nrp` (open models on NRP, key `NRP_API_KEY`), `anthropic` (key `ANTHROPIC_API_KEY`), `claude-cli` / `codex-cli` (the Claude Code / Codex tool on this computer, its own login, no key; command line overridable with `ERVAL_CLI_CMD`) |
 | | `--llm-model` | `qwen3` | which LLM (Method 3); NRP ids: `qwen3`, `gpt-oss`, `gemma`, `glm-5`, `kimi`, ... |
 | | `--llm-reasoning` | off | `off` = answer directly; `low` / `default` = let the model think first (slower) |
@@ -108,16 +110,41 @@ export NRP_API_KEY=...                                  # Method 3 only: persona
 | | `--workers`, `--strong-workers` | 8, 2 | parallel requests (NRP fair use allows 2 for `glm-5` and `kimi`) |
 | | `--select-n`, `--strong-n`, `--runs` | 60, 100, 3 | train diagrams for prompt choice, test subset for the strong model, repeats per prompt |
 
-## 7. Results (test split; GNN = mean over 5 seeds; LLM = one run)
-| Method | Diagram YES/NO acc. | Detection F1 | FK wrong-table F1 |
-|---|---|---|---|
-| Rules | 0.965 | 0.963 | 0.552 |
-| GNN (default: extra evidence + validation threshold) | 0.992 | 0.985 | 0.901 |
-| Rules + GNN (wrong-table only) | 0.992 | 0.986 | 0.901 |
-| LLM (Claude Haiku, few-shot; one run) | 0.986 | 0.981 | 0.979 |
-| **Rules + LLM (wrong-table only)** | **0.995** | **0.994** | **0.984** |
+## 7. Results
+All three methods are scored on the **same 569 test diagrams** (databases never seen in training), with the same code (`code/evaluate.py`),
+the same ground-truth labels and the same output format. GNN = mean over 5 training seeds; rules and LLM = one deterministic run.
+Full report with every table, the equal-input check and the limits: **`docs/RESULTS_REPORT.md`**.
 
-Errors are injected by us (synthetic), and clean diagrams were selected to pass the rules, which flatters the rules on
-structural errors. With table and column names hidden, wrong-table F1 drops to 0.43 (GNN) and 0.59 (LLM): both lean on names. Details, ablations, training curves, diagnosis, improvements and the LLM experiments: `METHODS.md`; caveats: `DATASET.md`. Training is repeatable (single thread, fixed seeds).
+| Method | Diagram YES/NO acc. | Clean-diagram acc. | Detection F1 | FK wrong-table F1 | Names hidden: detection F1 / wrong-table F1 |
+|---|---|---|---|---|---|
+| 1. Rules | 0.965 | 1.000 | 0.963 | 0.552 | n/a (rules ignore names) |
+| 2. GNN (default: extra evidence + validation threshold) | 0.992 | 0.979 | 0.985 | 0.901 | 0.929 / 0.433 |
+| Rules + GNN (wrong-table only) | 0.992 | 0.983 | 0.986 | 0.901 | |
+| 3. LLM (Claude Haiku, few-shot, 20 sample rows) | 0.986 | 0.990 | 0.981 | 0.979 | 0.951 / 0.593 |
+| LLM, structural claims checked by rules | 0.986 | 0.990 | 0.981 | 0.979 | |
+| **Rules + LLM (wrong-table only)** | **0.995** | 0.990 | **0.994** | **0.984** | |
+
+On a fixed 100-diagram subset a larger LLM (Claude Sonnet) reaches detection F1 0.987 (Haiku 0.971); that subset has only 15 wrong-table cases, so
+differences of one or two diagrams are noise. Giving rules and GNN the same 20 sample rows as the LLM changes nothing (wrong-table F1 0.901 to 0.899).
+
+**What to take from it**
+- Rules are exact on the structural errors but blind to a foreign key that points at the wrong table (F1 0.55).
+- The GNN learns that from names and values (0.90); the LLM does best (0.98) but is slow: about 2 hours for the test set against about 1 second for the GNN.
+- With names hidden both learned methods lose most of their wrong-table skill (0.43 GNN, 0.59 LLM): they lean on names.
+- Rules first, then the LLM for the wrong-table case, is the best combination.
+- Caveats: the errors are injected by us (synthetic); clean diagrams were selected to pass the rules, which flatters the rules; wrong-table has about 100 test cases, so that column is noisy.
+
+### Figures (`paper/figures/`, no captions on purpose; they are written in the report)
+| | |
+|---|---|
+| ![pipeline](paper/figures/fig1_pipeline.png) | ![GNN](paper/figures/fig2_gnn.png) |
+| Pipeline: real databases to the benchmark, three methods, one report | Method 2: diagram to graph, message passing, per-relationship verdict |
+| ![F1 per error type](paper/figures/fig3_per_type_f1.png) | ![names visible vs hidden](paper/figures/fig4_name_reliance.png) |
+| F1 per error type: rules, GNN, LLM | Reliance on names: visible vs hidden, GNN variants and LLM |
+| ![accuracy by severity](paper/figures/fig5_by_severity.png) | ![training curves](paper/figures/fig6_training_curves.png) |
+| Diagram accuracy by number of injected errors (0 = clean) | GNN training and validation loss and accuracy per epoch |
+
+Details, ablations, training curves, diagnosis, improvements and the LLM experiments: `docs/METHODS.md`; dataset caveats: `docs/DATASET.md`.
+Training is repeatable (single thread, fixed seeds). Re-create the report and figures with `code/make_combined_report.py` and `code/make_paper_assets.py`.
 
 Not shipped in the submission zip: `data/raw`, `data/clean`, `.venv`.

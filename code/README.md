@@ -10,7 +10,7 @@ Setup: see `../README.md`. Parameters of every script: `../README.md` section 6.
 | `build_clean.py` | converts raw SQLite databases to ER JSON; keeps those that pass the rules as clean bases | `data/raw/` | `data/clean/` |
 | `build_dataset.py` | injects labeled errors, splits train/test by database | `data/clean/` | `data/dataset/` |
 | `train_gnn.py` | trains Method 2 (GNN) | `data/dataset/` | `models/*.pt`, config, history |
-| `evaluate.py` | scores any method with the same metrics | `data/dataset/`, `models/` | `results/*.json`, printed table |
+| `evaluate.py` | scores any of the three methods (and hybrids) with the same metrics; `--sample` for a fixed subset, `--rows` to equalise the sample rows | `data/dataset/`, `models/` | `results/*.json`, printed table |
 | `run_ablations.py` | final experiment: default GNN and two ablations, 5 seeds each | | `models/`, `results/` |
 | `run_improvements.py` | compares the GNN with and without its two improvements | | `models/`, `results/` |
 | `run_llm.py` | Method 3 experiments: cost estimate, prompt choice on train, test run, stronger model on a subset | `data/dataset/`, API | `results/llm_*`, `results/llm_cache.jsonl`, `results/llm_summary.json` |
@@ -29,6 +29,7 @@ Setup: see `../README.md`. Parameters of every script: `../README.md` section 6.
 | `importers/` | SQL/SQLite (`sql.py`) and PlantUML/Mermaid (`text.py`) readers, `load_any` picks by file extension |
 
 ## Method 3 (LLM)
+The third method of the comparison. Its results sit next to the other two in `../docs/RESULTS_REPORT.md` and the paper tables 4, 5, 8 and 9.
 `erval/llm_method.py` has `validate(diagram)` (plain LLM), `validate_nonames` (names hidden) and `validate_verified`
 (LLM proposes, rules verify structural claims). By default it uses free open models on the National Research Platform (NRP, OpenAI-compatible API; key in
 `NRP_API_KEY` from https://nrp.ai/llmtoken); `--llm-backend anthropic` uses Claude (`ANTHROPIC_API_KEY`); `claude-cli` and `codex-cli` call the Claude Code / Codex

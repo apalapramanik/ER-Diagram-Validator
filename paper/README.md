@@ -8,15 +8,17 @@ at full column width.
 |---|---|---|
 | `fig1_pipeline.png` | from real databases to the benchmark, the three methods and the report | Method or Data |
 | `fig2_gnn.png` | the GNN: diagram to graph, passing messages, judging each relationship | Method |
-| `fig3_per_type_f1.png` | F1 per error type for rules, GNN and rules + GNN (error bars = std over 5 seeds) | Results |
-| `fig4_name_reliance.png` | how much each variant relies on names (names visible vs hidden) | Results |
-| `fig5_by_severity.png` | diagram accuracy by number of injected errors (0 = clean) | Results |
+| `fig3_per_type_f1.png` | F1 per error type for rules, GNN and LLM (error bars = std over 5 seeds for the GNN) | Results |
+| `fig4_name_reliance.png` | how much the GNN variants and the LLM rely on names (names visible vs hidden) | Results |
+| `fig5_by_severity.png` | diagram accuracy by number of injected errors (0 = clean) for rules, GNN and LLM | Results |
 | `fig6_training_curves.png` | training and validation loss and accuracy per epoch | Results or Method |
 
 The paper needs at least 3 figures in Results (2.5 to 3 pages with at least 2 tables).
 
 ## Tables (`tables.md`, CSV copies in `tables/`)
 1 sources and clean bases; 2 benchmark composition; 3 the 7 error types with counts; 4 main results; 5 F1 per error type;
-6 ablations; 7 the two Method 2 improvements added one at a time. Tables 4 to 7 are the Results tables.
+6 ablations; 7 the two Method 2 improvements added one at a time; 8 Method 3 prompt choice on train diagrams; 9 a smaller and a larger LLM on the same
+100-diagram test subset. Tables 4 to 9 are the Results tables. All three methods are in tables 4, 5 and 9.
+The same numbers in one readable report: `../docs/RESULTS_REPORT.md`.
 
 `final-paper-template.docx` is the report template.

@@ -16,5 +16,9 @@ settings and `llm_stats` (API calls, tokens, unanswered relationships); its `sec
 5 default GNN models on the same 100-diagram subset. `llm_run.log` = output of the full `run_llm.py` run.
 `llm_cache.jsonl` keeps every LLM answer (one per line) so runs can be re-scored without the API; `llm_summary.json` collects them.
 
+`gnn_nonames_n100_s<seed>_test.json` = the same models with names hidden on that subset. `*_r20_test.json` = rules / GNN re-scored with at most 20 sample
+rows per table (`--rows 20`), the same data the LLM prompt shows.
+
 Summaries over seeds: `ablation_summary.json` (made by `run_ablations.py`) and `improvement_summary.json` (`run_improvements.py`).
+The combined report `../docs/RESULTS_REPORT.md` (all three methods on the same test diagrams) is built from these files by `code/make_combined_report.py`.
 Paper tables and figures are built from these files by `code/make_paper_assets.py`; nothing in `paper/` is typed by hand.
