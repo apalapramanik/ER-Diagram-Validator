@@ -8,4 +8,4 @@
 
 `dataset/manifest.jsonl` has one line per diagram: `id, split, source, base, severity (number of injected errors, 0 = clean),
 labels, n_relationships, rel_labels` (ground truth: relationship name to error type; relationships not listed are correct).
-Benchmark: 1000 diagrams, 431 train and 569 test, split by database. Details, licenses and caveats: `../docs/DATASET.md`.
+Benchmark: 1000 diagrams, 431 train and 569 test, split by database. Details and caveats: `../docs/DATASET.md`.
