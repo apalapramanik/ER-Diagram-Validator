@@ -14,8 +14,19 @@ foreign key is defined correctly, which kind of error it is, and a suggested fix
   (431 train, 569 test).
 - **Three methods, one scorer.** (1) hand-written **rules**, (2) a **graph neural network**, (3) **LLM prompting**. All return the same report and are
   scored on the same test diagrams.
-- **Main finding.** Rules are exact on structural errors but miss a foreign key pointing at the wrong table (F1 0.55). The GNN (0.90) and LLM (0.98) catch it
-  by reading names and values, and rules first plus the LLM for that one case is best (diagram accuracy 0.995). Both learned methods lean on names (see Results).
+- **Results at a glance** (569 test diagrams, same scorer for all; GNN = mean of 5 seeds; details in section 7 and `docs/RESULTS_REPORT.md`):
+
+  | Method | Diagram YES/NO acc. | Detection F1 | Wrong-table F1 | Time, 569 diagrams |
+  |---|---|---|---|---|
+  | 1. Rules | 0.965 | 0.963 | 0.552 | under 1 s |
+  | 2. GNN | 0.992 | 0.985 | 0.901 | about 1 s |
+  | 3. LLM (Haiku, few-shot) | 0.986 | 0.981 | 0.979 | about 2 hours |
+  | **Rules + LLM** | **0.995** | **0.994** | **0.984** | |
+
+  - Rules are exact on structural errors but miss a foreign key pointing at the wrong table. The GNN and the LLM catch it by reading names and values.
+  - Rules first, then the LLM for that one case, is the best combination.
+  - With table and column names hidden, wrong-table F1 falls to 0.43 (GNN) and 0.59 (LLM): both learned methods lean on names.
+  - Caveats: the errors are injected by us, and clean diagrams were chosen to pass the rules, which flatters the rules.
 
 ## Tech stack
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
