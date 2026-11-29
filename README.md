@@ -134,15 +134,31 @@ differences of one or two diagrams are noise. Giving rules and GNN the same 20 s
 - Rules first, then the LLM for the wrong-table case, is the best combination.
 - Caveats: the errors are injected by us (synthetic); clean diagrams were selected to pass the rules, which flatters the rules; wrong-table has about 100 test cases, so that column is noisy.
 
-### Figures (`paper/figures/`, no captions on purpose; they are written in the report)
-| | |
-|---|---|
-| ![pipeline](paper/figures/fig1_pipeline.png) | ![GNN](paper/figures/fig2_gnn.png) |
-| Pipeline: real databases to the benchmark, three methods, one report | Method 2: diagram to graph, message passing, per-relationship verdict |
-| ![F1 per error type](paper/figures/fig3_per_type_f1.png) | ![names visible vs hidden](paper/figures/fig4_name_reliance.png) |
-| F1 per error type: rules, GNN, LLM | Reliance on names: visible vs hidden, GNN variants and LLM |
-| ![accuracy by severity](paper/figures/fig5_by_severity.png) | ![training curves](paper/figures/fig6_training_curves.png) |
-| Diagram accuracy by number of injected errors (0 = clean) | GNN training and validation loss and accuracy per epoch |
+### Figures (`paper/figures/`; no captions on purpose, they are written in the report)
+
+**Pipeline:** real databases to the benchmark, the three methods, one report.
+
+<img src="paper/figures/fig1_pipeline.png" width="560" alt="Pipeline">
+
+**Method 2 (GNN):** diagram to graph, message passing, a verdict for each relationship.
+
+<img src="paper/figures/fig2_gnn.png" width="560" alt="GNN">
+
+**F1 per error type** for rules, GNN and LLM. Rules fail on wrong-table errors; the LLM is best there.
+
+<img src="paper/figures/fig3_per_type_f1.png" width="560" alt="F1 per error type">
+
+**Reliance on names:** names visible vs hidden, for the GNN variants and the LLM.
+
+<img src="paper/figures/fig4_name_reliance.png" width="560" alt="Names visible vs hidden">
+
+**Diagram accuracy by number of injected errors** (0 = clean diagram).
+
+<img src="paper/figures/fig5_by_severity.png" width="560" alt="Accuracy by severity">
+
+**GNN training and validation** loss and accuracy per epoch.
+
+<img src="paper/figures/fig6_training_curves.png" width="560" alt="Training curves">
 
 Details, ablations, training curves, diagnosis, improvements and the LLM experiments: `docs/METHODS.md`; dataset caveats: `docs/DATASET.md`.
 Training is repeatable (single thread, fixed seeds). Re-create the report and figures with `code/make_combined_report.py` and `code/make_paper_assets.py`.
