@@ -18,6 +18,8 @@ ap.add_argument("--gnn", default="models/gnn.pt")
 ap.add_argument("--tag", default="", help="suffix for result file names")
 ap.add_argument("--sample", type=int, default=0, help="score only this many diagrams, a fixed random subset (0 = all)")
 ap.add_argument("--sample-seed", type=int, default=0, help="random seed that picks the subset")
+ap.add_argument("--rows", type=int, default=0, help="rules/GNN only: keep at most this many sample rows per table (0 = as stored, up to 50). "
+                "Use 20 to give them the same data as the LLM prompt; LLM methods ignore it (they have --llm-rows)")
 # Method 3 (LLM) settings, passed to code/erval/llm_method.py (see CFG there)
 ap.add_argument("--llm-backend", default="nrp", choices=["nrp", "anthropic", "claude-cli", "codex-cli"],
                 help="nrp = open models on NRP; claude-cli / codex-cli = the Claude Code / Codex tool on this computer")
@@ -74,6 +76,15 @@ def make(method):
     raise SystemExit(f"unknown method {method}")
 
 
+def cap_rows(d, n):
+    """Keep at most n sample rows per table and mark the cut tables as truncated (so the orphan check skips them)."""
+    cut = set(d.get("data_truncated", []))
+    for t, R in d.get("data", {}).items():
+        if len(R) > n:
+            d["data"][t] = R[:n]; cut.add(t)
+    d["data_truncated"] = sorted(cut)
+
+
 def prf(tp, fp, fn):
     p = tp / (tp + fp) if tp + fp else 0.0
     r = tp / (tp + fn) if tp + fn else 0.0
@@ -95,6 +106,8 @@ for method in a.methods:
     t0 = time.time(); flips = n_rels = 0
     for m in man:
         d = M.load(f"data/dataset/{m['split']}/{m['id']}.json")
+        if a.rows and not method.startswith(("llm", "hybrid_llm")):
+            cap_rows(d, a.rows)
         rep = predict(d)
         for r in rep["relationships"]:
             n_rels += 1; flips += bool(r.get("prior_driven"))
