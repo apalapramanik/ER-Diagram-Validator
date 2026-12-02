@@ -19,6 +19,8 @@ settings and `llm_stats` (API calls, tokens, unanswered relationships); its `sec
 `gnn_nonames_n100_s<seed>_test.json` = the same models with names hidden on that subset. `*_r20_test.json` = rules / GNN re-scored with at most 20 sample
 rows per table (`--rows 20`), the same data the LLM prompt shows.
 
+`complexity.json` (from `code/measure_complexity.py`) = time and computational complexity: sizes and timings of every test diagram (`per_diagram`), medians, fitted log-log exponents (`fits`), GNN parameters and FLOPs, LLM tokens and seconds, training time.
+
 Summaries over seeds: `ablation_summary.json` (made by `run_ablations.py`) and `improvement_summary.json` (`run_improvements.py`).
 The combined report `../docs/RESULTS_REPORT.md` (all three methods on the same test diagrams) is built from these files by `code/make_combined_report.py`.
 Paper tables and figures are built from these files by `code/make_paper_assets.py`; nothing in `paper/` is typed by hand.

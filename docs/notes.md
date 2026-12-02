@@ -198,3 +198,11 @@
 | Paper assets | Tables 4-5 gain LLM rows/columns; new Table 8 (prompt choice) and Table 9 (models on the subset); Figures 3-5 now compare rules, GNN and LLM. Figures regenerated on the Mac (Times New Roman). |
 | Recommendation for the paper | Rules + LLM for accuracy; GNN when speed/offline matters (0.992 acc in ~1 s, no model service). |
 | Remaining TODO | poster (6+ slides), paper text, toy-data zip subset, glossary class flags, image route (later); optional: NRP open-model run once the NRP key exists. |
+
+## 2026-12-02: paper written, figures and tables reformatted, complexity measured
+- Paper written in the provided template: `paper/final-paper.docx` (+ `.pdf` exported from Word): 7 pages of text plus references, 7 figures, 3 tables, 1 prompt listing. Text uses present perfect passive; every reference to a figure, table or listing is written "In Fig. X, we show/report ...", never "Fig. X shows".
+- Formatting decisions: all scores in percent with 2 decimals (paper, figures, `paper/tables.md`, README, `docs/RESULTS_REPORT.md`; older internal docs such as `docs/METHODS.md` still use decimals); Title Case in headings, table headers, legends and figure text; figures drawn at the printed size with large fonts.
+- New figures: pipeline and GNN redrawn (no overlaps); per-type F1 given more spacing; figure files renumbered (fig4 = accuracy by severity, fig5 = names visible vs hidden, fig7 = time vs size).
+- LLM prompt structure is included in the paper (Listing 1: system prompt, solved examples, diagram to check, answer form).
+- Time and computational complexity: `code/measure_complexity.py` -> `results/complexity.json` (asymptotics in the paper; measured: rules 0.023 ms, GNN 0.474 ms and 2.10 MFLOPs, LLM 5.01 s per diagram; log-log exponents 0.91, 0.96 and 0.25).
+- Open: scorer counts a few more relationships per type than the manifest (190 vs 189, 263 vs 262, 118 vs 115); the paper uses the manifest counts. Author affiliation and e-mails in the paper still need to be confirmed.

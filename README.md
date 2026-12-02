@@ -16,16 +16,16 @@ foreign key is defined correctly, which kind of error it is, and a suggested fix
   scored on the same test diagrams.
 - **Results at a glance** (569 test diagrams, same scorer for all; GNN = mean of 5 seeds; details in section 7 and `docs/RESULTS_REPORT.md`):
 
-  | Method | Diagram YES/NO acc. | Detection F1 | Wrong-table F1 | Time, 569 diagrams |
+  | Method | Diagram YES/NO Acc. (%) | Detection F1 (%) | Wrong-Table F1 (%) | Median Time per Diagram |
   |---|---|---|---|---|
-  | 1. Rules | 0.965 | 0.963 | 0.552 | under 1 s |
-  | 2. GNN | 0.992 | 0.985 | 0.901 | about 1 s |
-  | 3. LLM (Haiku, few-shot) | 0.986 | 0.981 | 0.979 | about 2 hours |
-  | **Rules + LLM** | **0.995** | **0.994** | **0.984** | |
+  | 1. Rules | 96.49 | 96.34 | 55.20 | 0.02 ms |
+  | 2. GNN | 99.16 | 98.51 | 90.08 | 0.47 ms |
+  | 3. LLM (Haiku, few-shot) | 98.59 | 98.10 | 97.90 | 5.01 s |
+  | **Rules + LLM** | **99.47** | **99.43** | **98.40** | |
 
   - Rules are exact on structural errors but miss a foreign key pointing at the wrong table. The GNN and the LLM catch it by reading names and values.
   - Rules first, then the LLM for that one case, is the best combination.
-  - With table and column names hidden, wrong-table F1 falls to 0.43 (GNN) and 0.59 (LLM): both learned methods lean on names.
+  - With table and column names hidden, wrong-table F1 falls to 43.32% (GNN) and 59.30% (LLM): both learned methods lean on names (wrong-table F1 43.32% for the GNN and 59.30% for the LLM).
   - Caveats: the errors are injected by us, and clean diagrams were chosen to pass the rules, which flatters the rules.
 
 ## Tech stack
@@ -60,11 +60,13 @@ foreign key is defined correctly, which kind of error it is, and a suggested fix
 | `data/` | `toy/` small examples, `dataset/` the labeled benchmark, `clean/` converted real schemas, `raw/` downloaded databases |
 | `models/` | trained GNNs (30 models, with configs and training curves) |
 | `results/` | metrics of every evaluation run (JSON) |
-| `paper/` | tables, figures and the paper template for the report |
+| `paper/` | the report (`final-paper.docx`, `final-paper.pdf`), its tables and figures, and the template |
+| `presentation/` | the slides (`ER_Validator_Slides.pptx`) and the script that builds them from the results |
+| `tests/` | unit and smoke tests (`PYTHONPATH=code ./.venv/bin/python -m unittest discover -s tests`) |
 | `docs/` | project specification, dataset notes, methods and results, decisions log |
 | `references/` | the assignment, the grading rubric and the four papers |
 
-Start with `docs/README.md` for what to read first, and `docs/RESULTS_REPORT.md` for the combined results of the three methods.
+Start with `docs/README.md` for what to read first, `docs/RESULTS_REPORT.md` for the combined results of the three methods, and `docs/REQUIREMENTS_CHECKLIST.md` for the check against the assignment and the grading rubric.
 
 ## 1. Setup (once)
 ```
@@ -78,6 +80,13 @@ python3 -m venv .venv
 ./.venv/bin/python code/run_demo.py                      # break the toy diagram in each way, see what is detected
 ```
 Toy data in `data/toy/`: the same small shop diagram as `shop.json`, `shop.sql`, `shop.puml`, `shop.mmd`.
+
+Run the tests (13 tests, about 1 second; extra tools for tests, linting and slides: `./.venv/bin/pip install -r requirements-dev.txt`):
+```
+PYTHONPATH=code ./.venv/bin/python -m unittest discover -s tests
+./.venv/bin/python -m pyflakes code tests
+```
+Submission zip (slides, code, README, a toy benchmark of 20 diagrams, the default GNN): `./.venv/bin/python code/make_submission_zip.py`.
 
 ## 3. Input
 A diagram as text, converted to the standard **ER JSON** (`code/erval/model.py`). `code/convert.py` accepts `.json`, `.sql` (DDL),
@@ -118,6 +127,7 @@ export NRP_API_KEY=...                                  # Method 3 only: persona
 ./.venv/bin/python code/run_llm.py                     # Method 3: pick prompt on train, run test, stronger model on a subset
 ./.venv/bin/python code/make_paper_assets.py            # tables and figures for the paper (training curves need models/*_history.json)
 ./.venv/bin/python code/make_combined_report.py         # docs/RESULTS_REPORT.md: all three methods on the same test diagrams
+PYTHONPATH=code ./.venv/bin/python code/measure_complexity.py   # time and computational complexity -> results/complexity.json (about 1 minute plus a 10-epoch training timing)
 ```
 
 ## 6. Parameters
@@ -153,6 +163,7 @@ export NRP_API_KEY=...                                  # Method 3 only: persona
 | | `--llm-run` | 0 | repeat number (each run is cached separately) |
 | | `--llm-consistency` | off | also run with names hidden; marks relationships whose verdict changes (`prior_driven`) |
 | | `--llm-offline`, `--llm-workers` | off, 8 | answer from the cache only; parallel API requests |
+| `code/measure_complexity.py` | `--repeats`, `--gnn`, `--train-epochs` | 5, `models/default_s0.pt`, 10 | timing repeats per diagram (median), model to time, epochs of the training-time probe (0 = skip) |
 | `code/run_llm.py` | `--estimate` | off | print requests and approximate tokens, no API calls |
 | | `--stage` | all | `select` (prompt choice on train), `test`, `strong`, or `all` |
 | | `--backend`, `--model`, `--strong-model` | nrp, by backend | where models run; main model (full test), larger model (subset). Defaults: nrp `qwen3`/`glm-5`, claude-cli `haiku`/`sonnet`, anthropic `claude-haiku-5-5`/`claude-sonnet-5-5`, codex-cli the tool's default |
@@ -161,49 +172,64 @@ export NRP_API_KEY=...                                  # Method 3 only: persona
 
 ## 7. Results
 All three methods are scored on the **same 569 test diagrams** (databases never seen in training), with the same code (`code/evaluate.py`),
-the same ground-truth labels and the same output format. GNN = mean over 5 training seeds; rules and LLM = one deterministic run.
-Full report with every table, the equal-input check and the limits: **`docs/RESULTS_REPORT.md`**.
+the same ground-truth labels and the same output format. All scores are in percent. GNN = mean over 5 training seeds; rules and LLM = one deterministic run.
+Full report with every table, the equal-input check and the limits: **`docs/RESULTS_REPORT.md`**. The paper is `paper/final-paper.docx` (PDF: `paper/final-paper.pdf`).
 
-| Method | Diagram YES/NO acc. | Clean-diagram acc. | Detection F1 | FK wrong-table F1 | Names hidden: detection F1 / wrong-table F1 |
+| Method | Diagram YES/NO Acc. (%) | Clean-Diagram Acc. (%) | Detection F1 (%) | FK Wrong-Table F1 (%) | Names Hidden: Detection F1 / Wrong-Table F1 (%) |
 |---|---|---|---|---|---|
-| 1. Rules | 0.965 | 1.000 | 0.963 | 0.552 | n/a (rules ignore names) |
-| 2. GNN (default: extra evidence + validation threshold) | 0.992 | 0.979 | 0.985 | 0.901 | 0.929 / 0.433 |
-| Rules + GNN (wrong-table only) | 0.992 | 0.983 | 0.986 | 0.901 | |
-| 3. LLM (Claude Haiku, few-shot, 20 sample rows) | 0.986 | 0.990 | 0.981 | 0.979 | 0.951 / 0.593 |
-| LLM, structural claims checked by rules | 0.986 | 0.990 | 0.981 | 0.979 | |
-| **Rules + LLM (wrong-table only)** | **0.995** | 0.990 | **0.994** | **0.984** | |
+| 1. Rules | 96.49 | 100.00 | 96.34 | 55.20 | n/a (rules ignore names) |
+| 2. GNN (default: extra evidence + validation threshold) | 99.16 | 97.92 | 98.51 | 90.08 | 92.86 / 43.32 |
+| Rules + GNN (wrong-table only) | 99.16 | 98.34 | 98.58 | 90.08 | |
+| 3. LLM (Claude Haiku, few-shot, 20 sample rows) | 98.59 | 99.00 | 98.10 | 97.90 | 95.06 / 59.30 |
+| **Rules + LLM (wrong-table only)** | **99.47** | 99.00 | **99.43** | **98.40** | |
 
-On a fixed 100-diagram subset a larger LLM (Claude Sonnet) reaches detection F1 0.987 (Haiku 0.971); that subset has only 15 wrong-table cases, so
-differences of one or two diagrams are noise. Giving rules and GNN the same 20 sample rows as the LLM changes nothing (wrong-table F1 0.901 to 0.899).
+On a fixed 100-diagram subset a larger LLM (Claude Sonnet) reaches detection F1 98.73% (Haiku 97.09%); that subset has only 15 wrong-table cases, so
+differences of one or two diagrams are noise. Giving rules and GNN the same 20 sample rows as the LLM changes nothing (wrong-table F1 90.08% to 89.9%).
 
 **What to take from it**
-- Rules are exact on the structural errors but blind to a foreign key that points at the wrong table (F1 0.55).
-- The GNN learns that from names and values (0.90); the LLM does best (0.98) but is slow: about 2 hours for the test set against about 1 second for the GNN.
-- With names hidden both learned methods lose most of their wrong-table skill (0.43 GNN, 0.59 LLM): they lean on names.
+- Rules are exact on the structural errors but blind to a foreign key that points at the wrong table (F1 55.20%).
+- The GNN learns that from names and values (90.08%); the LLM does best (97.90%) but is slow.
+- With names hidden both learned methods lose most of their wrong-table skill (43.32% GNN, 59.30% LLM): they lean on names.
 - Rules first, then the LLM for the wrong-table case, is the best combination.
 - Caveats: the errors are injected by us (synthetic); clean diagrams were selected to pass the rules, which flatters the rules; wrong-table has about 100 test cases, so that column is noisy.
 
-### Figures (`paper/figures/`; no captions on purpose, they are written in the report)
+### Time and computational complexity (`code/measure_complexity.py`, `results/complexity.json`)
+Measured on one CPU thread over the 569 test diagrams (median diagram: 4 tables, 19 columns, 3 relationships). T = tables, C = columns, R = relationships, r = sample rows per table (at most 50).
+
+| Method | Asymptotic Time | Median Time per Diagram | Exponent b (R²), Time ~ Size^b | Training and Memory |
+|---|---|---|---|---|
+| 1. Rules | O(C + R·r) | 0.023 ms | 0.91 (0.94) vs. R | No training |
+| 2. GNN | O(C·r + R·T·r + L·(T + C)·h²), L = 2 layers, h = 64 | 0.474 ms; 2.10 MFLOPs | 0.96 (0.93) vs. R | 4.82 s per epoch; 62,472 parameters (250.9 KB) |
+| 3. LLM | O(n² + m·n), n = input tokens (about 135 per column), m = output tokens | 5.01 s per request; 5,303 input and 850 output tokens | 0.25 (0.22) vs. C | No training; hosted model |
+
+Rules and GNN scale almost linearly in practice; the GNN is about 21 times slower than the rules, and 77.20% of its time is graph building, not the network. The LLM is about 10,566 times slower than the GNN, and its latency depends only weakly on the diagram size because generating the answer dominates.
+
+### Figures (`paper/figures/`; drawn at the size they are printed, with large fonts)
+**Pipeline:** shown at the top of this page. Figures 1 and 2 are drawn by `code/make_paper_assets.py` (no external image files).
 
 **Method 2 (GNN):** diagram to graph, message passing, a verdict for each relationship.
 
-<img src="paper/figures/fig2_gnn.png" width="560" alt="GNN">
+<img src="paper/figures/fig2_gnn.png" width="620" alt="GNN">
 
 **F1 per error type** for rules, GNN and LLM. Rules fail on wrong-table errors; the LLM is best there.
 
-<img src="paper/figures/fig3_per_type_f1.png" width="560" alt="F1 per error type">
-
-**Reliance on names:** names visible vs hidden, for the GNN variants and the LLM.
-
-<img src="paper/figures/fig4_name_reliance.png" width="560" alt="Names visible vs hidden">
+<img src="paper/figures/fig3_per_type_f1.png" width="320" alt="F1 per error type">
 
 **Diagram accuracy by number of injected errors** (0 = clean diagram).
 
-<img src="paper/figures/fig5_by_severity.png" width="560" alt="Accuracy by severity">
+<img src="paper/figures/fig4_by_severity.png" width="320" alt="Accuracy by severity">
+
+**Reliance on names:** names visible vs hidden, for the GNN variants and the LLM.
+
+<img src="paper/figures/fig5_name_reliance.png" width="560" alt="Names visible vs hidden">
 
 **GNN training and validation** loss and accuracy per epoch.
 
-<img src="paper/figures/fig6_training_curves.png" width="560" alt="Training curves">
+<img src="paper/figures/fig6_training_curves.png" width="320" alt="Training curves">
+
+**Time per diagram versus diagram size** (log-log; lines are the fits behind the exponents above).
+
+<img src="paper/figures/fig7_time_vs_size.png" width="320" alt="Time versus size">
 
 Details, ablations, training curves, diagnosis, improvements and the LLM experiments: `docs/METHODS.md`; dataset caveats: `docs/DATASET.md`.
 Training is repeatable (single thread, fixed seeds). Re-create the report and figures with `code/make_combined_report.py` and `code/make_paper_assets.py`.

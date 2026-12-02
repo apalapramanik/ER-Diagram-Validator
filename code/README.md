@@ -14,6 +14,8 @@ Setup: see `../README.md`. Parameters of every script: `../README.md` section 6.
 | `run_ablations.py` | final experiment: default GNN and two ablations, 5 seeds each | | `models/`, `results/` |
 | `run_improvements.py` | compares the GNN with and without its two improvements | | `models/`, `results/` |
 | `run_llm.py` | Method 3 experiments: cost estimate, prompt choice on train, test run, stronger model on a subset | `data/dataset/`, API | `results/llm_*`, `results/llm_cache.jsonl`, `results/llm_summary.json` |
+| `measure_complexity.py` | time and computational complexity of the three methods: per-diagram timings, GNN FLOPs and parameters, LLM tokens and latency, log-log exponents, training time | `data/dataset/`, `models/`, `results/llm_cache.jsonl` | `results/complexity.json` |
+| `make_submission_zip.py` | builds the submission zip: slides, code, README, tests, default GNN, a toy benchmark of 20 test diagrams | `data/dataset/`, `models/gnn.pt`, `presentation/` | `submission/ER_Validator_Submission.zip` |
 | `make_combined_report.py` | writes `docs/RESULTS_REPORT.md`, one report comparing rules, GNN and LLM on the same test diagrams | `results/` | `docs/RESULTS_REPORT.md` |
 | `make_paper_assets.py` | builds the paper tables and figures from the results | `results/`, `models/*_history.json` | `paper/` |
 
