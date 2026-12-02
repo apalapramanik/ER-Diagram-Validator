@@ -1,7 +1,7 @@
-Variant,Names at test,Diagram acc.,Detection F1,FK wrong-table F1
-Default (names masked in 50% of training),visible,0.992 ± 0.001,0.985 ± 0.001,0.901 ± 0.017
-Default (names masked in 50% of training),hidden,0.937 ± 0.026,0.929 ± 0.032,0.433 ± 0.048
-A: names never masked in training,visible,0.987 ± 0.006,0.979 ± 0.011,0.898 ± 0.050
-A: names never masked in training,hidden,0.877 ± 0.017,0.748 ± 0.089,0.222 ± 0.055
-B: consistency loss on,visible,0.989 ± 0.003,0.982 ± 0.007,0.877 ± 0.053
-B: consistency loss on,hidden,0.963 ± 0.001,0.958 ± 0.001,0.489 ± 0.050
+Variant,Names At Test,Diagram Acc. (%),Detection F1 (%),FK Wrong-Table F1 (%)
+Default (Names Masked In 50% Of Training),Visible,99.16 ± 0.13,98.51 ± 0.13,90.08 ± 1.75
+Default (Names Masked In 50% Of Training),Hidden,93.71 ± 2.62,92.86 ± 3.21,43.32 ± 4.78
+A: Names Never Masked In Training,Visible,98.74 ± 0.64,97.85 ± 1.07,89.84 ± 5.01
+A: Names Never Masked In Training,Hidden,87.73 ± 1.69,74.84 ± 8.94,22.20 ± 5.46
+B: Consistency Loss On,Visible,98.95 ± 0.33,98.23 ± 0.73,87.72 ± 5.33
+B: Consistency Loss On,Hidden,96.27 ± 0.07,95.80 ± 0.12,48.86 ± 5.01

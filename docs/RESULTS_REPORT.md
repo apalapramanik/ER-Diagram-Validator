@@ -4,6 +4,8 @@
 
 ## 1. What was held the same for every method
 
+*All scores in this report are in percent, with 2 decimals.*
+
 | Item | Setting (identical for rules, GNN and LLM unless stated) |
 |---|---|
 | Test diagrams | the same 569 diagrams from `data/dataset/test/` (databases never seen in training or prompt choice) |
@@ -21,32 +23,32 @@ Metric definitions: **Diagram YES/NO acc.** = predicted valid equals truly error
 
 ## 2. Main comparison on all 569 test diagrams
 
-| Method | Diagram YES/NO acc. | Clean-diagram acc. | Detection P | Detection R | Detection F1 | Macro F1 (7 types) | Wrong-table F1 | Fix correct |
+| Method | Diagram YES/NO Acc. (%) | Clean-Diagram Acc. (%) | Detection P (%) | Detection R (%) | Detection F1 (%) | Macro F1, 7 Types (%) | Wrong-Table F1 (%) | Fix Correct (%) |
 |---|---|---|---|---|---|---|---|---|
-| Method 1: rules | 0.965 | 1.000 | 1.000 | 0.929 | 0.963 | 0.923 | 0.552 | 0.994 |
-| Method 2: GNN | 0.992 ± 0.001 | 0.979 ± 0.022 | 0.988 ± 0.008 | 0.982 ± 0.008 | 0.985 ± 0.001 | 0.976 ± 0.003 | 0.901 ± 0.017 | 0.996 ± 0.002 |
-| Method 2: GNN, names hidden | 0.937 ± 0.026 | 0.800 ± 0.225 | 0.925 ± 0.079 | 0.938 ± 0.019 | 0.929 ± 0.032 | 0.910 ± 0.007 | 0.433 ± 0.048 | 0.998 ± 0.002 |
-| Rules + GNN (GNN adds only wrong-table) | 0.992 ± 0.001 | 0.983 ± 0.017 | 0.990 ± 0.007 | 0.982 ± 0.007 | 0.986 ± 0.001 | 0.973 ± 0.002 | 0.901 ± 0.017 | 0.995 ± 0.000 |
-| Method 3: LLM (haiku, few-shot) | 0.986 | 0.990 | 0.999 | 0.964 | 0.981 | 0.957 | 0.979 | 0.981 |
-| Method 3: LLM, names hidden | 0.972 | 0.958 | 0.982 | 0.921 | 0.951 | 0.874 | 0.593 | 0.947 |
-| LLM, structural claims checked by rules | 0.986 | 0.990 | 0.999 | 0.964 | 0.981 | 0.967 | 0.979 | 0.994 |
-| Rules + LLM (LLM adds only wrong-table) | 0.995 | 0.990 | 0.999 | 0.990 | 0.994 | 0.985 | 0.984 | 0.995 |
+| Method 1: rules | 96.49 | 100.00 | 100.00 | 92.93 | 96.34 | 92.35 | 55.20 | 99.44 |
+| Method 2: GNN | 99.16 ± 0.13 | 97.92 ± 2.19 | 98.84 ± 0.83 | 98.19 ± 0.79 | 98.51 ± 0.13 | 97.63 ± 0.29 | 90.08 ± 1.75 | 99.58 ± 0.25 |
+| Method 2: GNN, names hidden | 93.71 ± 2.62 | 80.00 ± 22.45 | 92.45 ± 7.95 | 93.80 ± 1.92 | 92.86 ± 3.21 | 91.02 ± 0.72 | 43.32 ± 4.78 | 99.76 ± 0.22 |
+| Rules + GNN (GNN adds only wrong-table) | 99.16 ± 0.13 | 98.34 ± 1.70 | 98.98 ± 0.69 | 98.19 ± 0.73 | 98.58 ± 0.15 | 97.32 ± 0.25 | 90.08 ± 1.75 | 99.47 ± 0.00 |
+| Method 3: LLM (haiku, few-shot) | 98.59 | 99.00 | 99.89 | 96.36 | 98.10 | 95.68 | 97.90 | 98.06 |
+| Method 3: LLM, names hidden | 97.19 | 95.80 | 98.23 | 92.10 | 95.06 | 87.41 | 59.30 | 94.70 |
+| LLM, structural claims checked by rules | 98.59 | 99.00 | 99.89 | 96.36 | 98.10 | 96.70 | 97.90 | 99.35 |
+| Rules + LLM (LLM adds only wrong-table) | 99.47 | 99.00 | 99.90 | 98.96 | 99.43 | 98.52 | 98.40 | 99.47 |
 
 *GNN rows: mean ± std over 5 seeds. Rules and LLM rows: one run.*
 
-**Reading it.** Rules are exact on the structural error types (precision 1.000, clean-diagram accuracy 1.000 by construction, because clean bases were chosen to pass them) but cannot see a foreign key that points at the wrong table. The GNN and the LLM both learn that. Among the single methods, with names visible, the GNN has the best diagram-level accuracy and the LLM is clearly best on wrong-table errors. Combining the rules with the LLM gives the best overall result. With names hidden every learned method drops on wrong-table errors, the LLM the least, and the hidden-names GNN raises many false alarms on clean diagrams (its clean-diagram accuracy varies a lot between seeds).
+**Reading it.** Rules are exact on the structural error types (precision 100.00%, clean-diagram accuracy 100.00% by construction, because clean bases were chosen to pass them) but cannot see a foreign key that points at the wrong table. The GNN and the LLM both learn that. Among the single methods, with names visible, the GNN has the best diagram-level accuracy and the LLM is clearly best on wrong-table errors. Combining the rules with the LLM gives the best overall result. With names hidden every learned method drops on wrong-table errors, the LLM the least, and the hidden-names GNN raises many false alarms on clean diagrams (its clean-diagram accuracy varies a lot between seeds).
 
 ### Per error type (F1, all test diagrams)
 
 | Error type | n | Rules | GNN | GNN names hidden | LLM | LLM names hidden |
 |---|---|---|---|---|---|---|
-| FK_TARGET_NOT_KEY | 158 | 0.984 | 0.995 ± 0.004 | 0.994 ± 0.004 | 0.963 | 0.866 |
-| PK_FK_SWAPPED | 48 | 0.949 | 0.972 ± 0.017 | 0.988 ± 0.012 | 0.938 | 0.833 |
-| FK_TYPE_MISMATCH | 190 | 0.978 | 0.975 ± 0.002 | 0.977 ± 0.001 | 0.976 | 0.876 |
-| FK_WRONG_TARGET | 97 | 0.552 | 0.901 ± 0.017 | 0.433 ± 0.048 | 0.979 | 0.593 |
-| PK_MISSING | 263 | 1.000 | 0.994 ± 0.003 | 0.998 ± 0.002 | 0.975 | 0.979 |
-| MN_NO_JUNCTION | 118 | 1.000 | 0.998 ± 0.004 | 0.997 ± 0.005 | 0.879 | 0.979 |
-| CARDINALITY_DATA_MISMATCH | 88 | 1.000 | 0.999 ± 0.002 | 0.983 ± 0.029 | 0.989 | 0.994 |
+| FK_TARGET_NOT_KEY | 158 | 98.40 | 99.48 ± 0.41 | 99.44 ± 0.43 | 96.30 | 86.60 |
+| PK_FK_SWAPPED | 48 | 94.90 | 97.22 ± 1.68 | 98.78 ± 1.18 | 93.80 | 83.30 |
+| FK_TYPE_MISMATCH | 190 | 97.80 | 97.46 ± 0.21 | 97.72 ± 0.10 | 97.60 | 87.60 |
+| FK_WRONG_TARGET | 97 | 55.20 | 90.08 ± 1.75 | 43.32 ± 4.78 | 97.90 | 59.30 |
+| PK_MISSING | 263 | 100.00 | 99.40 ± 0.33 | 99.84 ± 0.23 | 97.50 | 97.90 |
+| MN_NO_JUNCTION | 118 | 100.00 | 99.82 ± 0.36 | 99.74 ± 0.52 | 87.90 | 97.90 |
+| CARDINALITY_DATA_MISMATCH | 88 | 100.00 | 99.88 ± 0.24 | 98.28 ± 2.85 | 98.90 | 99.40 |
 
 *n = number of relationships with that error in the test set (the same ground truth for every method).*
 
@@ -54,39 +56,39 @@ Metric definitions: **Diagram YES/NO acc.** = predicted valid equals truly error
 
 | Method | 1 error | 2 errors | 3 errors |
 |---|---|---|---|
-| Rules | 0.909 | 0.957 | 0.909 |
-| GNN | 0.986 ± 0.010 | 0.988 ± 0.004 | 0.971 ± 0.012 |
-| GNN, names hidden | 0.921 ± 0.026 | 0.962 ± 0.015 | 0.919 ± 0.021 |
-| LLM | 0.968 | 0.983 | 0.936 |
-| LLM, names hidden | 0.918 | 0.940 | 0.899 |
+| Rules | 90.90 | 95.70 | 90.90 |
+| GNN | 98.62 ± 1.03 | 98.84 ± 0.40 | 97.08 ± 1.21 |
+| GNN, names hidden | 92.06 ± 2.58 | 96.24 ± 1.52 | 91.86 ± 2.06 |
+| LLM | 96.80 | 98.30 | 93.60 |
+| LLM, names hidden | 91.80 | 94.00 | 89.90 |
 
 ## 3. Equal-input check: the same 20 sample rows for everyone
 
 The LLM prompt shows 20 rows per table; rules and the GNN normally see up to 50. Here they see 20 too (models are not retrained; tables with more rows are marked as cut so the orphan-row check, which would otherwise see missing rows, is skipped).
 
-| Method | Diagram YES/NO acc. | Clean-diagram acc. | Detection P | Detection R | Detection F1 | Macro F1 (7 types) | Wrong-table F1 | Fix correct |
+| Method | Diagram YES/NO Acc. (%) | Clean-Diagram Acc. (%) | Detection P (%) | Detection R (%) | Detection F1 (%) | Macro F1, 7 Types (%) | Wrong-Table F1 (%) | Fix Correct (%) |
 |---|---|---|---|---|---|---|---|---|
-| Rules, 50 rows (as in Section 2) | 0.965 | 1.000 | 1.000 | 0.929 | 0.963 | 0.923 | 0.552 | 0.994 |
-| Rules, 20 rows | 0.963 | 1.000 | 1.000 | 0.928 | 0.963 | 0.923 | 0.552 | 0.994 |
-| GNN, 50 rows | 0.992 ± 0.001 | 0.979 ± 0.022 | 0.988 ± 0.008 | 0.982 ± 0.008 | 0.985 ± 0.001 | 0.976 ± 0.003 | 0.901 ± 0.017 | 0.996 ± 0.002 |
-| GNN, 20 rows | 0.992 ± 0.001 | 0.979 ± 0.022 | 0.988 ± 0.008 | 0.982 ± 0.008 | 0.985 ± 0.001 | 0.976 ± 0.003 | 0.899 ± 0.020 | 0.996 ± 0.003 |
-| GNN names hidden, 50 rows | 0.937 ± 0.026 | 0.800 ± 0.225 | 0.925 ± 0.079 | 0.938 ± 0.019 | 0.929 ± 0.032 | 0.910 ± 0.007 | 0.433 ± 0.048 | 0.998 ± 0.002 |
-| GNN names hidden, 20 rows | 0.936 ± 0.026 | 0.798 ± 0.227 | 0.924 ± 0.080 | 0.936 ± 0.021 | 0.927 ± 0.032 | 0.907 ± 0.006 | 0.413 ± 0.034 | 0.998 ± 0.002 |
-| LLM, 20 rows (as in Section 2) | 0.986 | 0.990 | 0.999 | 0.964 | 0.981 | 0.957 | 0.979 | 0.981 |
+| Rules, 50 rows (as in Section 2) | 96.49 | 100.00 | 100.00 | 92.93 | 96.34 | 92.35 | 55.20 | 99.44 |
+| Rules, 20 rows | 96.31 | 100.00 | 100.00 | 92.83 | 96.28 | 92.26 | 55.20 | 99.44 |
+| GNN, 50 rows | 99.16 ± 0.13 | 97.92 ± 2.19 | 98.84 ± 0.83 | 98.19 ± 0.79 | 98.51 ± 0.13 | 97.63 ± 0.29 | 90.08 ± 1.75 | 99.58 ± 0.25 |
+| GNN, 20 rows | 99.16 ± 0.13 | 97.92 ± 2.19 | 98.80 ± 0.84 | 98.17 ± 0.83 | 98.48 ± 0.13 | 97.58 ± 0.32 | 89.94 ± 2.01 | 99.56 ± 0.29 |
+| GNN names hidden, 50 rows | 93.71 ± 2.62 | 80.00 ± 22.45 | 92.45 ± 7.95 | 93.80 ± 1.92 | 92.86 ± 3.21 | 91.02 ± 0.72 | 43.32 ± 4.78 | 99.76 ± 0.22 |
+| GNN names hidden, 20 rows | 93.57 ± 2.58 | 79.80 ± 22.70 | 92.39 ± 8.02 | 93.64 ± 2.06 | 92.73 ± 3.18 | 90.74 ± 0.60 | 41.32 ± 3.37 | 99.76 ± 0.22 |
+| LLM, 20 rows (as in Section 2) | 98.59 | 99.00 | 99.89 | 96.36 | 98.10 | 95.68 | 97.90 | 98.06 |
 
 ## 4. Same 100 diagrams for the larger LLM
 
 Running the larger model on all 569 diagrams was too slow, so every method is also scored on one fixed subset of 100. The subset has only 15 wrong-table cases, so one miss moves that column by about 7 points; treat differences of one or two diagrams as noise. The clean-diagram column is based on only a handful of clean diagrams.
 
-| Method | Diagram YES/NO acc. | Clean-diagram acc. | Detection P | Detection R | Detection F1 | Macro F1 (7 types) | Wrong-table F1 | Fix correct |
+| Method | Diagram YES/NO Acc. (%) | Clean-Diagram Acc. (%) | Detection P (%) | Detection R (%) | Detection F1 (%) | Macro F1, 7 Types (%) | Wrong-Table F1 (%) | Fix Correct (%) |
 |---|---|---|---|---|---|---|---|---|
-| Rules | 1.000 | 1.000 | 1.000 | 0.956 | 0.978 | 0.949 | 0.750 | 0.993 |
-| GNN | 1.000 ± 0.000 | 1.000 ± 0.000 | 0.999 ± 0.003 | 0.986 ± 0.005 | 0.992 ± 0.002 | 0.986 ± 0.006 | 0.952 ± 0.018 | 0.996 ± 0.005 |
-| GNN, names hidden | 0.952 ± 0.052 | 0.772 ± 0.245 | 0.937 ± 0.068 | 0.961 ± 0.014 | 0.947 ± 0.029 | 0.936 ± 0.017 | 0.603 ± 0.115 | 0.997 ± 0.003 |
-| LLM haiku | 0.990 | 1.000 | 1.000 | 0.943 | 0.971 | 0.951 | 1.000 | 0.980 |
-| LLM sonnet (larger) | 0.990 | 1.000 | 1.000 | 0.975 | 0.987 | 0.974 | 0.968 | 0.981 |
-| LLM sonnet, names hidden | 0.930 | 0.667 | 0.926 | 0.950 | 0.938 | 0.906 | 0.500 | 0.974 |
-| LLM sonnet, checked by rules | 0.990 | 1.000 | 1.000 | 0.975 | 0.987 | 0.969 | 0.968 | 0.987 |
+| Rules | 100.00 | 100.00 | 100.00 | 95.60 | 97.75 | 94.86 | 75.00 | 99.34 |
+| GNN | 100.00 ± 0.00 | 100.00 ± 0.00 | 99.87 ± 0.25 | 98.61 ± 0.47 | 99.24 ± 0.16 | 98.65 ± 0.57 | 95.16 ± 1.85 | 99.62 ± 0.51 |
+| GNN, names hidden | 95.20 ± 5.15 | 77.16 ± 24.53 | 93.66 ± 6.78 | 96.10 ± 1.40 | 94.69 ± 2.88 | 93.64 ± 1.70 | 60.26 ± 11.50 | 99.74 ± 0.32 |
+| LLM haiku | 99.00 | 100.00 | 100.00 | 94.34 | 97.09 | 95.11 | 100.00 | 98.00 |
+| LLM sonnet (larger) | 99.00 | 100.00 | 100.00 | 97.48 | 98.73 | 97.35 | 96.80 | 98.06 |
+| LLM sonnet, names hidden | 93.00 | 66.70 | 92.64 | 94.97 | 93.79 | 90.65 | 50.00 | 97.35 |
+| LLM sonnet, checked by rules | 99.00 | 100.00 | 100.00 | 97.48 | 98.73 | 96.87 | 96.80 | 98.71 |
 
 *The larger model left 7 requests unanswered in this run; those diagrams count as 'no error found', which lowers its recall.*
 
@@ -102,14 +104,14 @@ Running the larger model on all 569 diagrams was too slow, so every method is al
 
 Full detail and every ablation: `docs/METHODS.md`. In short:
 
-- **GNN ablations (5 seeds, test; detection F1 / wrong-table F1):** default 0.985 / 0.901, names hidden 0.929 / 0.433. Without name masking in training: 0.979 / 0.898, names hidden 0.748 / 0.222. With the matched-pair loss: 0.982 / 0.877, names hidden 0.958 / 0.489. The default (masking on, pair loss off, extra evidence, validation-chosen threshold) is used in all tables above.
+- **GNN ablations (5 seeds, test; detection F1 / wrong-table F1):** default 98.51% / 90.08%, names hidden 92.86% / 43.32%. Without name masking in training: 97.85% / 89.84%, names hidden 74.84% / 22.20%. With the matched-pair loss: 98.23% / 87.72%, names hidden 95.80% / 48.86%. The default (masking on, pair loss off, extra evidence, validation-chosen threshold) is used in all tables above.
 - **LLM prompt choice (60 train diagrams, 3 runs each):** see `paper/tables/table8_llm_prompts.csv`; the few-shot, medium-length prompt was chosen.
 
 ## 7. Honest limits
 
 1. **The errors are injected by us.** All scores measure how well each method finds the mistakes our generator makes, on real Spider/Chinook/Northwind schemas. Real student mistakes may differ.
 2. **Rules are flattered.** Clean base diagrams were kept only if the rules call them clean, so rules cannot raise a false alarm on clean diagrams here. The GNN and LLM have no such advantage; their clean-diagram accuracy is the honest false-alarm measure.
-3. **Wrong-table cases are few** (about 100 in the test set, 15 in the subset), so wrong-table F1 is noisy (GNN std across seeds about 0.02).
+3. **Wrong-table cases are few** (about 100 in the test set, 15 in the subset), so wrong-table F1 is noisy (GNN std across seeds about 2 percentage points).
 4. **The extra GNN evidence was designed after looking at diagnostics that included test diagrams.** The threshold used validation data only. A fresh database split would confirm the gain cleanly.
 5. **LLM answers come from one run at temperature 0.** The 'names hidden' LLM run reuses the same prompt with anonymised names; in 5.9% of relationships the name-blind check showed that the names changed the verdict (`prior_driven_share` in `results/llm_test.json`).
 6. **Model identity matters.** The LLM numbers are for the models named in Section 1 and may change with other models or versions.

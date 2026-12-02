@@ -1,4 +1,4 @@
-Error type,Meaning,Train,Test
+Error Type,Meaning,Train,Test
 FK_TARGET_NOT_KEY,FK points at a column that is not a key,118,158
 PK_FK_SWAPPED,PK side and FK side reversed,40,48
 FK_TYPE_MISMATCH,FK and referenced column differ in data type,139,189

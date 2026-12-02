@@ -1,9 +1,9 @@
-Method,Diagram YES/NO acc.,Detection precision,Detection recall,Detection F1,Macro F1 (7 types),FK wrong-table F1,Fix correct,"Time, 569 diagrams (s)"
-Method 1: rules,0.965,1.000,0.929,0.963,0.923,0.552,0.994,0.08
-Method 2: GNN,0.992 ± 0.001,0.988 ± 0.008,0.982 ± 0.008,0.985 ± 0.001,0.976 ± 0.003,0.901 ± 0.017,0.996 ± 0.002,1.19
-"Method 2: GNN, names hidden at test",0.937 ± 0.026,0.925 ± 0.079,0.938 ± 0.019,0.929 ± 0.032,0.910 ± 0.007,0.433 ± 0.048,0.998 ± 0.002,0.89
-Rules + GNN (wrong-table only),0.992 ± 0.001,0.990 ± 0.007,0.982 ± 0.007,0.986 ± 0.001,0.973 ± 0.002,0.901 ± 0.017,0.995 ± 0.000,1.24
-"Method 3: LLM (Claude Haiku, few-shot)",0.986,0.999,0.964,0.981,0.957,0.979,0.981,7571.81
-"Method 3: LLM, names hidden",0.972,0.982,0.921,0.951,0.874,0.593,0.947,0.17
-"LLM, structural claims checked by rules",0.986,0.999,0.964,0.981,0.967,0.979,0.994,0.19
-Rules + LLM (wrong-table only),0.995,0.999,0.990,0.994,0.985,0.984,0.995,0.31
+Method,Diagram YES/NO Acc. (%),Detection Precision (%),Detection Recall (%),Detection F1 (%),"Macro F1, 7 Types (%)",FK Wrong-Table F1 (%),Fix Correct (%),"Time, 569 Diagrams (s)"
+Method 1: Rules,96.49,100.00,92.93,96.34,92.35,55.20,99.44,0.08
+Method 2: GNN,99.16 ± 0.13,98.84 ± 0.83,98.19 ± 0.79,98.51 ± 0.13,97.63 ± 0.29,90.08 ± 1.75,99.58 ± 0.25,1.19
+"Method 2: GNN, Names Hidden At Test",93.71 ± 2.62,92.45 ± 7.95,93.80 ± 1.92,92.86 ± 3.21,91.02 ± 0.72,43.32 ± 4.78,99.76 ± 0.22,0.89
+Rules + GNN (Wrong-Table Only),99.16 ± 0.13,98.98 ± 0.69,98.19 ± 0.73,98.58 ± 0.15,97.32 ± 0.25,90.08 ± 1.75,99.47 ± 0.00,1.24
+"Method 3: LLM (Claude Haiku, Few-Shot)",98.59,99.89,96.36,98.10,95.68,97.90,98.06,7571.81
+"Method 3: LLM, Names Hidden",97.19,98.23,92.10,95.06,87.41,59.30,94.70,0.17
+"LLM, Structural Claims Checked By Rules",98.59,99.89,96.36,98.10,96.70,97.90,99.35,0.19
+Rules + LLM (Wrong-Table Only),99.47,99.90,98.96,99.43,98.52,98.40,99.47,0.31

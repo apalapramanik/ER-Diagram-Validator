@@ -2,10 +2,10 @@
 
 **Table 1. Source databases and the clean base diagrams kept.**
 
-| Source | Databases found | >= 2 FKs | Clean bases (pass Method 1) |
+| Source | Databases Found | >= 2 FKs | Clean Bases (Pass Method 1) |
 |---|---|---|---|
-| Spider train/dev | 166 | 143 | 73 |
-| Spider test | 206 | 175 | 94 |
+| Spider Train/Dev | 166 | 143 | 73 |
+| Spider Test | 206 | 175 | 94 |
 | Chinook | 1 | 1 | 1 |
 | Northwind | 1 | 1 | 1 |
 | Sakila | 1 | 1 | 0 |
@@ -13,15 +13,15 @@
 
 **Table 2. Benchmark composition (split by database).**
 
-| Split | Base databases | Diagrams | Clean | 1 error | 2 errors | 3 errors | Erroneous relationships |
+| Split | Base Databases | Diagrams | Clean | 1 Error | 2 Errors | 3 Errors | Erroneous Relationships |
 |---|---|---|---|---|---|---|---|
-| train | 73 | 431 | 73 | 146 | 141 | 71 | 725 |
-| test | 96 | 569 | 96 | 192 | 186 | 95 | 956 |
+| Train | 73 | 431 | 73 | 146 | 141 | 71 | 725 |
+| Test | 96 | 569 | 96 | 192 | 186 | 95 | 956 |
 | Total | 169 | 1000 | 169 | 338 | 327 | 166 | 1681 |
 
 **Table 3. The seven PK/FK error types and how many erroneous relationships each has.**
 
-| Error type | Meaning | Train | Test |
+| Error Type | Meaning | Train | Test |
 |---|---|---|---|
 | FK_TARGET_NOT_KEY | FK points at a column that is not a key | 118 | 158 |
 | PK_FK_SWAPPED | PK side and FK side reversed | 40 | 48 |
@@ -33,70 +33,70 @@
 
 **Table 4. Main results on the test split (GNN rows: mean ± std over 5 seeds; LLM rows: one run of Claude Haiku through Claude Code. Time of the first LLM row = model time for all 1,138 LLM requests, names visible and hidden, 4 at a time; the other LLM rows reuse those stored answers).**
 
-| Method | Diagram YES/NO acc. | Detection precision | Detection recall | Detection F1 | Macro F1 (7 types) | FK wrong-table F1 | Fix correct | Time, 569 diagrams (s) |
+| Method | Diagram YES/NO Acc. (%) | Detection Precision (%) | Detection Recall (%) | Detection F1 (%) | Macro F1, 7 Types (%) | FK Wrong-Table F1 (%) | Fix Correct (%) | Time, 569 Diagrams (s) |
 |---|---|---|---|---|---|---|---|---|
-| Method 1: rules | 0.965 | 1.000 | 0.929 | 0.963 | 0.923 | 0.552 | 0.994 | 0.08 |
-| Method 2: GNN | 0.992 ± 0.001 | 0.988 ± 0.008 | 0.982 ± 0.008 | 0.985 ± 0.001 | 0.976 ± 0.003 | 0.901 ± 0.017 | 0.996 ± 0.002 | 1.19 |
-| Method 2: GNN, names hidden at test | 0.937 ± 0.026 | 0.925 ± 0.079 | 0.938 ± 0.019 | 0.929 ± 0.032 | 0.910 ± 0.007 | 0.433 ± 0.048 | 0.998 ± 0.002 | 0.89 |
-| Rules + GNN (wrong-table only) | 0.992 ± 0.001 | 0.990 ± 0.007 | 0.982 ± 0.007 | 0.986 ± 0.001 | 0.973 ± 0.002 | 0.901 ± 0.017 | 0.995 ± 0.000 | 1.24 |
-| Method 3: LLM (Claude Haiku, few-shot) | 0.986 | 0.999 | 0.964 | 0.981 | 0.957 | 0.979 | 0.981 | 7571.81 |
-| Method 3: LLM, names hidden | 0.972 | 0.982 | 0.921 | 0.951 | 0.874 | 0.593 | 0.947 | 0.17 |
-| LLM, structural claims checked by rules | 0.986 | 0.999 | 0.964 | 0.981 | 0.967 | 0.979 | 0.994 | 0.19 |
-| Rules + LLM (wrong-table only) | 0.995 | 0.999 | 0.990 | 0.994 | 0.985 | 0.984 | 0.995 | 0.31 |
+| Method 1: Rules | 96.49 | 100.00 | 92.93 | 96.34 | 92.35 | 55.20 | 99.44 | 0.08 |
+| Method 2: GNN | 99.16 ± 0.13 | 98.84 ± 0.83 | 98.19 ± 0.79 | 98.51 ± 0.13 | 97.63 ± 0.29 | 90.08 ± 1.75 | 99.58 ± 0.25 | 1.19 |
+| Method 2: GNN, Names Hidden At Test | 93.71 ± 2.62 | 92.45 ± 7.95 | 93.80 ± 1.92 | 92.86 ± 3.21 | 91.02 ± 0.72 | 43.32 ± 4.78 | 99.76 ± 0.22 | 0.89 |
+| Rules + GNN (Wrong-Table Only) | 99.16 ± 0.13 | 98.98 ± 0.69 | 98.19 ± 0.73 | 98.58 ± 0.15 | 97.32 ± 0.25 | 90.08 ± 1.75 | 99.47 ± 0.00 | 1.24 |
+| Method 3: LLM (Claude Haiku, Few-Shot) | 98.59 | 99.89 | 96.36 | 98.10 | 95.68 | 97.90 | 98.06 | 7571.81 |
+| Method 3: LLM, Names Hidden | 97.19 | 98.23 | 92.10 | 95.06 | 87.41 | 59.30 | 94.70 | 0.17 |
+| LLM, Structural Claims Checked By Rules | 98.59 | 99.89 | 96.36 | 98.10 | 96.70 | 97.90 | 99.35 | 0.19 |
+| Rules + LLM (Wrong-Table Only) | 99.47 | 99.90 | 98.96 | 99.43 | 98.52 | 98.40 | 99.47 | 0.31 |
 
 **Table 5. F1 per error type on the test split.**
 
-| Type | Rules | GNN | Rules + GNN | LLM | LLM + rules check | Rules + LLM | Test cases |
+| Type | Rules (%) | GNN (%) | Rules + GNN (%) | LLM (%) | LLM + Rules Check (%) | Rules + LLM (%) | Test Cases |
 |---|---|---|---|---|---|---|---|
-| FK_TARGET_NOT_KEY | 0.984 | 0.995 ± 0.004 | 0.984 | 0.963 | 0.981 | 0.984 | 158 |
-| PK_FK_SWAPPED | 0.949 | 0.972 ± 0.017 | 0.949 ± 0.000 | 0.938 | 0.949 | 0.949 | 48 |
-| FK_TYPE_MISMATCH | 0.978 | 0.975 ± 0.002 | 0.978 | 0.976 | 0.978 | 0.978 | 190 |
-| FK_WRONG_TARGET | 0.552 | 0.901 ± 0.017 | 0.901 ± 0.017 | 0.979 | 0.979 | 0.984 | 97 |
-| PK_MISSING | 1.000 | 0.994 ± 0.003 | 1.000 | 0.975 | 1.000 | 1.000 | 263 |
-| MN_NO_JUNCTION | 1.000 | 0.998 ± 0.004 | 1.000 | 0.879 | 0.887 | 1.000 | 118 |
-| CARDINALITY_DATA_MISMATCH | 1.000 | 0.999 ± 0.002 | 1.000 | 0.989 | 0.994 | 1.000 | 88 |
+| FK_TARGET_NOT_KEY | 98.40 | 99.48 ± 0.41 | 98.40 | 96.30 | 98.10 | 98.40 | 158 |
+| PK_FK_SWAPPED | 94.90 | 97.22 ± 1.68 | 94.90 ± 0.00 | 93.80 | 94.90 | 94.90 | 48 |
+| FK_TYPE_MISMATCH | 97.80 | 97.46 ± 0.21 | 97.80 | 97.60 | 97.80 | 97.80 | 190 |
+| FK_WRONG_TARGET | 55.20 | 90.08 ± 1.75 | 90.08 ± 1.75 | 97.90 | 97.90 | 98.40 | 97 |
+| PK_MISSING | 100.00 | 99.40 ± 0.33 | 100.00 | 97.50 | 100.00 | 100.00 | 263 |
+| MN_NO_JUNCTION | 100.00 | 99.82 ± 0.36 | 100.00 | 87.90 | 88.70 | 100.00 | 118 |
+| CARDINALITY_DATA_MISMATCH | 100.00 | 99.88 ± 0.24 | 100.00 | 98.90 | 99.40 | 100.00 | 88 |
 
 **Table 6. Ablations (mean ± std over 5 seeds, test split).**
 
-| Variant | Names at test | Diagram acc. | Detection F1 | FK wrong-table F1 |
+| Variant | Names At Test | Diagram Acc. (%) | Detection F1 (%) | FK Wrong-Table F1 (%) |
 |---|---|---|---|---|
-| Default (names masked in 50% of training) | visible | 0.992 ± 0.001 | 0.985 ± 0.001 | 0.901 ± 0.017 |
-| Default (names masked in 50% of training) | hidden | 0.937 ± 0.026 | 0.929 ± 0.032 | 0.433 ± 0.048 |
-| A: names never masked in training | visible | 0.987 ± 0.006 | 0.979 ± 0.011 | 0.898 ± 0.050 |
-| A: names never masked in training | hidden | 0.877 ± 0.017 | 0.748 ± 0.089 | 0.222 ± 0.055 |
-| B: consistency loss on | visible | 0.989 ± 0.003 | 0.982 ± 0.007 | 0.877 ± 0.053 |
-| B: consistency loss on | hidden | 0.963 ± 0.001 | 0.958 ± 0.001 | 0.489 ± 0.050 |
+| Default (Names Masked In 50% Of Training) | Visible | 99.16 ± 0.13 | 98.51 ± 0.13 | 90.08 ± 1.75 |
+| Default (Names Masked In 50% Of Training) | Hidden | 93.71 ± 2.62 | 92.86 ± 3.21 | 43.32 ± 4.78 |
+| A: Names Never Masked In Training | Visible | 98.74 ± 0.64 | 97.85 ± 1.07 | 89.84 ± 5.01 |
+| A: Names Never Masked In Training | Hidden | 87.73 ± 1.69 | 74.84 ± 8.94 | 22.20 ± 5.46 |
+| B: Consistency Loss On | Visible | 98.95 ± 0.33 | 98.23 ± 0.73 | 87.72 ± 5.33 |
+| B: Consistency Loss On | Hidden | 96.27 ± 0.07 | 95.80 ± 0.12 | 48.86 ± 5.01 |
 
 **Table 7. The two Method 2 improvements, added one at a time (mean ± std over 5 seeds, test split).**
 
-| Variant | Names at test | Diagram acc. | Clean-diagram acc. | Detection F1 | FK wrong-table F1 |
+| Variant | Names At Test | Diagram Acc. (%) | Clean-Diagram Acc. (%) | Detection F1 (%) | FK Wrong-Table F1 (%) |
 |---|---|---|---|---|---|
-| Plain GNN (neither extra) | visible | 0.979 ± 0.006 | 0.927 ± 0.053 | 0.974 ± 0.005 | 0.804 ± 0.042 |
-| Plain GNN (neither extra) | hidden | 0.936 ± 0.021 | 0.756 ± 0.175 | 0.908 ± 0.036 | 0.397 ± 0.061 |
-| + threshold set on validation data | visible | 0.982 ± 0.005 | 0.975 ± 0.023 | 0.978 ± 0.003 | 0.815 ± 0.052 |
-| + threshold set on validation data | hidden | 0.955 ± 0.006 | 0.969 ± 0.043 | 0.947 ± 0.005 | 0.411 ± 0.093 |
-| + 'another table fits better' evidence | visible | 0.991 ± 0.002 | 0.954 ± 0.012 | 0.983 ± 0.003 | 0.904 ± 0.024 |
-| + 'another table fits better' evidence | hidden | 0.942 ± 0.026 | 0.815 ± 0.224 | 0.929 ± 0.034 | 0.480 ± 0.075 |
-| Both (the default) | visible | 0.992 ± 0.001 | 0.979 ± 0.022 | 0.985 ± 0.001 | 0.901 ± 0.017 |
-| Both (the default) | hidden | 0.937 ± 0.026 | 0.800 ± 0.225 | 0.929 ± 0.032 | 0.433 ± 0.048 |
+| Plain GNN (Neither Extra) | Visible | 97.89 ± 0.59 | 92.70 ± 5.27 | 97.35 ± 0.50 | 80.44 ± 4.15 |
+| Plain GNN (Neither Extra) | Hidden | 93.60 ± 2.08 | 75.62 ± 17.52 | 90.79 ± 3.59 | 39.72 ± 6.07 |
+| + Threshold Set On Validation Data | Visible | 98.21 ± 0.49 | 97.52 ± 2.34 | 97.82 ± 0.32 | 81.50 ± 5.21 |
+| + Threshold Set On Validation Data | Hidden | 95.54 ± 0.59 | 96.88 ± 4.34 | 94.67 ± 0.54 | 41.10 ± 9.31 |
+| + 'Another Table Fits Better' Evidence | Visible | 99.12 ± 0.25 | 95.44 ± 1.25 | 98.31 ± 0.32 | 90.36 ± 2.40 |
+| + 'Another Table Fits Better' Evidence | Hidden | 94.24 ± 2.63 | 81.46 ± 22.38 | 92.94 ± 3.41 | 48.04 ± 7.53 |
+| Both (The Default) | Visible | 99.16 ± 0.13 | 97.92 ± 2.19 | 98.51 ± 0.13 | 90.08 ± 1.75 |
+| Both (The Default) | Hidden | 93.71 ± 2.62 | 80.00 ± 22.45 | 92.86 ± 3.21 | 43.32 ± 4.78 |
 
 **Table 8. Method 3 prompt choice on 60 TRAIN diagrams (Claude Haiku, mean ± std over 3 runs). The prompt with the best detection F1 is used on the test split.**
 
-| Prompt (style / verbosity) | Diagram acc. | Detection F1 | Macro F1 (7 types) | FK wrong-table F1 |
+| Prompt (Style / Verbosity) | Diagram Acc. (%) | Detection F1 (%) | Macro F1, 7 Types (%) | FK Wrong-Table F1 (%) |
 |---|---|---|---|---|
-| zero-shot / medium | 1.000 | 0.975 ± 0.007 | 0.951 ± 0.016 | 0.976 ± 0.034 |
-| few-shot (3 examples) / medium (chosen) | 1.000 | 0.992 ± 0.005 | 0.987 ± 0.007 | 1.000 |
-| checklist (chain-of-thought) / medium | 1.000 | 0.989 ± 0.002 | 0.965 ± 0.005 | 1.000 |
-| zero-shot / terse | 1.000 | 0.992 ± 0.005 | 0.865 ± 0.007 | 0.988 ± 0.017 |
-| zero-shot / detailed | 0.994 ± 0.008 | 0.975 ± 0.004 | 0.970 ± 0.012 | 1.000 |
+| Zero-Shot / medium | 100.00 | 97.51 ± 0.72 | 95.10 ± 1.61 | 97.63 ± 3.35 |
+| Few-Shot (3 Examples) / medium (Chosen) | 100.00 | 99.18 ± 0.47 | 98.72 ± 0.71 | 100.00 |
+| Checklist (Chain-Of-Thought) / medium | 100.00 | 98.85 ± 0.24 | 96.50 ± 0.53 | 100.00 |
+| Zero-Shot / terse | 100.00 | 99.18 ± 0.47 | 86.46 ± 0.68 | 98.77 ± 1.74 |
+| Zero-Shot / detailed | 99.44 ± 0.79 | 97.51 ± 0.42 | 96.96 ± 1.24 | 100.00 |
 
 **Table 9. A smaller and a larger LLM on the same fixed 100-diagram test subset, with rules and GNN on that subset (15 wrong-table cases, so that column is noisy).**
 
-| Method | Diagram acc. | Detection F1 | Macro F1 (7 types) | FK wrong-table F1 |
+| Method | Diagram Acc. (%) | Detection F1 (%) | Macro F1, 7 Types (%) | FK Wrong-Table F1 (%) |
 |---|---|---|---|---|
-| Method 1: rules | 1.000 | 0.978 | 0.949 | 0.750 |
-| Method 2: GNN (5 seeds) | 1.000 | 0.992 ± 0.002 | 0.986 ± 0.006 | 0.952 ± 0.018 |
-| Method 3: LLM, Claude Haiku | 0.990 | 0.971 | 0.951 | 1.000 |
-| Method 3: LLM, Claude Sonnet (larger) | 0.990 | 0.987 | 0.974 | 0.968 |
-| Method 3: Claude Sonnet, names hidden | 0.930 | 0.938 | 0.906 | 0.500 |
+| Method 1: Rules | 100.00 | 97.75 | 94.86 | 75.00 |
+| Method 2: GNN (5 Seeds) | 100.00 | 99.24 ± 0.16 | 98.65 ± 0.57 | 95.16 ± 1.85 |
+| Method 3: LLM, Claude Haiku | 99.00 | 97.09 | 95.11 | 100.00 |
+| Method 3: LLM, Claude Sonnet (Larger) | 99.00 | 98.73 | 97.35 | 96.80 |
+| Method 3: Claude Sonnet, Names Hidden | 93.00 | 93.79 | 90.65 | 50.00 |
 
