@@ -25,6 +25,7 @@ NAVY, ORANGE, RED = "2B4162", "FA9F42", "721817"
 INK, GRAY, LIGHT, WHITE = "1B2433", "5B6475", "F3F5F8", "FFFFFF"
 NAVY_T, ORANGE_T, RED_T = "E3E8F0", "FDEEDB", "F3E1E0"
 HEAD, BODY = "Cambria", "Calibri"
+MIN_FONT = 18          # no text on a slide is smaller than this (checked at the end of the script)
 
 # ---------------------------------------------------------------- data
 def J(f):
@@ -120,8 +121,7 @@ def title(s, t, color=NAVY, sub=None):
 
 def footer(s, dark=False):
     c = "B8C2D4" if dark else GRAY
-    text(s, "CSCE 811 Final Project  |  ER Diagram Validator", 0.6, H - 0.42, 6, 0.3, size=12, color=c)
-    text(s, f"{_n[0]}", W - 1.2, H - 0.42, 0.6, 0.3, size=12, color=c, align=PP_ALIGN.RIGHT)
+    text(s, f"{_n[0]}", W - 1.2, H - 0.45, 0.6, 0.35, size=MIN_FONT, color=c, align=PP_ALIGN.RIGHT)
 
 
 def pic(s, name, x, y, w=None, h=None):
@@ -131,7 +131,7 @@ def pic(s, name, x, y, w=None, h=None):
     return s.shapes.add_picture(f"{FIG}/{name}", Inches(x), Inches(y), **kw)
 
 
-def circle(s, x, y, d, label, fill=NAVY, color=WHITE, size=18):
+def circle(s, x, y, d, label, fill=NAVY, color=WHITE, size=20):
     c = box(s, x, y, d, d, fill=fill, shape=MSO_SHAPE.OVAL)
     tf = c.text_frame; tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
     tf.vertical_anchor = MSO_ANCHOR.MIDDLE
@@ -140,7 +140,7 @@ def circle(s, x, y, d, label, fill=NAVY, color=WHITE, size=18):
     return c
 
 
-def card(s, x, y, w, h, head, body, accent=NAVY, tint=LIGHT, head_size=20, body_size=16, num=None):
+def card(s, x, y, w, h, head, body, accent=NAVY, tint=LIGHT, head_size=22, body_size=18, num=None):
     box(s, x, y, w, h, fill=tint)
     ox = 0.25
     if num is not None:
@@ -150,7 +150,7 @@ def card(s, x, y, w, h, head, body, accent=NAVY, tint=LIGHT, head_size=20, body_
     text(s, body, x + 0.25, y + 0.95, w - 0.5, h - 1.1, size=body_size, color=INK, bullets=isinstance(body, list), space=8)
 
 
-def table(s, rows, x, y, w, h, col_w, size=14, head_fill=NAVY, bold_rows=(), tint_rows=None):
+def table(s, rows, x, y, w, h, col_w, size=18, head_fill=NAVY, bold_rows=(), tint_rows=None):
     shp = s.shapes.add_table(len(rows), len(rows[0]), Inches(x), Inches(y), Inches(w), Inches(h))
     t = shp.table
     tblPr = shp._element.graphic.graphicData.tbl.tblPr
@@ -188,9 +188,9 @@ text(s, [[("Apala Pramanik", {"bold": True}), ("   |   ", {"color": ORANGE}), ("
 text(s, "CSCE 811 Final Project, Defense Line  |  University of Nebraska–Lincoln", 0.8, 5.55, 9.2, 0.4, size=18, color="B8C2D4")
 text(s, REPO.replace("https://", ""), 0.8, 6.4, 9.2, 0.4, size=18, color=WHITE)
 qrcode.make(REPO, box_size=8, border=2).save("presentation/qr_repo.png")
-box(s, 10.35, 4.55, 2.5, 2.5, fill=WHITE)
-s.shapes.add_picture("presentation/qr_repo.png", Inches(10.45), Inches(4.65), Inches(2.3), Inches(2.3))
-text(s, "Scan For Code And Data", 10.35, 7.08, 2.5, 0.3, size=12, color="B8C2D4", align=PP_ALIGN.CENTER)
+box(s, 10.35, 4.5, 2.5, 2.5, fill=WHITE)
+s.shapes.add_picture("presentation/qr_repo.png", Inches(10.45), Inches(4.6), Inches(2.3), Inches(2.3))
+text(s, "Scan For Code", 10.35, 7.07, 2.5, 0.35, size=MIN_FONT, color="B8C2D4", align=PP_ALIGN.CENTER)
 
 # 2 Motivation ----------------------------------------------------------
 s = new_slide(notes=(
@@ -199,20 +199,20 @@ s = new_slide(notes=(
     "Our task: per relationship, say valid or not, which of seven error types, and a fix; the whole diagram is YES only if nothing is flagged. "
     "Likely question: why not just use a database to check? Answer: a database accepts a valid but semantically wrong foreign key."))
 title(s, "Why Key Errors In ER Diagrams Matter")
-ex = [("FK Points At A Non-Key Column", "Order.customer_id  →  Customer.name", "The referenced column is neither a primary key nor unique.", NAVY, NAVY_T),
-      ("FK And Key Differ In Data Type", "Order.customer_id (text)  →  Customer.id (int)", "Joins fail or silently drop rows.", ORANGE, ORANGE_T),
-      ("FK Points At The Wrong Table", "Order.customer_id  →  Product.id", "Structurally valid, so only names and values reveal the mistake.", RED, RED_T)]
+ex = [("FK Points At A Non-Key Column", ["Order.customer_id", "→ Customer.name"], "The referenced column is neither a key nor unique.", NAVY, NAVY_T),
+      ("FK And Key Differ In Data Type", ["customer_id: text", "→ Customer.id: int"], "Joins fail or silently drop rows.", ORANGE, ORANGE_T),
+      ("FK Points At The Wrong Table", ["Order.customer_id", "→ Product.id"], "Structurally valid: only names and values reveal it.", RED, RED_T)]
 for i, (hd, code, why, col_, tint) in enumerate(ex):
     x = 0.6 + i * 4.1
-    box(s, x, 1.55, 3.9, 3.35, fill=tint)
-    text(s, hd, x + 0.25, 1.75, 3.4, 0.9, size=21, bold=True, color=col_ if col_ != ORANGE else "9A5A0E", font=HEAD)
-    box(s, x + 0.25, 2.75, 3.4, 0.62, fill=WHITE)
-    text(s, code, x + 0.35, 2.75, 3.2, 0.62, size=14, color=INK, font="Courier New", anchor=MSO_ANCHOR.MIDDLE)
-    text(s, why, x + 0.25, 3.6, 3.4, 1.2, size=17, color=INK)
-box(s, 0.6, 5.2, W - 1.2, 1.65, fill=NAVY)
+    box(s, x, 1.5, 3.9, 3.55, fill=tint)
+    text(s, hd, x + 0.25, 1.65, 3.4, 0.9, size=22, bold=True, color=col_ if col_ != ORANGE else "9A5A0E", font=HEAD)
+    box(s, x + 0.25, 2.65, 3.4, 0.95, fill=WHITE)
+    text(s, code, x + 0.38, 2.65, 3.2, 0.95, size=MIN_FONT, color=INK, font="Courier New", anchor=MSO_ANCHOR.MIDDLE, space=0)
+    text(s, why, x + 0.25, 3.8, 3.4, 1.2, size=MIN_FONT, color=INK)
+box(s, 0.6, 5.3, W - 1.2, 1.55, fill=NAVY)
 text(s, [[("Task:  ", {"bold": True, "color": ORANGE}),
           ("for every relationship, decide whether its primary key and foreign key are defined correctly, name the error type (one of seven), "
-           "propose a fix, and return a YES/NO verdict for the whole diagram.", {"color": WHITE})]], 0.9, 5.35, W - 1.8, 1.4, size=21, anchor=MSO_ANCHOR.MIDDLE)
+           "propose a fix, and return a YES/NO verdict for the whole diagram.", {"color": WHITE})]], 0.9, 5.3, W - 1.8, 1.55, size=20, anchor=MSO_ANCHOR.MIDDLE)
 footer(s)
 
 # 3 Approach ---------------------------------------------------------------
@@ -222,8 +222,8 @@ s = new_slide(notes=(
     "Input: a diagram as text (SQL, SQLite, PlantUML, Mermaid or JSON); images are a later extension. Output: per relationship valid/error type/fix and a diagram YES/NO."))
 title(s, "Approach: Three Methods, One Scorer")
 pic(s, "fig1_pipeline.png", 0.6, 1.45, w=7.6)
-card(s, 9.0, 1.45, 3.75, 2.45, "Input", ["Diagram as text: SQL, SQLite, PlantUML, Mermaid, JSON", "Converted to one ER JSON"], accent=NAVY, tint=NAVY_T, body_size=15)
-card(s, 9.0, 4.1, 3.75, 2.75, "Output", ["Per relationship: valid, error type, fix", "Per diagram: YES or NO", "Same report for all methods"], accent="9A5A0E", tint=ORANGE_T, body_size=15)
+card(s, 9.0, 1.45, 3.75, 2.55, "Input", ["Diagram as text (4 formats)", "Converted to ER JSON"], accent=NAVY, tint=NAVY_T)
+card(s, 9.0, 4.2, 3.75, 2.65, "Output", ["Per relationship: valid, error type, fix", "Per diagram: YES or NO"], accent="9A5A0E", tint=ORANGE_T)
 text(s, "Same 569 test diagrams, same labels, same scoring code.", 0.6, 6.35, 8.4, 0.5, size=19, bold=True, color=NAVY, font=HEAD)
 footer(s)
 
@@ -236,12 +236,12 @@ s = new_slide(notes=(
     "(2) names hidden in half of the training diagrams so the model cannot rely on names; (3) a flag threshold chosen on validation databases. "
     "Likely question: why a GNN? The diagram is a graph, and the verdict depends on the surrounding structure. 62,472 parameters, trains in about 5 minutes on a CPU."))
 title(s, "Methods 1 And 2: Rules And GNN")
-card(s, 0.6, 1.5, 4.3, 5.3, "Method 1: Rules", ["Explicit PK/FK checks: key, type, junction table, cardinality", "Exact and explainable", "Instant: 0.02 ms per diagram", "Blind to a foreign key pointing at the wrong table"],
-     accent=NAVY, tint=NAVY_T, body_size=17)
+card(s, 0.6, 1.5, 4.3, 5.3, "Method 1: Rules", ["Explicit PK/FK checks", "Exact and explainable", "Instant: 0.02 ms per diagram", "Blind to a foreign key pointing at the wrong table"],
+     accent=NAVY, tint=NAVY_T)
 pic(s, "fig2_gnn.png", 5.4, 1.5, w=7.2)
-text(s, [[("Method 2 additions:  ", {"bold": True, "color": "9A5A0E"}), ("“another table fits better” evidence, names hidden in 50% of training diagrams, flag threshold chosen on validation databases", {})]],
-     5.4, 5.65, 7.35, 0.95, size=16)
-text(s, "62,472 parameters, 5 seeds, test split never used for tuning", 5.4, 6.55, 7.35, 0.4, size=14, color=GRAY, italic=True)
+text(s, [[("Added: ", {"bold": True, "color": "9A5A0E"}), ("evidence from other tables, names hidden in 50% of training, validated threshold", {})]],
+     5.4, 5.55, 7.35, 0.9, size=MIN_FONT)
+text(s, "62,472 parameters, 5 seeds, test never used for tuning", 5.4, 6.5, 7.35, 0.4, size=MIN_FONT, color=GRAY, italic=True)
 footer(s)
 
 # 5 Method 3 -----------------------------------------------------------------
@@ -252,19 +252,19 @@ s = new_slide(notes=(
     "We found a leak: the benchmark's relationship names spell out the original key, so we show only neutral ids R1, R2. A name-blind run renames tables T1.. and columns c1.. "
     "Haiku on the full test split, Sonnet on a 100-diagram subset. The temperature cannot be set through the tool we used."))
 title(s, "Method 3: LLM Prompting")
-parts = [("System Prompt", "Task, the seven error definitions, answer instruction", NAVY), ("Worked Examples", "Three solved training diagrams", ORANGE),
-         ("Diagram To Check", "Tables, one line per FK (R1, R2, ...), up to 20 sample rows", RED), ("Answer Form", "JSON: id, valid, error type, fix", NAVY)]
+parts = [("System Prompt", "Task, seven error definitions, answer rule", NAVY), ("Worked Examples", "Three solved training diagrams", ORANGE),
+         ("Diagram To Check", "Tables, FK lines R1, R2, ..., sample rows", RED), ("Answer Form", "JSON: id, valid, error type, fix", NAVY)]
 for i, (hd, bd, col_) in enumerate(parts):
     y = 1.5 + i * 1.32
     box(s, 0.6, y, 6.7, 1.15, fill=LIGHT)
     circle(s, 0.8, y + 0.28, 0.6, str(i + 1), fill=col_, size=22)
-    text(s, hd, 1.65, y + 0.1, 5.4, 0.45, size=21, bold=True, color=NAVY, font=HEAD)
-    text(s, bd, 1.65, y + 0.58, 5.4, 0.5, size=16, color=INK)
+    text(s, hd, 1.65, y + 0.08, 5.4, 0.45, size=22, bold=True, color=NAVY, font=HEAD)
+    text(s, bd, 1.65, y + 0.58, 5.5, 0.5, size=MIN_FONT, color=INK)
 card(s, 7.6, 1.5, 5.15, 5.2, "Design Choices", [
-    "Prompt chosen on 60 training diagrams only: few-shot, medium detail",
-    "Neutral ids R1, R2: relationship names would leak the answer",
+    "Prompt chosen on 60 training diagrams only",
+    "Neutral ids R1, R2: names would leak the answer",
     "Name-blind run: tables T1.., columns c1..",
-    "Rule-verified hybrid: rules decide first, the LLM adds only wrong-table errors"], accent=RED, tint=RED_T, body_size=17)
+    "Hybrid: rules first, the LLM adds wrong-table errors"], accent=RED, tint=RED_T)
 footer(s)
 
 # 6 Data ----------------------------------------------------------------------
@@ -274,21 +274,21 @@ s = new_slide(notes=(
     "The split is by database, so no schema appears in both train and test. Honest caveats: the errors are synthetic, and the clean bases were selected to pass the rules, which flatters the rules. "
     "Likely question: is it hard-coded to a dataset? No: any ER JSON works; importers exist for SQL, SQLite, PlantUML and Mermaid."))
 title(s, "Data: A Labeled Benchmark From Real Schemas")
-stats = [("375", "Real Databases", "Spider, Chinook, Northwind, Sakila", NAVY), ("169", "Clean Base Diagrams", "at least 2 foreign keys, pass the rules", NAVY),
-         ("1,000", "Labeled Diagrams", "1, 2 or 3 injected errors each", ORANGE), ("1,681", "Injected Errors", "erroneous relationships, each labeled", RED)]
+stats = [("375", "Real Databases", "from 4 sources", NAVY), ("169", "Clean Diagrams", "2+ foreign keys, rule-clean", NAVY),
+         ("1,000", "Labeled Diagrams", "1 to 3 errors each", ORANGE), ("1,681", "Injected Errors", "each one labeled", RED)]
 for i, (num, hd, sub, col_) in enumerate(stats):
     x = 0.6 + i * 3.08
     box(s, x, 1.5, 2.9, 2.55, fill=LIGHT)
     text(s, num, x, 1.65, 2.9, 1.0, size=50, bold=True, color=col_ if col_ != ORANGE else "C97A1B", font=HEAD, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, hd, x + 0.15, 2.7, 2.6, 0.45, size=19, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
-    text(s, sub, x + 0.2, 3.2, 2.5, 0.8, size=14, color=GRAY, align=PP_ALIGN.CENTER)
+    text(s, hd, x + 0.1, 2.7, 2.7, 0.45, size=20, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
+    text(s, sub, x + 0.15, 3.2, 2.6, 0.8, size=MIN_FONT, color=GRAY, align=PP_ALIGN.CENTER)
 box(s, 0.6, 4.3, 5.9, 2.5, fill=NAVY_T)
-text(s, "Split By Database", 0.85, 4.45, 5.4, 0.5, size=22, bold=True, color=NAVY, font=HEAD)
-text(s, ["431 training diagrams from 73 bases", "569 test diagrams from 96 bases", "No schema appears in both parts"], 0.85, 5.05, 5.4, 1.6, size=18, bullets=True)
+text(s, "Split By Database", 0.85, 4.45, 5.4, 0.5, size=24, bold=True, color=NAVY, font=HEAD)
+text(s, ["431 training diagrams (73 bases)", "569 test diagrams (96 bases)", "No schema in both parts"], 0.85, 5.05, 5.4, 1.6, size=MIN_FONT, bullets=True)
 box(s, 6.75, 4.3, 6.0, 2.5, fill=ORANGE_T)
-text(s, "Seven Error Types", 7.0, 4.45, 5.5, 0.5, size=22, bold=True, color="9A5A0E", font=HEAD)
-text(s, "FK target not a key  |  PK/FK swapped  |  FK type mismatch  |  FK wrong table  |  PK missing  |  Many-to-many without junction  |  Cardinality contradicts data",
-     7.0, 5.05, 5.5, 1.7, size=17)
+text(s, "Seven Error Types", 7.0, 4.45, 5.5, 0.5, size=24, bold=True, color="9A5A0E", font=HEAD)
+text(s, "FK target not a key, PK/FK swapped, FK type mismatch, FK wrong table, PK missing, many-to-many without junction, cardinality vs. data",
+     7.0, 5.05, 5.5, 1.7, size=MIN_FONT)
 footer(s)
 
 # 7 Main results ---------------------------------------------------------------
@@ -303,15 +303,15 @@ def mr(name, L):
     f = lambda g: f"{100 * S.fmean([g(r) for r in L]):.2f}" + (f" ± {100 * S.pstdev([g(r) for r in L]):.2f}" if len(L) > 1 else "")
     return [name, f(acc), f(det), f(wt), f(clean)]
 rows += [mr("Method 1: Rules", rules), mr("Method 2: GNN", gnn), mr("Rules + GNN (Wrong-Table Only)", hyb_g), mr("Method 3: LLM (Haiku)", llm), mr("Rules + LLM (Wrong-Table Only)", hyb_l)]
-table(s, rows, 0.6, 1.5, 12.15, 3.3, [4.15, 2.0, 2.0, 2.0, 2.0], size=17, bold_rows=(5,), tint_rows={5: ORANGE_T})
-call = [(pm(hyb_l, acc), "Best Diagram Accuracy", "Rules + LLM", ORANGE), (pm(llm, wt), "Best Wrong-Table F1 (Single)", "LLM, against " + pm(rules, wt) + " for rules", RED),
-        (pm(gnn, acc), "Best Single Method Accuracy", "GNN, mean of 5 seeds", NAVY)]
+table(s, rows, 0.6, 1.5, 12.15, 3.5, [4.15, 2.0, 2.0, 2.0, 2.0], size=18, bold_rows=(5,), tint_rows={5: ORANGE_T})
+call = [(pm(hyb_l, acc), "Best Accuracy", "Rules + LLM", ORANGE), (pm(llm, wt), "Best Wrong-Table F1", "LLM (rules: " + pm(rules, wt) + ")", RED),
+        (pm(gnn, acc), "Best Single Method", "GNN, mean of 5 seeds", NAVY)]
 for i, (num, hd, sub, acc_) in enumerate(call):
     x = 0.6 + i * 4.1
     box(s, x, 5.1, 3.95, 1.75, fill=LIGHT)
-    text(s, num, x + 0.2, 5.2, 3.55, 0.85, size=40, bold=True, color=acc_ if acc_ != ORANGE else "C97A1B", font=HEAD, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, hd, x + 0.2, 6.05, 3.55, 0.4, size=16, bold=True, color=NAVY)
-    text(s, sub, x + 0.2, 6.4, 3.55, 0.4, size=13, color=GRAY)
+    text(s, num, x + 0.2, 5.15, 3.55, 0.75, size=38, bold=True, color=acc_ if acc_ != ORANGE else "C97A1B", font=HEAD, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, hd, x + 0.2, 5.9, 3.55, 0.4, size=MIN_FONT, bold=True, color=NAVY)
+    text(s, sub, x + 0.2, 6.35, 3.55, 0.4, size=MIN_FONT, color=GRAY)
 footer(s)
 
 # 8 Per type and severity ----------------------------------------------------------
@@ -323,8 +323,8 @@ s = new_slide(notes=(
 title(s, "Results: Where Each Method Wins")
 pic(s, "fig3_per_type_f1.png", 0.55, 1.45, h=5.3)
 pic(s, "fig4_by_severity.png", 4.8, 1.45, h=5.3)
-card(s, 9.15, 1.5, 3.6, 5.3, "Take-Aways", ["Structural errors: all methods close to perfect", "Wrong table: rules 55.20%, GNN 90.08%, LLM 97.90%", "Rules weakest on single-error diagrams", "Learned methods: a few false alarms on clean diagrams"],
-     accent=NAVY, tint=NAVY_T, body_size=16)
+card(s, 9.15, 1.5, 3.6, 5.3, "Take-Aways", ["Structural errors: near perfect for all", "Wrong table: rules 55.20%, GNN 90.08%, LLM 97.90%", "Rules weakest on single errors", "Learned methods: a few false alarms"],
+     accent=NAVY, tint=NAVY_T)
 footer(s)
 
 # 9 Names ------------------------------------------------------------------------
@@ -335,9 +335,9 @@ s = new_slide(notes=(
     "The LLM keeps more without names (it can still compare sample values). The LLM verdict changed for 5.90% of relationships when names were hidden."))
 title(s, "Results: Do The Models Rely On Names?")
 pic(s, "fig5_name_reliance.png", 0.6, 1.45, w=8.2)
-card(s, 9.1, 1.5, 3.65, 5.3, "Yes, Strongly", [f"Wrong-table F1 with names hidden: GNN {pm(gnn_nn, wt)}, LLM {pm(llm_nn, wt)}", "Name masking in training makes the GNN more robust: 92.86% against 74.84%", "The LLM keeps more by comparing sample values"],
-     accent=RED, tint=RED_T, body_size=16)
-text(s, "Hatched = names visible, dotted = names hidden. Colour = model.", 0.6, 6.45, 8.2, 0.4, size=14, color=GRAY, italic=True)
+card(s, 9.1, 1.5, 3.65, 5.3, "Yes, Strongly", [f"Names hidden: wrong-table F1 GNN {pm(gnn_nn, wt)}, LLM {pm(llm_nn, wt)}", "Name masking in training helps: 92.86% vs. 74.84%", "LLM keeps more via sample values"],
+     accent=RED, tint=RED_T)
+text(s, "Hatched = names visible, dotted = names hidden.", 0.6, 6.4, 8.2, 0.4, size=MIN_FONT, color=GRAY, italic=True)
 footer(s)
 
 # 10 Complexity ---------------------------------------------------------------------
@@ -348,17 +348,17 @@ s = new_slide(notes=(
     "LLM 5.01 s per request with about 5,300 input tokens. Fitted log-log exponents: 0.91 (rules), 0.96 (GNN): both almost linear; the LLM latency barely depends on size because generating the answer dominates."))
 title(s, "Time And Computational Complexity")
 lt = CX["llm"]; fx = CX["fits"]; gt = CX["training"]
-rows = [["Method", "Asymptotic Time", "Median Per Diagram", "Exponent b (R²)"],
-        ["Rules", "O(C + R·r)", f"{CX['rules_ms']['median']:.3f} ms", f"{fx['rules_time_vs_R'][0]:.2f} ({fx['rules_time_vs_R'][1]:.2f})"],
-        ["GNN", "O(C·r + R·T·r + L·(T+C)·h²)", f"{CX['gnn_ms']['median']:.3f} ms", f"{fx['gnn_time_vs_R'][0]:.2f} ({fx['gnn_time_vs_R'][1]:.2f})"],
-        ["LLM", "O(n² + m·n)", f"{lt['seconds']['median']:.2f} s", f"{fx['llm_seconds_vs_C'][0]:.2f} ({fx['llm_seconds_vs_C'][1]:.2f})"]]
-table(s, rows, 0.6, 1.5, 7.6, 2.6, [1.2, 3.1, 1.8, 1.5], size=15)
-text(s, [f"GNN: {gt['seconds_per_epoch']:.2f} s per epoch, {CX['gnn_params']:,} parameters ({CX['gnn_file_kb']:.1f} KB), {CX['gnn_flops']['median'] / 1e6:.2f} MFLOPs per diagram",
-         f"LLM: {lt['input_tokens']['median']:,.0f} input and {lt['output_tokens']['median']:,.0f} output tokens per request, {fx['llm_in_tokens_vs_C_linear'][1]:.0f} tokens per column",
-         "Rules and GNN scale almost linearly; the LLM is about 10,566 times slower than the GNN"], 0.6, 4.4, 7.6, 2.4, size=16, bullets=True, space=10)
-box(s, 8.5, 1.5, 4.25, 5.3, fill=LIGHT)
-pic(s, "fig7_time_vs_size.png", 8.65, 1.65, w=3.95)
-text(s, "Time per diagram against number of relationships (log-log)", 8.65, 5.9, 3.95, 0.8, size=13, color=GRAY, italic=True, align=PP_ALIGN.CENTER)
+rows = [["Method", "Asymptotic Time", "Median", "Exponent b"],
+        ["Rules", "O(C + R·r)", f"{CX['rules_ms']['median']:.3f} ms", f"{fx['rules_time_vs_R'][0]:.2f}"],
+        ["GNN", "O(C·r + R·T·r + L·(T+C)·h²)", f"{CX['gnn_ms']['median']:.3f} ms", f"{fx['gnn_time_vs_R'][0]:.2f}"],
+        ["LLM", "O(n² + m·n)", f"{lt['seconds']['median']:.2f} s", f"{fx['llm_seconds_vs_C'][0]:.2f}"]]
+table(s, rows, 0.6, 1.5, 7.9, 2.9, [1.1, 3.6, 1.7, 1.5], size=MIN_FONT)
+text(s, [f"GNN: {gt['seconds_per_epoch']:.2f} s per epoch, {CX['gnn_params']:,} parameters",
+         f"LLM: {lt['input_tokens']['median']:,.0f} input tokens per request",
+         "Rules and GNN: almost linear; the LLM is 10,566 times slower than the GNN"], 0.6, 4.65, 7.9, 2.2, size=MIN_FONT, bullets=True, space=8)
+box(s, 8.8, 1.5, 3.95, 5.3, fill=LIGHT)
+pic(s, "fig7_time_vs_size.png", 8.9, 1.6, w=3.75)
+text(s, "Time vs. size (log-log)", 8.9, 5.75, 3.75, 0.4, size=MIN_FONT, color=GRAY, italic=True, align=PP_ALIGN.CENTER)
 footer(s)
 
 # 11 Highlights -----------------------------------------------------------------------
@@ -370,19 +370,19 @@ s = new_slide(notes=(
     "5: everything is repeatable and honest: 5 seeds, splits by database, prompt chosen on training data only, test never used for tuning, synthetic-error limitation stated."))
 title(s, "Highlights", color=WHITE)
 s.background.fill.fore_color.rgb = rgb(NAVY)
-hl = [("Best Of Both Worlds", f"Rules decide first, the LLM adds only wrong-table errors: {pm(hyb_l, acc)} accuracy, {pm(hyb_l, det)} detection F1"),
-      ("Evidence From Other Tables", "Compares a foreign key with all other tables: wrong-table F1 up from 80.44% to 90.36%"),
-      ("Names-Hidden Stress Test", "Name masking in training and a name-blind test show how much each method leans on names"),
-      ("A Leak Found And Removed", "Relationship names gave the answer to an LLM; prompts use neutral ids"),
-      ("Honest And Repeatable", "5 seeds, splits by database, prompts chosen on training data only, errors stated as synthetic")]
+hl = [("Best Of Both Worlds", f"Rules first, LLM for wrong-table errors: {pm(hyb_l, acc)} accuracy"),
+      ("Evidence From Other Tables", "Wrong-table F1 up from 80.44% to 90.36%"),
+      ("Names-Hidden Stress Test", "Shows how much each method leans on names"),
+      ("A Leak Found And Removed", "Names gave the answer away: prompts use neutral ids"),
+      ("Honest And Repeatable", "5 seeds, splits by database, prompts chosen on training data only, synthetic errors stated")]
 for i, (hd, bd) in enumerate(hl):
     col, row = i % 2, i // 2
     x = 0.6 + col * 6.15; y = 1.45 + row * 1.85
     w_ = 6.0 if i < 4 else 12.15
     box(s, x, y, w_, 1.7, fill="35507A" if False else "3A5483")
     circle(s, x + 0.25, y + 0.5, 0.7, str(i + 1), fill=ORANGE, color=INK, size=24)
-    text(s, hd, x + 1.2, y + 0.15, w_ - 1.4, 0.5, size=21, bold=True, color=WHITE, font=HEAD)
-    text(s, bd, x + 1.2, y + 0.7, w_ - 1.4, 0.9, size=16, color="E3E8F0")
+    text(s, hd, x + 1.2, y + 0.18, w_ - 1.4, 0.5, size=22, bold=True, color=WHITE, font=HEAD)
+    text(s, bd, x + 1.2, y + 0.75, w_ - 1.4, 0.85, size=MIN_FONT, color="E3E8F0")
 footer(s, dark=True)
 
 # 12 Conclusions ------------------------------------------------------------------------
@@ -394,14 +394,27 @@ s = new_slide(notes=(
     "Likely questions: Does it generalize? Any ER JSON works, importers for four formats. Why synthetic errors? Ground truth at scale; real mistakes may differ. "
     "How was the split made? By database. How do we know the LLM did not memorize Spider? The names-hidden result bounds this effect."))
 title(s, "Conclusions, Limits, And Next Steps")
-card(s, 0.6, 1.5, 4.0, 4.2, "Conclusions", ["Key errors in ER diagrams can be found automatically", "Wrong-table errors separate the methods", f"Best: rules + LLM ({pm(hyb_l, acc)}); cheap alternative: rules + GNN ({pm(hyb_g, acc)})"],
-     accent=NAVY, tint=NAVY_T, body_size=16)
-card(s, 4.8, 1.5, 4.0, 4.2, "Limits", ["Injected errors are synthetic", "Clean bases were selected to pass the rules", "About 100 wrong-table test cases", "Each LLM setting run once"], accent="9A5A0E", tint=ORANGE_T, body_size=16)
-card(s, 9.0, 1.5, 3.75, 4.2, "Next Steps", ["Diagrams as images", "Offense-line evasive errors", "Cross-validation over databases"], accent=RED, tint=RED_T, body_size=16)
+card(s, 0.6, 1.5, 4.0, 4.2, "Conclusions", ["Key errors can be found automatically", "Wrong-table errors separate the methods", f"Best: rules + LLM ({pm(hyb_l, acc)})"],
+     accent=NAVY, tint=NAVY_T)
+card(s, 4.8, 1.5, 4.0, 4.2, "Limits", ["Errors are synthetic", "Clean bases pass the rules", "About 100 wrong-table cases", "LLM settings run once"], accent="9A5A0E", tint=ORANGE_T)
+card(s, 9.0, 1.5, 3.75, 4.2, "Next Steps", ["Diagrams as images", "Evasive errors (offense line)", "Cross-validation"], accent=RED, tint=RED_T)
 box(s, 0.6, 5.95, W - 1.2, 0.95, fill=NAVY)
-text(s, [[("Questions?   ", {"bold": True, "color": ORANGE}), ("Code, data and report:  " + REPO.replace("https://", ""), {"color": WHITE})]], 0.9, 5.95, W - 1.8, 0.95, size=22, anchor=MSO_ANCHOR.MIDDLE)
+text(s, [[("Questions?   ", {"bold": True, "color": ORANGE}), (REPO.replace("https://", ""), {"color": WHITE})]], 0.9, 5.95, W - 1.8, 0.95, size=22, anchor=MSO_ANCHOR.MIDDLE)
 footer(s)
 
+# every run on every slide (shapes and tables) must be at least MIN_FONT points
+small = []
+for n_, sl in enumerate(prs.slides, 1):
+    for sh in sl.shapes:
+        frames = [sh.text_frame] if sh.has_text_frame else []
+        if getattr(sh, "has_table", False) and sh.has_table:
+            frames += [c.text_frame for r in sh.table.rows for c in r.cells]
+        for tf in frames:
+            for p in tf.paragraphs:
+                for r in p.runs:
+                    if r.text.strip() and (r.font.size is None or r.font.size.pt < MIN_FONT):
+                        small.append((n_, r.text[:30], r.font.size))
+assert not small, f"text smaller than {MIN_FONT} pt: {small}"
 os.makedirs("presentation", exist_ok=True)
 prs.save(OUT)
 print("wrote", OUT, "with", len(prs.slides), "slides")

@@ -1,6 +1,7 @@
 # presentation/: the slides (mini poster)
 `ER_Validator_Slides.pptx` has 12 slides (16:9): title and members, motivation, approach and pipeline, methods 1 and 2, method 3 (LLM prompt structure), data,
 main results, per-type and per-severity results, name reliance, time and computational complexity, highlights, conclusions and limits.
+All slide text is at least 18 pt (the build script stops with an error if any text is smaller; text inside the figures is part of the images).
 Speaker notes (talking points and likely questions) are in the notes of every slide.
 
 Rebuild from the saved results (every number on the slides is read from `results/*.json`, the figures from `paper/figures/`):
