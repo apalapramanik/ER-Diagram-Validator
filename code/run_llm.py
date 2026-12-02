@@ -139,7 +139,9 @@ if a.stage in ("strong", "all"):
     subprocess.run([PY, "code/evaluate.py", "--methods", "rules", "--sample", str(a.strong_n), "--tag", f"_n{a.strong_n}"], check=True)
     keys = [f"llm{tag}", f"llm_nonames{tag}", f"llm_verified{tag}", f"llm_cheap_n{a.strong_n}", f"rules_n{a.strong_n}"]
     try:
-        import torch  # noqa: F401  (the GNN needs it; without it only the rules are rescored on the subset)
+        import importlib.util
+        if importlib.util.find_spec("torch") is None:      # the GNN needs torch; without it only the rules are rescored on the subset
+            raise ImportError("torch")
         for s in range(5):              # the 5 default GNN models from run_ablations.py, on the same subset
             subprocess.run([PY, "code/evaluate.py", "--methods", "gnn", "--gnn", f"models/default_s{s}.pt", "--sample",
                             str(a.strong_n), "--tag", f"_n{a.strong_n}_s{s}"], check=True)

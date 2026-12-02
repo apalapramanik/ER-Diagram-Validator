@@ -68,7 +68,7 @@ def run(keys_, train_mode):
             loss = ce(logit, y)
             if train_mode and a.consistency > 0:
                 prob = torch.softmax(logit, 1)
-                off, pos, clean_pos = 0, {}, {}
+                off, pos = 0, {}
                 # matched pairs: unchanged (label 0) relationships of corrupted diagrams vs the clean twin
                 for p, g in zip(items, graphs):
                     for j, r in enumerate(g["rels"]):

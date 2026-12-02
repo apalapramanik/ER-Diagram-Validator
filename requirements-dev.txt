@@ -1,0 +1,5 @@
+# extra packages for tests, linting and the slides (not needed to run the methods)
+pyflakes>=3.2
+python-pptx>=1.0
+qrcode>=8.0
+defusedxml>=0.7

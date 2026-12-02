@@ -17,7 +17,7 @@ WHAT IS NEW HERE
      report results with and without names.
   3. Data evidence (inclusion dependency) as an input.
 """
-import difflib, random, re, zlib
+import difflib, re, zlib
 import numpy as np
 import torch
 import torch.nn as nn

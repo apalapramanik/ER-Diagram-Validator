@@ -7,7 +7,6 @@ standard_report(diagram, flags) -> {
 `flags` is a list of (relationship_name, error_type, fix) chosen by the method.
 Having one format lets a single evaluation script score all methods the same way.
 """
-from .mutate import CORE_TYPES
 
 # Method 1 reports its own rule names; this table maps them onto the core error types.
 RULE_TO_TYPE = {
