@@ -1,0 +1,110 @@
+<!doctype html><html><head><meta charset="utf-8"><title>ER Diagram Validator Poster</title>
+<style>
+@page{size:36in 24in;margin:0}
+:root{--navy:#2b4162;--orange:#fa9f42;--red:#721817;--ink:#1d2433;--soft:#f4f5f8;--line:#d9dde6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:3456px;height:2304px;background:#fff;color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;font-size:30px;line-height:1.28;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.poster{width:3456px;height:2304px;display:flex;flex-direction:column;overflow:hidden}
+header{background:var(--navy);color:#fff;padding:26px 90px 34px;display:flex;align-items:center;gap:70px;position:relative}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(90deg,var(--navy) 0 33.3%,var(--orange) 33.3% 66.6%,var(--red) 66.6%)}
+header .t{flex:1}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:96px;line-height:1.05;font-weight:700;letter-spacing:.5px}
+.sub{font-size:42px;margin-top:12px;color:#dfe5f0}
+.who{font-size:34px;margin-top:14px;color:var(--orange);font-weight:600}
+.qrbox{background:#fff;color:var(--navy);border-radius:28px;padding:22px 24px 16px;text-align:center;width:260px}
+.qrbox img{width:210px;height:210px;display:block;margin:0 auto}
+.qrbox b{display:block;font-size:26px;margin-top:8px}.qrbox span{font-size:24px;color:#555}
+main{flex:1;zoom:.93;display:grid;grid-template-columns:1fr 1.05fr 1.05fr;gap:36px;padding:34px 70px 26px;min-height:0}
+.col{display:flex;flex-direction:column;gap:26px;min-height:0}
+section{background:var(--soft);border:3px solid var(--line);border-radius:26px;padding:22px 30px 24px}
+section.white{background:#fff}
+h2{font-family:Georgia,serif;font-size:50px;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:18px}
+h2 i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:var(--navy);color:#fff;font-family:Arial;font-size:34px;font-weight:700}
+h2.o i{background:var(--orange);color:#1d2433}h2.r i{background:var(--red)}
+p{margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:10px 0 8px}
+.stat{background:#fff;border:3px solid var(--line);border-radius:20px;text-align:center;padding:16px 8px}
+.stat b{display:block;font-family:Georgia,serif;font-size:62px;color:var(--navy);line-height:1}
+.stat span{font-size:27px;color:#555}
+.stat.o b{color:#d9791a}.stat.r b{color:var(--red)}
+img.fig{width:100%;display:block;border-radius:14px}
+.cap{font-size:25px;color:#555;margin-top:8px;text-align:center}
+ul{margin-left:42px}li{margin-bottom:8px}
+.err{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:28px;margin-top:6px}
+.err div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 14px}.err b{color:var(--red)}
+.cards{display:flex;flex-direction:column;gap:20px}
+.card{background:#fff;border-radius:20px;border:3px solid;padding:18px 26px}
+.card h3{font-size:36px;margin-bottom:6px}
+.card.n{border-color:var(--navy)}.card.n h3{color:var(--navy)}
+.card.o{border-color:var(--orange)}.card.o h3{color:#c4690c}
+.card.r{border-color:var(--red)}.card.r h3{color:var(--red)}
+.card p{font-size:26px;margin:0}
+table{border-collapse:collapse;width:100%;font-size:29px;background:#fff}
+th{background:var(--navy);color:#fff;padding:12px 10px;text-align:center;font-size:27px}
+th:first-child,td:first-child{text-align:left}
+td{padding:11px 10px;text-align:center;border-bottom:2px solid var(--line)}
+tr.hl td{background:#fff1de;font-weight:700}
+td.m{font-weight:700;color:var(--navy)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.call{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.call div{border-radius:18px;padding:12px 14px;text-align:center;color:#fff;font-size:26px}
+.call b{display:block;font-family:Georgia,serif;font-size:46px;line-height:1.1}
+footer{background:var(--soft);border-top:4px solid var(--line);padding:16px 70px 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;font-size:27px;line-height:1.25}.tk{background:#fff;border-top:10px solid;border-radius:16px;padding:12px 20px 14px}.tk h4{margin-bottom:2px}
+footer h4{font-family:Georgia,serif;font-size:36px;color:var(--navy);margin-bottom:6px}
+.takeaway{background:var(--navy);color:#fff;border-radius:26px;padding:18px 36px}
+.takeaway h2{color:var(--orange)}.takeaway li{font-size:29px;margin-bottom:4px}
+.small{font-size:26px;color:#555}
+</style></head><body><div class="poster">
+<header>
+ <div class="t"><h1>Catching Broken Keys in ER Diagrams</h1>
+ <div class="sub">Rules vs. Relational GNN vs. LLM Prompting for Primary-Key / Foreign-Key Validation</div>
+ <div class="who">Apala Pramanik &nbsp;·&nbsp; Avhishek Biswas &nbsp;·&nbsp; CSCE 811 Data Modeling, University of Nebraska&#8211;Lincoln</div></div>
+ <div class="qrbox"><img src="qr.png"><b>Scan For The Full Project</b><span>Code · Data · Paper</span></div>
+</header>
+<main>
+<div class="col">
+ <section><h2><i>1</i>The Problem</h2>
+  <p>An ER diagram with a wrong key looks fine but breaks the database built from it. We check <b>every relationship</b>: is it valid, which error is it, how to fix it, and is the whole diagram <b>YES / NO</b>?</p>
+  <div class="err"><div><b>FK_TARGET_NOT_KEY</b> FK hits a non-key</div><div><b>PK_FK_SWAPPED</b> sides reversed</div><div><b>FK_TYPE_MISMATCH</b> types differ</div><div><b>FK_WRONG_TARGET</b> wrong table</div><div><b>PK_MISSING</b> no primary key</div><div><b>MN_NO_JUNCTION</b> M:N, no junction</div><div style="grid-column:span 2"><b>CARDINALITY_DATA_MISMATCH</b> declared cardinality contradicts rows</div></div>
+ </section>
+ <section class="white"><h2><i>2</i>Pipeline</h2><img class="fig" src="../../paper/figures/fig1_pipeline.png" style="width:80%;margin:0 auto"></section>
+ <section><h2><i>3</i>Benchmark</h2>
+  <div class="stats"><div class="stat"><b>375</b><span>Real Databases</span></div><div class="stat"><b>169</b><span>Clean Bases</span></div><div class="stat o"><b>1,000</b><span>Diagrams</span></div><div class="stat r"><b>1,681</b><span>Wrong Keys</span></div></div>
+  <p style="margin-top:12px;font-size:29px">Spider, Chinook, Northwind and Sakila schemas; 1–3 of 7 errors injected per diagram. <b>Split by database:</b> 431 train / <b>569 test</b> diagrams, no schema in both.</p>
+ </section>
+</div>
+<div class="col">
+ <section><h2 class="o"><i>4</i>Three Methods, One Benchmark</h2>
+  <div class="cards">
+   <div class="card n"><h3>Method 1: Rules</h3><p>Exact checks on keys, types, junctions and sample rows. Perfect precision, but cannot tell <i>which</i> table a broken FK should point to.</p></div>
+   <div class="card o"><h3>Method 2: Relational GNN</h3><p>Tables, columns and relationships become a typed graph; 2 R-GCN layers (hidden 64, 62,472 parameters) label every relationship. Names masked 50% of the time; "another table fits better" evidence; threshold chosen on validation; 5 seeds.</p></div>
+   <div class="card r"><h3>Method 3: LLM Prompting</h3><p>Schema as text + few-shot prompt, neutral relationship ids, name-blind run, rule-verified hybrid. Claude Haiku on the full test split.</p></div>
+  </div></section>
+ <section class="white"><h2 class="o"><i>5</i>How The GNN Sees A Diagram</h2><img class="fig" src="../../paper/figures/fig2_gnn.png" style="width:76%;margin:0 auto"></section>
+ <section><h2 class="r"><i>6</i>Cost: Time &amp; Compute</h2>
+  <table><tr><th>Method</th><th>Complexity</th><th>Per Diagram</th></tr>
+  <tr><td>Rules</td><td>O(C + R·r)</td><td>0.023 ms</td></tr>
+  <tr><td>GNN</td><td>O(C·r + R·T·r + L(T+C)h²)</td><td>0.474 ms · 2.10 MFLOPs</td></tr>
+  <tr><td>LLM</td><td>O(n² + m·n)</td><td>5.01 s</td></tr></table>
+  <p class="small" style="margin-top:10px">C columns, R relationships, T tables, L layers, h hidden size, n prompt tokens, m output tokens.</p></section>
+</div>
+<div class="col">
+ <section><h2><i>7</i>Test Results (569 Diagrams, %)</h2>
+ <table><tr><th>Method</th><th>Diagram Acc.</th><th>Detect F1</th><th>Wrong-Table F1</th></tr>
+ <tr><td>Rules</td><td>96.49</td><td>96.34</td><td>55.20</td></tr>
+ <tr><td>GNN (5 Seeds)</td><td>99.16 ± 0.13</td><td>98.51</td><td>90.08 ± 1.75</td></tr>
+ <tr><td>LLM (Haiku)</td><td>98.59</td><td>98.10</td><td>97.90</td></tr>
+ <tr class="hl"><td>Rules + LLM</td><td>99.47</td><td>99.43</td><td>98.40</td></tr></table>
+ <div class="call"><div style="background:var(--navy)"><b>100.00%</b>Rules Clean Acc.</div><div style="background:#d9791a"><b>97.92%</b>GNN Clean Acc.</div><div style="background:var(--red)"><b>99.00%</b>LLM Clean Acc.</div></div>
+ <div class="call" style="grid-template-columns:1fr 1fr"><div style="background:#8a93a6"><b>43.32%</b>GNN Wrong-Table F1, Names Hidden</div><div style="background:#8a93a6"><b>59.30%</b>LLM Wrong-Table F1, Names Hidden</div></div>
+ </section>
+ <section class="white"><div class="two" style="grid-template-columns:1fr 1fr;gap:20px"><div><h2 style="font-size:44px"><i style="width:56px;height:56px;font-size:32px">8</i>F1 By Error Type</h2><img class="fig" src="../../paper/figures/fig3_per_type_f1.png"></div><div><h2 class="r" style="font-size:44px"><i style="width:56px;height:56px;font-size:26px">9</i>Runtime Vs. Size</h2><img class="fig" src="../../paper/figures/fig7_time_vs_size.png"><p class="small" style="margin-top:12px">Rules and GNN grow slowly with diagram size; the LLM is dominated by prompt length.</p></div></div></section>
+</div>
+</main>
+<footer>
+ <div class="tk" style="border-top-color:var(--navy)"><h4>Rules</h4>Fast, never a false alarm, but find the right target for only 55.20% of wrong-table keys.</div>
+ <div class="tk" style="border-top-color:var(--orange)"><h4>GNN</h4>Best single cheap model (99.16% accuracy), yet relies on names to find the correct table.</div>
+ <div class="tk" style="border-top-color:var(--red)"><h4>LLM &amp; Hybrid</h4>Best intent (97.90% wrong-table F1), far slower; <b>Rules + LLM</b> is best overall: <b>99.47%</b>.</div>
+ <div class="tk" style="border-top-color:#8a93a6"><h4>Caveat</h4>Errors are injected by program; clean bases pass the rules, so learned-method clean accuracy is the real false-alarm measure.</div>
+</footer>
+</div></body></html>

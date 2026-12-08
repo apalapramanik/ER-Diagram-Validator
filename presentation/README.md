@@ -11,3 +11,13 @@ Rebuild from the saved results (every number on the slides is read from `results
 ```
 To get a PDF, open the .pptx in PowerPoint (File, Save As, PDF).
 Colors: navy 2b4162, orange fa9f42, dark red 721817 (the same as the figures). Fonts: Cambria for titles, Calibri for text.
+
+## Poster
+
+`poster/poster.html` is a one-sheet poster (36 x 24 in) with a QR code (`poster/qr.png`) that links to this repository. It uses the figures in `paper/figures/`. Export with Chrome:
+
+```
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --print-to-pdf=presentation/poster/poster.pdf file://$PWD/presentation/poster/poster.html
+```
+
+The ready-made files are `poster/poster.pdf` and `poster/poster.png`.
