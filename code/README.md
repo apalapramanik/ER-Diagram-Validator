@@ -15,7 +15,7 @@ Setup: see `../README.md`. Parameters of every script: `../README.md` section 6.
 | `run_improvements.py` | compares the GNN with and without its two improvements | | `models/`, `results/` |
 | `run_llm.py` | Method 3 experiments: cost estimate, prompt choice on train, test run, stronger model on a subset | `data/dataset/`, API | `results/llm_*`, `results/llm_cache.jsonl`, `results/llm_summary.json` |
 | `measure_complexity.py` | time and computational complexity of the three methods: per-diagram timings, GNN FLOPs and parameters, LLM tokens and latency, log-log exponents, training time | `data/dataset/`, `models/`, `results/llm_cache.jsonl` | `results/complexity.json` |
-| `make_submission_zip.py` | builds the submission folder: per member `Report-CSE811-First-Last.pdf` and `Code-CSE811-First-Last.zip` (code, mini poster PDF, slides, README.txt, default GNN, a toy benchmark of 20 test diagrams) | `data/dataset/`, `models/gnn.pt`, `presentation/` | the folder `submission/` (one subfolder per member, `Booth_Materials/`, `README.txt`) |
+| `make_submission_zip.py` | builds the submission folder: `Upload/Report-CSE811-<names>.pdf` and `Upload/Code-CSE811-<names>.zip` (code, mini poster PDF, slides, README.txt, default GNN, a toy benchmark of 20 test diagrams) | `data/dataset/`, `models/gnn.pt`, `presentation/` | the folder `submission/` (`Upload/`, `Booth_Materials/`, `README.txt`) |
 | `make_combined_report.py` | writes `docs/RESULTS_REPORT.md`, one report comparing rules, GNN and LLM on the same test diagrams | `results/` | `docs/RESULTS_REPORT.md` |
 | `make_paper_assets.py` | builds the paper tables and figures from the results | `results/`, `models/*_history.json` | `paper/` |
 

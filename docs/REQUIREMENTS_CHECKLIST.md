@@ -19,7 +19,7 @@ Last checked 2026-12-02. "Done" means the evidence file exists in this repositor
 |---|---|---|
 | Paper as a separate PDF | Done | `paper/final-paper.pdf` (+ `.docx`): 7 pages of text plus references, GitHub link under the authors |
 | Poster/slides (6 or more pages: title and members, motivation, method, data, results, highlights) | Done | `presentation/ER_Validator_Slides.pptx`, 12 slides; export to PDF from PowerPoint if wanted |
-| Zip with slides, code, README, small toy data | Done | `python code/make_submission_zip.py` -> `submission/<First-Last>/Code-CSE811-<First-Last>.zip` (5.1 MB, self-contained, checked; named as the course asks; the script also builds the `Report-CSE811-<First-Last>.pdf` copies and `submission/Booth_Materials/`) |
+| Zip with slides, code, README, small toy data | Done | `python code/make_submission_zip.py` -> `submission/Upload/Code-CSE811-<names>.zip` (5.1 MB, self-contained, checked; named as the course asks; the script also builds `submission/Upload/Report-CSE811-<names>.pdf` and `submission/Booth_Materials/`) |
 | README: how to run on toy data, expected input and output, example commands, parameters | Done | `README.txt` at the top of the zip (toy-data run with expected output, input and output) and `README.md` (all parameters) |
 | No external links in the zip except for big data | Done | only the Spider/Chinook/Northwind/Sakila download pointers and the repository link |
 

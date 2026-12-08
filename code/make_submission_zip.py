@@ -1,9 +1,9 @@
 """Builds the submission folder and the zip for Canvas. Usage (from the project root):
     ./.venv/bin/python code/make_submission_zip.py [--members Apala-Pramanik,Avhishek-Biswas] [--per-group 5]
-The course asks for two separate uploads per student:
-    (1) Report-CSE811-First-Last.pdf   the paper
-    (2) Code-CSE811-First-Last.zip     source code, mini poster (PDF) and a README with the toy-data run
-so, for every member, the folder submission/<First-Last>/ gets both files (the contents are the same for all members).
+The course asks for two separate uploads, one copy per team (both names in the file names):
+    (1) Report-CSE811-First-Last_First-Last.pdf   the paper
+    (2) Code-CSE811-First-Last_First-Last.zip     source code, mini poster (PDF) and a README with the toy-data run
+Both files are written to submission/Upload/.
 The zip is self-contained and carries no link to a code host: inside it, ``data/dataset`` holds a small labeled toy benchmark (a fixed
 random subset of the test diagrams: --per-group clean diagrams and --per-group diagrams for each of 1, 2 and 3 injected errors),
 so the commands in README.txt run in seconds. It leaves out data/raw, data/clean, the 30 research models, the LLM answer cache and the
@@ -20,7 +20,7 @@ import zipfile
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--per-group", type=int, default=5)
-ap.add_argument("--members", default="Apala-Pramanik,Avhishek-Biswas", help="First-Last names, comma separated, one upload set each")
+ap.add_argument("--members", default="Apala-Pramanik,Avhishek-Biswas", help="First-Last names of the team, comma separated")
 ap.add_argument("--course", default="CSE811")
 a = ap.parse_args()
 members = [m.strip() for m in a.members.split(",") if m.strip()]
@@ -94,7 +94,7 @@ def readme_text(stage):
 
     README_TXT = f"""CSCE 811 final project: automatic validation of primary and foreign keys in ER diagrams (Defense line)
 Team: Apala Pramanik, Avhishek Biswas
-The report is a separate upload (Report-{a.course}-First-Last.pdf); a copy is in paper/final-paper.pdf.
+The report is a separate upload (Report-{a.course}-<names>.pdf); a copy is in paper/final-paper.pdf.
 
 1. WHAT IS IN THIS ZIP
   code/        all programs (code/erval/ is the package: Method 1 rules, Method 2 GNN, Method 3 LLM, importers, error injection)
@@ -174,15 +174,12 @@ build_zip(f"{stage}/first.zip", "placeholder")
 with zipfile.ZipFile(f"{stage}/first.zip") as z:
     z.extractall(f"{stage}/pkg")
 README_FINAL = readme_text(f"{stage}/pkg")
-for k, name in enumerate(members):
-    d = f"{ROOT}/{name}"
-    os.makedirs(d)
-    shutil.copy("paper/final-paper.pdf", f"{d}/Report-{a.course}-{name}.pdf")
-    if k == 0:
-        build_zip(f"{d}/Code-{a.course}-{name}.zip", README_FINAL)
-        first = f"{d}/Code-{a.course}-{name}.zip"
-    else:
-        shutil.copy(first, f"{d}/Code-{a.course}-{name}.zip")
+team = "_".join(members)                                        # one copy per team, both names in the file names
+d = f"{ROOT}/Upload"
+os.makedirs(d)
+shutil.copy("paper/final-paper.pdf", f"{d}/Report-{a.course}-{team}.pdf")
+first = f"{d}/Code-{a.course}-{team}.zip"
+build_zip(first, README_FINAL)
 booth = f"{ROOT}/Booth_Materials"
 os.makedirs(booth)
 for it in ["presentation/ER_Validator_Slides.pptx", "presentation/ER_Validator_Slides.pdf", "presentation/poster/poster.pdf",
@@ -190,10 +187,10 @@ for it in ["presentation/ER_Validator_Slides.pptx", "presentation/ER_Validator_S
     if os.path.exists(it):
         shutil.copy(it, f"{booth}/{os.path.basename(it)}")
 with open(f"{ROOT}/README.txt", "w") as f:
-    f.write(f"""CSCE 811 final project, Team 36. Two separate uploads on Canvas (the same two files for each member; each uploads under their own name):
-  {members[0]}/Report-{a.course}-{members[0]}.pdf   (1) the report, research paper format, both teammates as authors
-  {members[0]}/Code-{a.course}-{members[0]}.zip     (2) source code + mini poster (PDF) + README.txt with the toy-data run
-""" + "".join(f"  {m}/  the same two files named for {m}\n" for m in members[1:]) + """
+    f.write(f"""CSCE 811 final project, Team 36. One team submits one copy: two separate uploads on Canvas, both in Upload/:
+  Upload/Report-{a.course}-{team}.pdf   (1) the report, research paper format, both teammates as authors
+  Upload/Code-{a.course}-{team}.zip     (2) source code + mini poster (PDF) + README.txt with the toy-data run
+
 Booth_Materials/ is for the booth only (not uploaded): slides, poster, table sign, vote sign (print at 100% scale, US Letter for the signs).
 
 Rebuild everything:  ./.venv/bin/python code/make_submission_zip.py
