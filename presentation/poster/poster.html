@@ -54,13 +54,13 @@ footer h4{font-family:Georgia,serif;font-size:36px;color:var(--navy);margin-bott
 .takeaway{background:var(--navy);color:#fff;border-radius:26px;padding:18px 36px}
 .takeaway h2{color:var(--orange)}.takeaway li{font-size:29px;margin-bottom:4px}
 .small{font-size:26px;color:#555}
-.steps{display:flex;flex-direction:column;gap:14px}
-.step{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start;background:#fff;border:3px solid var(--red);border-radius:16px;padding:12px 20px}
+.steps{display:flex;flex-direction:column;gap:20px}
+.step{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start;background:#fff;border:3px solid var(--red);border-radius:16px;padding:16px 22px}
 .step i{font-style:normal;background:var(--red);color:#fff;border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font:700 30px Arial}
 .step b{display:block;font-size:34px;color:var(--red);line-height:1.15}
-.step span{font-size:29px;line-height:1.25}
-code{font-family:Menlo,Courier,monospace;font-size:24px;background:#f1f2f6;border-radius:6px;padding:2px 8px}
-.note{font-size:29px;margin-top:12px;line-height:1.28}
+.step span{font-size:31px;line-height:1.25}
+code{font-family:Menlo,Courier,monospace;font-size:26px;background:#f1f2f6;border-radius:6px;padding:2px 8px}
+.note{font-size:31px;margin-top:16px;line-height:1.28}
 .abl td,.abl th{font-size:26px;padding:10px 8px}
 </style></head><body><div class="poster">
 <header>
@@ -75,7 +75,7 @@ code{font-family:Menlo,Courier,monospace;font-size:24px;background:#f1f2f6;borde
   <p>An ER diagram with a wrong key looks fine but breaks the database built from it. We check <b>every relationship</b>: is it valid, which error is it, how to fix it, and is the whole diagram <b>YES / NO</b>?</p>
   <div class="err"><div><b>FK_TARGET_NOT_KEY</b> FK hits a non-key</div><div><b>PK_FK_SWAPPED</b> sides reversed</div><div><b>FK_TYPE_MISMATCH</b> types differ</div><div><b>FK_WRONG_TARGET</b> wrong table</div><div><b>PK_MISSING</b> no primary key</div><div><b>MN_NO_JUNCTION</b> M:N, no junction</div><div style="grid-column:span 2"><b>CARDINALITY_DATA_MISMATCH</b> declared cardinality contradicts rows</div></div>
  </section>
- <section class="white"><h2><i>2</i>Pipeline</h2><img class="fig" src="../../paper/figures/fig1_pipeline.png" style="width:80%;margin:0 auto"></section>
+ <section class="white"><h2><i>2</i>Pipeline</h2><img class="fig" src="../../paper/figures/fig1_pipeline.png" style="width:100%;margin:0 auto"></section>
  <section><h2><i>3</i>Benchmark</h2>
   <div class="stats"><div class="stat"><b>375</b><span>Real Databases</span></div><div class="stat"><b>169</b><span>Clean Bases</span></div><div class="stat o"><b>1,000</b><span>Diagrams</span></div><div class="stat r"><b>1,681</b><span>Wrong Keys</span></div></div>
   <p style="margin-top:12px;font-size:29px">Spider, Chinook, Northwind and Sakila schemas; 1–3 of 7 errors injected per diagram. <b>Split by database:</b> 431 train / <b>569 test</b> diagrams, no schema in both.</p>
