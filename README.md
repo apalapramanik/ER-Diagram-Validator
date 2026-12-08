@@ -87,7 +87,7 @@ Run the tests (13 tests, about 1 second; extra tools for tests, linting and slid
 PYTHONPATH=code ./.venv/bin/python -m unittest discover -s tests
 ./.venv/bin/python -m pyflakes code tests
 ```
-Submission zip (slides, code, README, a toy benchmark of 20 diagrams, the default GNN): `./.venv/bin/python code/make_submission_zip.py`.
+Submission folder and zip (slides, poster, code, README, a toy benchmark of 20 diagrams, the default GNN): `./.venv/bin/python code/make_submission_zip.py` (writes `submission/`).
 
 ## 3. Input
 A diagram as text, converted to the standard **ER JSON** (`code/erval/model.py`). `code/convert.py` accepts `.json`, `.sql` (DDL),

@@ -19,7 +19,7 @@ Last checked 2026-12-02. "Done" means the evidence file exists in this repositor
 |---|---|---|
 | Paper as a separate PDF | Done | `paper/final-paper.pdf` (+ `.docx`): 7 pages of text plus references, GitHub link under the authors |
 | Poster/slides (6 or more pages: title and members, motivation, method, data, results, highlights) | Done | `presentation/ER_Validator_Slides.pptx`, 12 slides; export to PDF from PowerPoint if wanted |
-| Zip with slides, code, README, small toy data | Done | `python code/make_submission_zip.py` -> `submission/ER_Validator_Submission.zip` (2.3 MB, self-contained, checked) |
+| Zip with slides, code, README, small toy data | Done | `python code/make_submission_zip.py` -> `submission/2_Canvas_Zip/ER_Validator_Submission.zip` (4.0 MB, self-contained, checked; the script also builds `submission/1_Canvas_Paper_PDF/` and `submission/3_Booth_Materials/`) |
 | README: how to run on toy data, expected input and output, example commands, parameters | Done | `README.md` sections 1 to 6; `SUBMISSION.md` inside the zip |
 | No external links in the zip except for big data | Done | only the Spider/Chinook/Northwind/Sakila download pointers and the repository link |
 

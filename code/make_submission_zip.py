@@ -1,6 +1,11 @@
 """Builds the submission zip: slides, code, README, tests, the default trained GNN, a small toy benchmark and toy diagram.
 Usage (from the project root):
-    ./.venv/bin/python code/make_submission_zip.py [--per-group 5] [--out submission/ER_Validator_Submission.zip]
+    ./.venv/bin/python code/make_submission_zip.py [--per-group 5]
+Builds the whole submission folder (submission/, not tracked by git):
+    submission/README.txt                                  what to upload where
+    submission/1_Canvas_Paper_PDF/final-paper.pdf          the paper, uploaded as a separate PDF
+    submission/2_Canvas_Zip/ER_Validator_Submission.zip    the zip (slides, poster, code, README, toy data)
+    submission/3_Booth_Materials/                          slides, poster, table sign and vote sign for printing/display
 The zip is self-contained (no external data needed): inside it, ``data/dataset`` holds a small labeled toy benchmark (a fixed random
 subset of the test diagrams: --per-group clean diagrams and --per-group diagrams for each of 1, 2 and 3 injected errors), so the commands in
 SUBMISSION.md run in seconds. It leaves out data/raw, data/clean, the 30 research models, the LLM answer cache and the virtual environment."""
@@ -8,12 +13,14 @@ import argparse
 import json
 import os
 import random
+import re
+import shutil
 import zipfile
 
 REPO = "https://github.com/apalapramanik/ER-Diagram-Validator"
 ap = argparse.ArgumentParser()
 ap.add_argument("--per-group", type=int, default=5)
-ap.add_argument("--out", default="submission/ER_Validator_Submission.zip")
+ap.add_argument("--out", default="submission/2_Canvas_Zip/ER_Validator_Submission.zip")
 a = ap.parse_args()
 
 # ---------------------------------------------------------------- toy benchmark: a fixed subset of the test split
@@ -35,6 +42,7 @@ Team: Apala Pramanik, Avhishek Biswas. Code and full data: {REPO}
 | Path | Content |
 |---|---|
 | `presentation/ER_Validator_Slides.pptx` | the slides (12 slides: title, motivation, approach, methods, data, results, complexity, highlights, conclusions) |
+| `presentation/poster/poster.pdf`, `poster.png` | the one-sheet poster (36 x 24 in) |
 | `paper/final-paper.pdf` | the report (the PDF is also uploaded separately) |
 | `code/`, `tests/` | all programs (`code/erval/` is the package), unit tests |
 | `README.md` | how to run, input and output formats, parameters of every script (full version) |
@@ -75,16 +83,20 @@ def add_tree(root, exts=None):
 
 for r in ("code", "tests", "docs", "data/toy"):
     add_tree(r)
-files += ["README.md", "requirements.txt", "paper/final-paper.pdf", "presentation/ER_Validator_Slides.pptx", "presentation/build_slides.py",
+files += ["requirements.txt", "paper/final-paper.pdf", "presentation/ER_Validator_Slides.pptx", "presentation/build_slides.py",
+          "presentation/poster/poster.pdf", "presentation/poster/poster.png",
           "models/gnn.pt", "models/gnn_config.json", "models/gnn_history.json"]
 for fn in sorted(os.listdir("results")):                 # small summaries only
     p = os.path.join("results", fn)
     if fn.endswith((".json", ".md")) and os.path.getsize(p) < 400_000 and "_sel_" not in fn:
         files.append(p)
 os.makedirs(os.path.dirname(a.out), exist_ok=True)
+with open("README.md", encoding="utf8") as f:                # the zip carries no external images (the tech-stack badges)
+    readme = "".join(l for l in f if "img.shields.io" not in l)
 with zipfile.ZipFile(a.out, "w", zipfile.ZIP_DEFLATED) as z:
     for p in files:
         z.write(p, p)
+    z.writestr("README.md", readme)
     z.writestr("SUBMISSION.md", SUBMISSION_MD)
     z.write("data/dataset/config.json", "data/dataset/config.json")
     z.writestr("data/dataset/manifest.jsonl", "".join(json.dumps(m) + "\n" for m in picked))
@@ -92,4 +104,35 @@ with zipfile.ZipFile(a.out, "w", zipfile.ZIP_DEFLATED) as z:
         src = f"data/dataset/{m['split']}/{m['id']}.json"
         z.write(src, src)
 size = os.path.getsize(a.out) / 1e6
-print(f"wrote {a.out}: {len(files) + 3 + len(picked)} files, {size:.1f} MB, toy benchmark of {len(picked)} diagrams")
+print(f"wrote {a.out}: {len(files) + 4 + len(picked)} files, {size:.1f} MB, toy benchmark of {len(picked)} diagrams")
+
+# ---------------------------------------------------------------- the organized submission folder
+root = "submission"
+for sub, items in (("1_Canvas_Paper_PDF", ["paper/final-paper.pdf"]),
+                   ("3_Booth_Materials", ["presentation/ER_Validator_Slides.pptx", "presentation/poster/poster.pdf", "presentation/poster/poster.png",
+                                          "presentation/poster/table_sign.pdf", "presentation/poster/vote_sign.pdf"])):
+    os.makedirs(f"{root}/{sub}", exist_ok=True)
+    for it in items:
+        if os.path.exists(it):
+            shutil.copy(it, f"{root}/{sub}/{os.path.basename(it)}")
+README_TXT = """CSCE 811 final project, Team 36: ER diagram PK/FK validator (Defense line). Apala Pramanik, Avhishek Biswas.
+
+WHAT TO UPLOAD ON CANVAS
+  1. 1_Canvas_Paper_PDF/final-paper.pdf       the research paper, as a separate PDF
+  2. 2_Canvas_Zip/ER_Validator_Submission.zip  the zip: slides, poster, code, README, toy data (self-contained, about 2 MB)
+
+FOR THE BOOTH (not uploaded)
+  3_Booth_Materials/ER_Validator_Slides.pptx   slides (12), open in PowerPoint and export to PDF if needed
+  3_Booth_Materials/poster.pdf, poster.png     one-sheet poster, 36 x 24 in (QR code to the GitHub repository)
+  3_Booth_Materials/table_sign.pdf             table sign: title, QR code, team 36 (print at 100% scale, US Letter)
+  3_Booth_Materials/vote_sign.pdf              vote sign (print at 100% scale, US Letter)
+
+REPOSITORY
+  https://github.com/apalapramanik/ER-Diagram-Validator
+
+REBUILD
+  ./.venv/bin/python code/make_submission_zip.py
+"""
+with open(f"{root}/README.txt", "w") as f:
+    f.write(README_TXT)
+print("submission folder:", ", ".join(sorted(os.listdir(root))))
