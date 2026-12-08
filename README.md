@@ -1,6 +1,7 @@
 # ER Diagram Validator: are the PK and FK defined correctly in every relationship?
 
-<p align="center"><img src="paper/figures/fig1_pipeline.png" width="620" alt="Pipeline: real databases to ER JSON, clean diagrams, injected errors, three methods, one report"></p>
+<p align="center"><a href="presentation/poster/poster.pdf"><img src="presentation/poster/poster.png" alt="Poster: Catching Broken Keys in ER Diagrams"></a></p>
+<p align="center"><sub>Project poster (click for the PDF). Source: <code>presentation/poster/poster.html</code>.</sub></p>
 
 CSCE 811 final project (Defense line). **Given an ER diagram, the program checks each relationship and reports whether its primary key /
 foreign key is defined correctly, which kind of error it is, and a suggested fix, plus a YES/NO verdict for the whole diagram.**
@@ -27,11 +28,6 @@ foreign key is defined correctly, which kind of error it is, and a suggested fix
   - Rules first, then the LLM for that one case, is the best combination.
   - With table and column names hidden, wrong-table F1 falls to 43.32% (GNN) and 59.30% (LLM): both learned methods lean on names (wrong-table F1 43.32% for the GNN and 59.30% for the LLM).
   - Caveats: the errors are injected by us, and clean diagrams were chosen to pass the rules, which flatters the rules.
-
-## Poster
-[![Poster: Catching Broken Keys in ER Diagrams](presentation/poster/poster.png)](presentation/poster/poster.pdf)
-
-One-sheet poster (36 x 24 in): [`poster.pdf`](presentation/poster/poster.pdf) (source: `presentation/poster/poster.html`).
 
 ## Tech stack
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
