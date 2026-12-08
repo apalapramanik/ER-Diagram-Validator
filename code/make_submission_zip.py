@@ -41,7 +41,7 @@ Team: Apala Pramanik, Avhishek Biswas. Code and full data: {REPO}
 ## What is in this zip
 | Path | Content |
 |---|---|
-| `presentation/ER_Validator_Slides.pptx` | the slides (12 slides: title, motivation, approach, methods, data, results, complexity, highlights, conclusions) |
+| `presentation/ER_Validator_Slides.pptx`, `.pdf` | the slides (12 slides: title, motivation, approach, methods, data, results, complexity, highlights, conclusions), PowerPoint and PDF |
 | `presentation/poster/poster.pdf`, `poster.png` | the one-sheet poster (36 x 24 in) |
 | `paper/final-paper.pdf` | the report (the PDF is also uploaded separately) |
 | `code/`, `tests/` | all programs (`code/erval/` is the package), unit tests |
@@ -86,6 +86,8 @@ for r in ("code", "tests", "docs", "data/toy"):
 files += ["requirements.txt", "paper/final-paper.pdf", "presentation/ER_Validator_Slides.pptx", "presentation/build_slides.py",
           "presentation/poster/poster.pdf", "presentation/poster/poster.png",
           "models/gnn.pt", "models/gnn_config.json", "models/gnn_history.json"]
+if os.path.exists("presentation/ER_Validator_Slides.pdf"):      # PDF export of the slides, made in PowerPoint
+    files.append("presentation/ER_Validator_Slides.pdf")
 for fn in sorted(os.listdir("results")):                 # small summaries only
     p = os.path.join("results", fn)
     if fn.endswith((".json", ".md")) and os.path.getsize(p) < 400_000 and "_sel_" not in fn:
@@ -109,7 +111,7 @@ print(f"wrote {a.out}: {len(files) + 4 + len(picked)} files, {size:.1f} MB, toy 
 # ---------------------------------------------------------------- the organized submission folder
 root = "submission"
 for sub, items in (("1_Canvas_Paper_PDF", ["paper/final-paper.pdf"]),
-                   ("3_Booth_Materials", ["presentation/ER_Validator_Slides.pptx", "presentation/poster/poster.pdf", "presentation/poster/poster.png",
+                   ("3_Booth_Materials", ["presentation/ER_Validator_Slides.pptx", "presentation/ER_Validator_Slides.pdf", "presentation/poster/poster.pdf", "presentation/poster/poster.png",
                                           "presentation/poster/table_sign.pdf", "presentation/poster/vote_sign.pdf"])):
     os.makedirs(f"{root}/{sub}", exist_ok=True)
     for it in items:
@@ -122,7 +124,7 @@ WHAT TO UPLOAD ON CANVAS
   2. 2_Canvas_Zip/ER_Validator_Submission.zip  the zip: slides, poster, code, README, toy data (self-contained, about 2 MB)
 
 FOR THE BOOTH (not uploaded)
-  3_Booth_Materials/ER_Validator_Slides.pptx   slides (12), open in PowerPoint and export to PDF if needed
+  3_Booth_Materials/ER_Validator_Slides.pptx   slides (12); ER_Validator_Slides.pdf is the PDF export
   3_Booth_Materials/poster.pdf, poster.png     one-sheet poster, 36 x 24 in (QR code to the GitHub repository)
   3_Booth_Materials/table_sign.pdf             table sign: title, QR code, team 36 (print at 100% scale, US Letter)
   3_Booth_Materials/vote_sign.pdf              vote sign (print at 100% scale, US Letter)
