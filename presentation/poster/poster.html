@@ -33,7 +33,7 @@ ul{margin-left:42px}li{margin-bottom:8px}
 .err{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:28px;margin-top:6px}
 .err div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 14px}.err b{color:var(--red)}
 .cards{display:flex;flex-direction:column;gap:20px}
-.card{background:#fff;border-radius:20px;border:3px solid;padding:18px 26px}
+.card{background:#fff;border-radius:20px;border:3px solid;padding:12px 26px}
 .card h3{font-size:36px;margin-bottom:6px}
 .card.n{border-color:var(--navy)}.card.n h3{color:var(--navy)}
 .card.o{border-color:var(--orange)}.card.o h3{color:#c4690c}
@@ -54,6 +54,14 @@ footer h4{font-family:Georgia,serif;font-size:36px;color:var(--navy);margin-bott
 .takeaway{background:var(--navy);color:#fff;border-radius:26px;padding:18px 36px}
 .takeaway h2{color:var(--orange)}.takeaway li{font-size:29px;margin-bottom:4px}
 .small{font-size:26px;color:#555}
+.steps{display:flex;flex-direction:column;gap:14px}
+.step{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start;background:#fff;border:3px solid var(--red);border-radius:16px;padding:12px 20px}
+.step i{font-style:normal;background:var(--red);color:#fff;border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font:700 30px Arial}
+.step b{display:block;font-size:34px;color:var(--red);line-height:1.15}
+.step span{font-size:29px;line-height:1.25}
+code{font-family:Menlo,Courier,monospace;font-size:24px;background:#f1f2f6;border-radius:6px;padding:2px 8px}
+.note{font-size:29px;margin-top:12px;line-height:1.28}
+.abl td,.abl th{font-size:26px;padding:10px 8px}
 </style></head><body><div class="poster">
 <header>
  <div class="t"><h1>Catching Broken Keys in ER Diagrams</h1>
@@ -74,22 +82,18 @@ footer h4{font-family:Georgia,serif;font-size:36px;color:var(--navy);margin-bott
  </section>
 </div>
 <div class="col">
- <section><h2 class="o"><i>4</i>Three Methods, One Benchmark</h2>
-  <div class="cards">
-   <div class="card n"><h3>Method 1: Rules</h3><p>Exact checks on keys, types, junctions and sample rows. Perfect precision, but cannot tell <i>which</i> table a broken FK should point to.</p></div>
-   <div class="card o"><h3>Method 2: Relational GNN</h3><p>Tables, columns and relationships become a typed graph; 2 R-GCN layers (hidden 64, 62,472 parameters) label every relationship. Names masked 50% of the time; "another table fits better" evidence; threshold chosen on validation; 5 seeds.</p></div>
-   <div class="card r"><h3>Method 3: LLM Prompting</h3><p>Schema as text + few-shot prompt, neutral relationship ids, name-blind run, rule-verified hybrid. Claude Haiku on the full test split.</p></div>
-  </div></section>
- <section class="white"><h2 class="o"><i>5</i>How The GNN Sees A Diagram</h2><img class="fig" src="../../paper/figures/fig2_gnn.png" style="width:76%;margin:0 auto"></section>
- <section><h2 class="r"><i>6</i>Cost: Time &amp; Compute</h2>
-  <table><tr><th>Method</th><th>Complexity</th><th>Per Diagram</th></tr>
-  <tr><td>Rules</td><td>O(C + R·r)</td><td>0.023 ms</td></tr>
-  <tr><td>GNN</td><td>O(C·r + R·T·r + L(T+C)h²)</td><td>0.474 ms · 2.10 MFLOPs</td></tr>
-  <tr><td>LLM</td><td>O(n² + m·n)</td><td>5.01 s</td></tr></table>
-  <p class="small" style="margin-top:10px">C columns, R relationships, T tables, L layers, h hidden size, n prompt tokens, m output tokens.</p></section>
+ <section class="white"><h2 class="o"><i>4</i>How The GNN Sees A Diagram</h2><img class="fig" src="../../paper/figures/fig2_gnn.png" style="width:100%;margin:0 auto"><p class="note"><b>Inputs:</b> key flags, data types, sample-row match statistics and name features (masked in 50% of training). 2 R-GCN layers, 62,472 parameters.</p></section>
+<section><h2 class="r"><i>5</i>What The LLM Is Asked</h2>
+  <div class="steps">
+   <div class="step"><i>1</i><div><b>Instructions</b><span>Judge every FK; flag only real errors. Defines the 7 error types.</span></div></div>
+   <div class="step"><i>2</i><div><b>Three Worked Examples</b><span>From the training split, 3 different error types.</span></div></div>
+   <div class="step"><i>3</i><div><b>Diagram To Check</b><span>Tables, columns, sample rows, and relationships with neutral ids: <code>R1: orders.cust_id -&gt; customers.id [N:1]</code></span></div></div>
+   <div class="step"><i>4</i><div><b>Fixed Answer Form</b><span>One entry per id: <code>valid</code>, <code>error_type</code>, <code>fix</code></span></div></div>
+  </div>
+  <p class="note"><b>Chosen on 60 training diagrams:</b> few-shot 99.18% detection F1 vs. 97.51% zero-shot. Rule-checking its claims lifts fix accuracy from 98.06% to 99.35%.</p></section>
 </div>
 <div class="col">
- <section><h2><i>7</i>Test Results (569 Diagrams, %)</h2>
+ <section><h2><i>6</i>Test Results (569 Diagrams, %)</h2>
  <table><tr><th>Method</th><th>Diagram Acc.</th><th>Detect F1</th><th>Wrong-Table F1</th></tr>
  <tr><td>Rules</td><td>96.49</td><td>96.34</td><td>55.20</td></tr>
  <tr><td>GNN (5 Seeds)</td><td>99.16 ± 0.13</td><td>98.51</td><td>90.08 ± 1.75</td></tr>
@@ -98,7 +102,17 @@ footer h4{font-family:Georgia,serif;font-size:36px;color:var(--navy);margin-bott
  <div class="call"><div style="background:var(--navy)"><b>100.00%</b>Rules Clean Acc.</div><div style="background:#d9791a"><b>97.92%</b>GNN Clean Acc.</div><div style="background:var(--red)"><b>99.00%</b>LLM Clean Acc.</div></div>
  <div class="call" style="grid-template-columns:1fr 1fr"><div style="background:#8a93a6"><b>43.32%</b>GNN Wrong-Table F1, Names Hidden</div><div style="background:#8a93a6"><b>59.30%</b>LLM Wrong-Table F1, Names Hidden</div></div>
  </section>
- <section class="white"><div class="two" style="grid-template-columns:1fr 1fr;gap:20px"><div><h2 style="font-size:44px"><i style="width:56px;height:56px;font-size:32px">8</i>F1 By Error Type</h2><img class="fig" src="../../paper/figures/fig3_per_type_f1.png"></div><div><h2 class="r" style="font-size:44px"><i style="width:56px;height:56px;font-size:26px">9</i>Runtime Vs. Size</h2><img class="fig" src="../../paper/figures/fig7_time_vs_size.png"><p class="small" style="margin-top:12px">Rules and GNN grow slowly with diagram size; the LLM is dominated by prompt length.</p></div></div></section>
+<section class="white"><div class="two" style="grid-template-columns:1fr 1fr;gap:22px"><div><h2 style="font-size:44px"><i style="width:56px;height:56px;font-size:32px">7</i>F1 By Error Type</h2><img class="fig" src="../../paper/figures/fig3_per_type_f1.png"></div>
+ <div><h2 class="o" style="font-size:44px"><i style="width:56px;height:56px;font-size:32px">8</i>Why These GNN Choices?</h2>
+ <table class="abl"><tr><th>GNN Variant</th><th>Diagram Acc.</th><th>Wrong-Table F1</th></tr>
+ <tr><td>Plain</td><td>97.89</td><td>80.44</td></tr>
+ <tr><td>+ Validation Threshold</td><td>98.21</td><td>81.50</td></tr>
+ <tr><td>+ "Fits Better" Evidence</td><td>99.12</td><td>90.36</td></tr>
+ <tr class="hl"><td>Both (Default)</td><td>99.16</td><td>90.08</td></tr></table>
+ <p class="note"><b>Name masking:</b> with names hidden at test, wrong-table F1 is 22.20% if names were never masked in training, and 43.32% with 50% masking.</p>
+ <h2 class="r" style="font-size:44px;margin-top:18px"><i style="width:56px;height:56px;font-size:30px">9</i>Cost Per Diagram</h2>
+ <table class="abl"><tr><th>Method</th><th>Time</th><th>Compute</th></tr>
+ <tr><td>Rules</td><td>0.023 ms</td><td>O(C + R·r)</td></tr><tr><td>GNN</td><td>0.474 ms</td><td>2.10 MFLOPs</td></tr><tr><td>LLM</td><td>5.01 s</td><td>O(n² + m·n)</td></tr></table></div></div></section>
 </div>
 </main>
 <footer>
