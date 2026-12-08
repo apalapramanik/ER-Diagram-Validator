@@ -28,6 +28,11 @@ foreign key is defined correctly, which kind of error it is, and a suggested fix
   - With table and column names hidden, wrong-table F1 falls to 43.32% (GNN) and 59.30% (LLM): both learned methods lean on names (wrong-table F1 43.32% for the GNN and 59.30% for the LLM).
   - Caveats: the errors are injected by us, and clean diagrams were chosen to pass the rules, which flatters the rules.
 
+## Poster
+[![Poster: Catching Broken Keys in ER Diagrams](presentation/poster/poster.png)](presentation/poster/poster.pdf)
+
+One-sheet poster (36 x 24 in): [`poster.pdf`](presentation/poster/poster.pdf) (source: `presentation/poster/poster.html`).
+
 ## Tech stack
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
@@ -61,7 +66,7 @@ foreign key is defined correctly, which kind of error it is, and a suggested fix
 | `models/` | trained GNNs (30 models, with configs and training curves) |
 | `results/` | metrics of every evaluation run (JSON) |
 | `paper/` | the report (`final-paper.docx`, `final-paper.pdf`), its tables and figures, and the template |
-| `presentation/` | the slides (`ER_Validator_Slides.pptx`) and the script that builds them from the results |
+| `presentation/` | the slides (`ER_Validator_Slides.pptx`) and the script that builds them from the results; `poster/` the one-sheet poster |
 | `tests/` | unit and smoke tests (`PYTHONPATH=code ./.venv/bin/python -m unittest discover -s tests`) |
 | `docs/` | project specification, dataset notes, methods and results, decisions log |
 | `references/` | the assignment, the grading rubric and the four papers |
