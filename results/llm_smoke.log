@@ -1,0 +1,15 @@
+== started Sun Dec 13 19:15:58 CST 2026
+claude: /opt/homebrew/bin/claude
+2.1.337 (Claude Code)
+codex: /opt/homebrew/bin/codex
+Python 3.14.5
+
+== llm on train (3 diagrams, 0.0s) | diagram YES/NO acc 1.0 | detection P/R/F1 1.0/1.0/1.0
+   FK_TARGET_NOT_KEY            P 1.000 R 1.000 F1 1.000  (n=2)
+   PK_FK_SWAPPED                P 0.000 R 0.000 F1 0.000  (n=0)
+   FK_TYPE_MISMATCH             P 0.000 R 0.000 F1 0.000  (n=0)
+   FK_WRONG_TARGET              P 0.000 R 0.000 F1 0.000  (n=0)
+   PK_MISSING                   P 0.000 R 0.000 F1 0.000  (n=0)
+   MN_NO_JUNCTION               P 1.000 R 1.000 F1 1.000  (n=1)
+   CARDINALITY_DATA_MISMATCH    P 0.000 R 0.000 F1 0.000  (n=0)
+== exit code 0  finished Sun Dec 13 19:15:58 CST 2026

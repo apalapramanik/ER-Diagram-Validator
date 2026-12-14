@@ -2,7 +2,7 @@
  "method": "llm",
  "split": "train",
  "diagrams": 60,
- "seconds": 317.51,
+ "seconds": 0.01,
  "diagram_yes_no_accuracy": 1.0,
  "diagram_acc_by_severity": {
   "0": 1.0,
@@ -78,11 +78,11 @@
   "run": 0
  },
  "llm_stats": {
-  "calls": 60,
+  "calls": 0,
   "cache_hits": 60,
-  "input_tokens": 282438,
-  "output_tokens": 57217,
-  "api_seconds": 317.5095405578613,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "api_seconds": 0.0,
   "unanswered": 0,
   "bad_answers": 0,
   "truncated": 0

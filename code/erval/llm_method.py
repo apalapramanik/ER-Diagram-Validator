@@ -224,15 +224,13 @@ def _few_shot(anonymize):
     if anonymize in _SHOTS:
         return _SHOTS[anonymize]
     try:
-        with open("data/dataset/manifest.jsonl") as f:
-            man = [json.loads(l) for l in f]
+        man = [json.loads(l) for l in open("data/dataset/manifest.jsonl")]
     except FileNotFoundError:
         return ""
     cand = []
     for m in man:
         if m["split"] == "train" and m["severity"] == 1 and m["n_relationships"] <= 4:
-            with open(f"data/dataset/train/{m['id']}.json") as f:
-                d = json.load(f)
+            d = json.load(open(f"data/dataset/train/{m['id']}.json"))
             cand.append((len(serialize(d, rows=3)), m["id"], d, m))
     cand.sort(key=lambda c: (c[0], c[1]))
     picked, seen = [], set()
@@ -270,10 +268,9 @@ def _load_cache():
     if _cache is None:
         _cache = {}
         if os.path.exists(CFG["cache"]):
-            with open(CFG["cache"]) as f:
-                for line in f:
-                    if line.strip():
-                        x = json.loads(line); _cache[x["key"]] = x
+            for line in open(CFG["cache"]):
+                if line.strip():
+                    x = json.loads(line); _cache[x["key"]] = x
     return _cache
 
 
